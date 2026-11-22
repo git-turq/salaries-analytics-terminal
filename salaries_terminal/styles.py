@@ -1,0 +1,95 @@
+"""Cytoscape stylesheet (SPEC v0.0.1 section 11)."""
+
+STYLESHEET = [
+    {"selector": "node", "style": {
+        "shape": "round-rectangle",
+        "label": "data(label)",
+        "text-wrap": "wrap",
+        "text-max-width": "150px",
+        "text-valign": "center",
+        "text-halign": "center",
+        "font-size": "11px",
+        "color": "#343a40",
+        "border-width": 1.5,
+        "width": 160,
+        "height": 58,
+    }},
+    {"selector": ".team", "style": {
+        "width": 200,
+        "height": 92,
+        "font-size": "13px",
+        "font-weight": "bold",
+    }},
+    {"selector": ".child", "style": {
+        "width": 170,
+        "height": 50,
+        "font-size": "10px",
+        "background-opacity": 0.6,
+    }},
+    {"selector": ".magnifier", "style": {
+        "shape": "ellipse",
+        "width": 30,
+        "height": 30,
+        "background-color": "#ffffff",
+        "border-color": "#adb5bd",
+        "font-size": "14px",
+    }},
+    {"selector": ".ghost", "style": {
+        "width": 130,
+        "height": 30,
+        "background-color": "#ffffff",
+        "border-color": "#ced4da",
+        "border-style": "dashed",
+        "color": "#868e96",
+        "font-size": "10px",
+    }},
+    {"selector": ".group.near", "style": {"width": 176, "height": 64, "border-width": 2.5}},
+    {"selector": ".magnifier.near", "style": {"width": 36, "height": 36, "border-width": 2.5}},
+    {"selector": ".ghost.near", "style": {"width": 143, "height": 33, "border-width": 2.5}},
+    {"selector": ".empty", "style": {
+        "color": "#adb5bd",
+    }},
+    {"selector": ".c-team", "style": {
+        "background-color": "#cfe2ff",
+        "border-color": "#9ec5fe",
+    }},
+    {"selector": ".c-draft", "style": {
+        "background-color": "#d1f2e1",
+        "border-color": "#a3e4c1",
+    }},
+    {"selector": ".c-nba", "style": {
+        "background-color": "#e2d9f3",
+        "border-color": "#c5b3e6",
+    }},
+    {"selector": ".c-fa", "style": {
+        "background-color": "#ffe5d0",
+        "border-color": "#fecba1",
+    }},
+    {"selector": ".c-else", "style": {
+        "background-color": "#e9ecef",
+        "border-color": "#ced4da",
+    }},
+    {"selector": "edge", "style": {
+        "curve-style": "bezier",
+        "line-color": "#ced4da",
+        "target-arrow-shape": "triangle",
+        "target-arrow-color": "#ced4da",
+        "width": "data(width)",
+        "opacity": 0.9,
+        "label": "data(label)",
+        "font-size": "10px",
+        "color": "#495057",
+        "text-background-color": "#ffffff",
+        "text-background-opacity": 0.85,
+        "text-background-padding": "2px",
+    }},
+    {"selector": "edge.empty", "style": {
+        "line-style": "dotted",
+        "width": 1,
+    }},
+    {"selector": "edge.negative", "style": {
+        "line-style": "dashed",
+        "line-color": "#f1aeb5",
+        "target-arrow-color": "#f1aeb5",
+    }},
+]

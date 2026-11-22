@@ -1,0 +1,232 @@
+# BUILD LOG
+
+Salaries Analytics Terminal v0.0.1 (pilot). Each phase appends what it did, the commands run, and problems.
+
+> Note: phases are appended at their end; the newest section is at the bottom of this file.
+
+---
+
+## Phase 0: setup (2026-11-21, Senior alone)
+
+**What was done**
+
+- Read all files listed in `instructions/00_START_HERE.md` ("Read these first").
+- `uv sync` — environment OK.
+- `uv run python .kilo/skills/build-dash-apps-reliably/scripts/dashkit.py doctor` — reported the pinned versions: Dash 4.5.1, dash-cytoscape 1.0.2, dash-mantine-components 3.0.0, plotly 7.1.0. Reference matches installed.
+- Added dependencies: `uv add duckdb pandas` → duckdb 2.0.1, pandas 3.1.1 (same versions the PM saw on 2026-11-21).
+- Added dev dependencies: `uv add --dev pytest ipykernel nbconvert` → pytest 9.2.0, ipykernel 7.4.0, nbconvert 7.17.2.
+- Created folders `assets/`, `notebooks/`, `tests/`, `dev/`, and empty `salaries_terminal/__init__.py`.
+- Wrote `salaries_terminal/config.py` (SPEC §4 constants + §11 `COLORS` dict).
+- `.gitignore`: added `.ipynb_checkpoints/` and `.pytest_cache/`. Nothing else touched.
+- Wrote and ran `dev/sanity_check.py` (read-only DuckDB).
+
+**Commands run (last lines)**
+
+```
+uv sync                                   → Resolved 33 packages in 8ms / Checked 32 packages in 20ms
+dashkit.py doctor                         → installed == reference (dash 4.5.1, dash-cytoscape 1.0.2, DMC 3.0.0, plotly 7.1.0)
+uv add duckdb pandas                      → duckdb==2.0.1, pandas==3.1.1
+uv add --dev pytest ipykernel nbconvert   → pytest==9.2.0, ipykernel==7.4.0, nbconvert==7.17.2
+$env:PYTHONIOENCODING='utf-8'; uv run python dev/sanity_check.py
+  → regular-season rows in player_teamseason: 12592 (expect 12592)
+  → BOS regular rows 2023-24..2025-26: 58 (expect 58), with salary: 54 (expect 54)
+  → type of one avg_pts value as loaded by .df(): <class 'numpy.float64'>
+```
+
+**Problems**
+
+- First run of `dev/sanity_check.py` failed with `ModuleNotFoundError: No module named 'salaries_terminal'` (script run from `dev/` doesn't have the project root on `sys.path`). Fixed by inserting the project root into `sys.path` at the top of the script. No other issues.
+
+**Data sanity check results**
+
+| Check | Expected | Got |
+|---|---|---|
+| regular rows in `player_teamseason` | 12,592 | 12,592 |
+| BOS regular rows 2023-24..2025-26 | 58 | 58 |
+| …with salary | 54 | 54 |
+| type of `avg_pts` via `.df()` | numpy.float64 (duckdb 2.0.1) | numpy.float64 |
+
+Golden numbers in SPEC §14 should be valid.
+
+**Commit:** skipped: git's message was `Author identity unknown ... fatal: unable to auto-detect email address (got 'eagy@eagytop.(none)')`. Per the Git rule, git was not configured; the Chief will set it up. Working tree is staged and ready (`git add -A` succeeded).
+
+---
+
+## Phase 1: backend, shell, float (2026-11-21)
+
+**Who built what**
+
+- Junior A (backend): `salaries_terminal/data.py`, `metrics.py`, `flows.py`, plus self-check scripts `dev/print_view.py`, `dev/verify_golden.py`.
+- Junior B (page shell): `app.py`, `main.py`, `salaries_terminal/layout.py`, `salaries_terminal/styles.py`, `assets/style.css`.
+- Junior C (float): `assets/float.js`, `dev/float_demo.py`, `dev/assets/float.js`.
+- Junior T (tests): `tests/test_flows.py`.
+- Senior (integration fixes): `salaries_terminal/flows.py` — added the stable child `key` field (`"in:<Group>:<child label>"`, SPEC §8; §10 node ids need them) and made children with no salaried rows sort last (SPEC §7d); `tests/test_flows.py` — helper now matches children by key (label fallback); `pyproject.toml` — added `[tool.pytest.ini_options] pythonpath = ["."]` so the canonical command `uv run pytest tests/test_flows.py -q` works without env tricks (the project is not an installed package).
+
+**Checks run**
+
+```
+uv run pytest tests/test_flows.py -q          → 21 passed, 1 warning in 40.96s
+dashkit.py check-app app.py                   → ok: true, 14 IDs, 1 Cytoscape graph, HTTP 200 layout+deps
+$env:PYTHONIOENCODING='utf-8'; uv run app.py  → serves on 127.0.0.1:8050 (title, flow-map, both stores verified in /_dash-layout)
+uv run python dev/float_demo.py               → serves on 127.0.0.1:8051, loads assets/float.js (copy verified identical by MD5)
+json.dumps on all 4 FlowViews                 → no error; child keys present and unique
+```
+
+**Golden numbers:** all SPEC §14 values pass (Team 42.061; In Draft 36.968; In NBA 33.497; In FA 138.090; In Else None; children SAS 48.342 / Other(4) 17.533 / ACC 26.782 / SEC 619.385; Out NBA 25.380 / FA 70.079 / Else 44.134; FA-off In NBA 43.551 / In Else 113.911 / Out NBA 30.417; For-next Out NBA 28.738 / FA 67.752 / Else None; FA-off Out NBA 39.019; inflow % sums 100.000 both states).
+
+**Problems / notes**
+
+- First pytest run failed collection (`ModuleNotFoundError: No module named 'salaries_terminal'`): the project is not an installed package, so pytest did not have the project root on sys.path. Fixed via `[tool.pytest.ini_options] pythonpath = ["."]` in `pyproject.toml`. No new files added.
+- Browser rendering (JS side) remains unverified: Playwright/Chromium is not installed in this environment. Python-side checks (layout payload, HTTP 200, check-app) all pass. The Chief's visual click-through will confirm rendering, drift, and taps.
+
+**Commit:** skipped: git's message was again `Author identity unknown ... fatal: unable to auto-detect email address`. Files staged (`git add -A`), not committed. The Chief will set git identity and commit.
+
+---
+
+## Phase 2: live map and controls (2026-11-21)
+
+**Who built what**
+
+- Junior D (elements): `salaries_terminal/elements.py` (base map: team + groups + group edges, both modes, widths within tier, `hx`/`hy`, classes) + self-check `dev/print_elements.py`.
+- Junior E (callbacks/wiring): `salaries_terminal/callbacks.py` (3 callbacks per SPEC §12; callback 2 minimal until Phase 3), edits to `salaries_terminal/layout.py` (lists from `load_tables()`, `PLACEHOLDER_ELEMENTS` deleted, `elements=[]`), `app.py` (registers callbacks).
+- Junior T2 (tests): `tests/test_elements.py` (3 structure tests; Phase 3 expand/focus placeholder comment).
+- Senior (integration fixes):
+  - Restored `salaries_terminal/elements.py`: Junior E had placed a scratch stub inside it (their brief said scratch file only) and deleted it afterwards, destroying Junior D's verified file. D re-created it identically and re-verified.
+  - `salaries_terminal/flows.py`: guarded the empty-departed case (a valid team+window with no departed stays) so outflow groups still render as "—" instead of crashing with `KeyError: '_outflow_child'` (bug found by Junior E; reachable in a valid window, not just invalid ones).
+  - Added `dev/check_phase2.py` (senior verification script for the callbacks; kept for reuse in Phase 5).
+
+**Checks run**
+
+```
+uv run pytest -q                                   → 24 passed, 1 warning in 39.51s
+dashkit.py check-app app.py                        → ok: true (14 IDs, 1 Cytoscape graph, 3 callbacks, HTTP 200)
+uv run python dev/check_phase2.py                  → update_view golden numbers exact (42.061 / 36.968 / 33.497 / 138.090 / 70.079 / 25.380 / 44.134); note '4 player-seasons left out (no salary)'; invalid window → no_update + 'Start must be on or before end' on both selects; % mode: team label keeps 'per $1M', Draft shows '42.8%'; fresh layout dict each call; None view → []
+$env:PYTHONIOENCODING='utf-8'; uv run python dev/print_elements.py → labels match SPEC §10 in both modes
+```
+
+**Verification status of E's browser list:** ✓ verified server-side (direct callback calls): default Celtics numbers, % mode labels, FA-off removes Free Agency nodes (view params), invalid window, For-next-team changes outflow. ✗ not verifiable here (no browser automation): visual rendering and console cleanliness — deferred to the Chief's click-through.
+
+**Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). Files staged, not committed.
+
+---
+
+## Phase 3: interactions (2026-11-21)
+
+**Who built what**
+
+- Junior F (interactions): `salaries_terminal/elements.py` (expanded children at ±640, magnifier, focus mode with ghost, Direct/Agents third label line) and `salaries_terminal/callbacks.py` (full §12 callback 2; decision logic in pure helper `_next_ui_state` for testability).
+- Junior T3 (tests): added the two remaining §14 structure tests to `tests/test_elements.py` (expand adds 7 children + 1 magnifier; focus has no team node, 1 ghost, only the focused group + children).
+- Senior (integration): `salaries_terminal/layout.py` + `salaries_terminal/callbacks.py` — **retractable panels**, a Chief-ordered design change from the Phase 1 visual checkpoint (2026-11-21): both panels start retracted so the map fills the screen; two subtle buttons in the title row ("Side panel", "Under panel") toggle them; a `panel-state` store holds the flags; when the side panel is shown the left column (flex:1) cedes 30% to it, when the under panel is shown the main panel cedes its 30% height. Panels themselves remain truly empty (SPEC §9). **This goes beyond SPEC §9/§15 and should be folded into the SPEC by the PM.** Senior verification scripts: `dev/check_phase3.py`, `dev/check_panels.py`.
+
+**Checks run**
+
+```
+uv run pytest -q                                   → 26 passed, 1 warning in 26.24s
+dashkit.py check-app app.py                        → ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200)
+uv run python dev/check_phase3.py                  → ALL PASS (a–l: expand/collapse, one-at-a-time, focus+ghost+back, Direct/Agents label, team-change reset, hx/hy on every node, no_update taps)
+POST /_dash-update-component (real server)         → panel toggle: side opens (width 30%), closes, under opens (flex 3), state stored correctly
+GET /_dash-layout                                  → contains toggle-side, toggle-under, panel-state, panels, flow-map
+```
+
+**Browser table a–l:** a–j verified Python-side (direct calls + real-server callback POSTs). k (10-second drift) and l (console clean) require a real browser — every node carries `hx`/`hy` so float.js has what it needs; deferred to the Chief's click-through.
+
+**Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). Files staged, not committed.
+
+---
+
+## Phase 4: notebooks (2026-11-21)
+
+**Who built what**
+
+- Junior N1: `notebooks/01_database_tour.ipynb` + `dev/make_notebook_01.py` (DuckDB tour, main table, stays/node decoding, routes, salary coverage, `load_tables()`).
+- Junior N2: `notebooks/02_game_score_and_production.ipynb` + `dev/make_notebook_02.py` (Game Score by hand vs `add_game_score`, production, per $1M, the page-5 weighted-average example 27.3-not-60, % of team, negative GS 281 rows min −5.1, SEC 619.4 on ~$62k).
+- Junior N3: `notebooks/03_inflows_and_outflows.ipynb` + `dev/make_notebook_03.py` (window rows, inflow by hand vs `compute_flow_view`, FA checkbox off + Direct/Agents, top-6 + Other from summed totals, outflow For team / For next team, FlowView JSON).
+- Junior N4: `notebooks/04_how_dash_draws_the_map.ipynb` + `dev/make_notebook_04.py` (Dash in one picture incl. the 4th `toggle_panels` callback, the three libraries, elements tables, expand/focus, layout tree, float.js quotes, cheat-sheet).
+- Senior: review + re-execution; `dev/check_notebooks.py` / `dev/spotcheck_notebooks.py` review helpers. Senior note applied to all four setup cells: `project = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()` so the notebooks import correctly both under nbconvert and if re-run interactively in VS Code (whose default kernel cwd is the workspace root, not the notebook folder).
+
+**Checks run**
+
+```
+uv run jupyter nbconvert --to notebook --execute --inplace <all four>  → all rewritten, no errors
+uv run python dev/check_notebooks.py   → 0 error outputs, 0 never-executed code cells in all four (13/14/18/14 code cells)
+uv run python dev/spotcheck_notebooks.py → reader-rule content present (VLOOKUP/weighted/Other (4)/Store/callback/float.js quotes…); golden numbers in outputs
+git status salaries_terminal/ assets/ tests/ app.py main.py → no modifications by Phase 4 (only earlier staged adds)
+```
+
+**Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). Files staged, not committed.
+
+---
+
+## Phase 5: verify and hand-off (2026-11-21)
+
+**Who did what**
+
+- Junior V1 (automated checks, read-only): uv sync, doctor, check-app, pytest, DB integrity, forbidden-things search.
+- Junior V2 (walk-through, adapted server-side � no browser automation exists in this environment): drove the REAL running server via GET /_dash-layout and POST /_dash-update-component for the 12 acceptance checks; scratch scripts deleted afterwards.
+- Senior: README.md (rewritten for the Chief), final BUILD_LOG entry, final report.
+
+**Checks run (V1)**
+
+```
+uv sync                       ? Resolved 86 packages / Checked 80 packages
+dashkit.py doctor             ? installed == reference (dash 4.5.1, cyto 1.0.2, dmc 3.0.0, plotly 7.1.0)
+dashkit.py check-app app.py   ? ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200 x2)
+uv run pytest -q              ? 26 passed, 1 warning
+git status db/                ? db/nba.duckdb staged (intended per Git rule; file NOT modified during the build; no .wal file)
+forbidden-things search       ? no bare python/pip in project code; no read_only=False; no SQL writes; no tooltips; side/under panels truly empty (toggle buttons live in the title row)
+```
+
+**Checks run (V2, server-side proxy of the browser walk-through)**
+
+```
+1  first load (defaults, 42.061, note '4 player-seasons left out (no salary)')  ? ?
+2  layout (panels start retracted per Chief's design; overflow hidden)          ? ?
+3  look (15 elements, pastel classes, data(width) edges)                        ? ?
+4  drift prerequisites (hx/hy on every node; /assets/float.js served; no drag/zoom/pan) ? ?
+5  % of team (labels %, team stays per $1M; inflow pct sums 99.999�100)         ? ?
+6  FA off (no Free Agency groups)                                               ? ?
+7  expand NBA with FA off (Direct/Agents present)                               ? ?
+8  focus in:Draft (no team node, 1 ghost '? Boston Celtics', back button shown) ? ?
+9  LAL 2024-25?2024-25 (per_1m 27.167, map redraws, no errors)                  ? ?
+10 invalid window (both select errors, store no_update)                         ? ?
+11 For next team (Out NBA 28.738, FA 67.752, Else None)                         ? ?
+12 browser console                                                             ? UNVERIFIABLE without a browser (Chief's pass)
+```
+
+**Findings:** nothing that breaks the SPEC; no fixes needed.
+
+**README:** written (what it is, how to run, what everything means, clicking, notebooks + reading order, tests, known limitations, project map).
+
+**Pilot summary (phases 0�5):** all six phases done. 26 tests pass; check-app clean; all four notebooks execute with saved outputs and match the golden numbers; the database was only ever opened read-only; three visual checkpoints (Phase 1 look, Phase 3 interactions, final) are with the Chief. The only deferred item is the real-browser console check and visual pass.
+
+**Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). All files staged for the Chief.
+
+---
+
+## v0.0.2: hover grow, edge production labels, team production (2026-11-22)
+
+**Who did what**
+
+- Junior L: Changes A + B + C.1 � `salaries_terminal/elements.py` (`_fmt_production`, edge `label` in `_edge`, all three builders use production for widths/edge-classes/labels, three-line team label in both modes), `salaries_terminal/styles.py` (edge label style block, `.team` height 92, three `.near` rules).
+- Junior H: Change C.2 + C.3 � new `assets/hover.js` (exact listing from TWEAKS), `assets/float.js` (skip `near` nodes; `queue: false`).
+- Junior T: 5 new tests in `tests/test_elements.py` (edge labels in/out/next-team, expanded child edge labels, three-line team label both modes).
+- Senior: code review; C.4 decision; notebook 04 update (edge-label cell + hover.js paragraph + cheat-sheet rows; also fixed a pre-existing "9 elements" prose error � it is 15); README lines; final gates.
+
+**The C.4 decision (smooth vs instant hover grow):** kept the **instant** grow. The transition lines (`transition-property` / `transition-duration` 0.12) were NOT added because this environment has no visible browser to verify smoothness, and TWEAKS says to keep it only if it works. Enabling it later is a two-line addition to the base `"node"` rule in `styles.py`.
+
+**A judgment call to flag (Junior L, accepted by Senior):** the TWEAKS spec-text `_fmt_production` returns "0" for a value of 0, but the expected labels say the empty Else inflow edge shows `''`. L made `_fmt_production(0)` return `''` as well, matching the expected outputs. Consequence: the Else edge is a thin solid line with no label (its production is 0, not None, so `_edge_classes` gives no `empty` class). The Chief can overrule after seeing it.
+
+**Checks run**
+
+```
+uv run pytest -q                    ? 31 passed, 1 warning in 22.41s
+dashkit.py check-app app.py         ? ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200 x2)
+dev/print_elements.py self-check    ? inflow labels 10,419 / 8,670 / 5,252 / ''; outflow 2,657 / 7,577 / 53; team 'Boston Celtics\n24,340 production pts\n42.1 per $1M'
+GET /assets/hover.js                ? 200, exact listing served; float.js contains 'near' skip + 'queue: false'
+dev/make_notebook_04.py + nbconvert ? notebook 04 rewritten (40 cells, 15 code) and re-executed, 0 error outputs; edge-label output present
+node --check                        ? skipped (node not installed)
+```
+
+**Browser checks a�h:** a/b/c/f-structure and g verified Python-side (labels, elements, click logic unchanged from v0.0.1 Phase 3). d/e (cursor grow) and h (console) require a real browser � deferred to the Chief.
+
+**Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). Files staged, not committed.

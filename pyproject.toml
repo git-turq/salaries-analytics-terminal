@@ -1,0 +1,25 @@
+[project]
+name = "capstoneprojpt2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dash==4.5.1",
+    "dash-cytoscape==1.0.2",
+    "dash-mantine-components==3.0.0",
+    "duckdb>=2.0.1",
+    "pandas>=3.1.1",
+    "plotly[express]==7.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.17.2",
+    "nodejs-wheel-binaries>=24.19.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
