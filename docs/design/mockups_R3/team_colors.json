@@ -1,0 +1,182 @@
+{
+ "ATL": {
+  "strong": "#B5122D",
+  "tint": "#CA0D2C",
+  "city": "Atlanta",
+  "nick": "Hawks"
+ },
+ "BOS": {
+  "strong": "#0A6B28",
+  "tint": "#148336",
+  "city": "Boston",
+  "nick": "Celtics"
+ },
+ "BRK": {
+  "strong": "#1C1C1C",
+  "tint": "#6E6E6E",
+  "city": "Brooklyn",
+  "nick": "Nets"
+ },
+ "CHI": {
+  "strong": "#B50C2E",
+  "tint": "#CF0229",
+  "city": "Chicago",
+  "nick": "Bulls"
+ },
+ "CHO": {
+  "strong": "#1F1444",
+  "tint": "#31647E",
+  "city": "Charlotte",
+  "nick": "Hornets"
+ },
+ "CLE": {
+  "strong": "#4F2422",
+  "tint": "#B59B6F",
+  "city": "Cleveland",
+  "nick": "Cavaliers"
+ },
+ "DAL": {
+  "strong": "#204C92",
+  "tint": "#204C92",
+  "city": "Dallas",
+  "nick": "Mavericks"
+ },
+ "DEN": {
+  "strong": "#0B233E",
+  "tint": "#E6B949",
+  "city": "Denver",
+  "nick": "Nuggets"
+ },
+ "DET": {
+  "strong": "#1E4389",
+  "tint": "#1E4389",
+  "city": "Detroit",
+  "nick": "Pistons"
+ },
+ "GSW": {
+  "strong": "#1D4188",
+  "tint": "#EBC667",
+  "city": "Golden State",
+  "nick": "Warriors"
+ },
+ "HOU": {
+  "strong": "#902930",
+  "tint": "#902930",
+  "city": "Houston",
+  "nick": "Rockets"
+ },
+ "IND": {
+  "strong": "#0C2747",
+  "tint": "#FDBD31",
+  "city": "Indiana",
+  "nick": "Pacers"
+ },
+ "LAC": {
+  "strong": "#0C213D",
+  "tint": "#7F1835",
+  "city": "Los Angeles",
+  "nick": "Clippers"
+ },
+ "LAL": {
+  "strong": "#3A0A5D",
+  "tint": "#FDC72F",
+  "city": "Los Angeles",
+  "nick": "Lakers"
+ },
+ "MEM": {
+  "strong": "#0A2441",
+  "tint": "#7D9BC0",
+  "city": "Memphis",
+  "nick": "Grizzlies"
+ },
+ "MIA": {
+  "strong": "#9A022F",
+  "tint": "#9A022F",
+  "city": "Miami",
+  "nick": "Heat"
+ },
+ "MIL": {
+  "strong": "#1F4F2D",
+  "tint": "#E3CA9F",
+  "city": "Milwaukee",
+  "nick": "Bucks"
+ },
+ "MIN": {
+  "strong": "#022B60",
+  "tint": "#125482",
+  "city": "Minnesota",
+  "nick": "Timberwolves"
+ },
+ "NOP": {
+  "strong": "#082340",
+  "tint": "#B19B70",
+  "city": "New Orleans",
+  "nick": "Pelicans"
+ },
+ "NYK": {
+  "strong": "#254583",
+  "tint": "#FF8202",
+  "city": "New York",
+  "nick": "Knicks"
+ },
+ "OKC": {
+  "strong": "#012046",
+  "tint": "#738FA2",
+  "city": "Oklahoma City",
+  "nick": "Thunder"
+ },
+ "ORL": {
+  "strong": "#024DAE",
+  "tint": "#024DAE",
+  "city": "Orlando",
+  "nick": "Magic"
+ },
+ "PHI": {
+  "strong": "#013EA4",
+  "tint": "#013EA4",
+  "city": "Philadelphia",
+  "nick": "76ers"
+ },
+ "PHO": {
+  "strong": "#272524",
+  "tint": "#D1912E",
+  "city": "Phoenix",
+  "nick": "Suns"
+ },
+ "POR": {
+  "strong": "#0F1F26",
+  "tint": "#B8323C",
+  "city": "Portland",
+  "nick": "Trail Blazers"
+ },
+ "SAC": {
+  "strong": "#502E7E",
+  "tint": "#502E7E",
+  "city": "Sacramento",
+  "nick": "Kings"
+ },
+ "SAS": {
+  "strong": "#2E2925",
+  "tint": "#767471",
+  "city": "San Antonio",
+  "nick": "Spurs"
+ },
+ "TOR": {
+  "strong": "#931E28",
+  "tint": "#931E28",
+  "city": "Toronto",
+  "nick": "Raptors"
+ },
+ "UTA": {
+  "strong": "#1C1C1C",
+  "tint": "#454545",
+  "city": "Utah",
+  "nick": "Jazz"
+ },
+ "WAS": {
+  "strong": "#012145",
+  "tint": "#CA0C31",
+  "city": "Washington",
+  "nick": "Wizards"
+ }
+}

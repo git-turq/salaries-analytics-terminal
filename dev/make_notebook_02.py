@@ -19,7 +19,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "nothing is hidden. Finally you will see two known quirks (negative scores "
     "and tiny salaries exploding the ratio) left for a later version.\n\n"
     "**Where this fits:**\n\n"
-    "`database → data.py → **metrics.py** → flows.py → elements.py → Dash screen`"
+    "`database → data.py → **metrics.py** → flows.py → the browser map (flowmap.js)`"
 ))
 
 # ---------------------------------------------------------------------------

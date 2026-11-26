@@ -100,27 +100,7 @@ for label, grp in nba_children.groupby(nba_children.apply(lambda r: inflow_child
 child_df = pd.DataFrame(child_list).sort_values("production", ascending=False).reset_index(drop=True)
 child_df[["child", "rows", "production"]].round(2)'''
 
-STEP11 = '''\
-# Top 6 + Other(4)
-top6 = child_df.head(6).copy()
-rest = child_df.tail(len(child_df) - 6)
-other_prod = rest["production"].sum()
-other_sal = rest["salary"].sum()
-other_per = per_million(other_prod, other_sal)
-other_pct = percent_of(other_prod, team_prod)
-print(f"Top 6 children (sorted by production):")
-display(top6[["child", "production"]].round(3))
-print(f"\\nOther ({len(rest)}) — merged:")
-print(f"  production = sum of the four: {other_prod:.3f}  (NOT an average)")
-print(f"  per $1M = {other_per}")
-print(f"  pct = {other_pct:.3f}%")'''
 
-STEP12 = '''\
-view_nba = [g for g in view["inflow"] if g["label"] == "NBA"][0]
-for c in view_nba["children"]:
-    if "Other" in c["label"]:
-        print(f"From FlowView: Other ({c['rows']} rows) per_1m = {c['per_1m']}, pct = {c['pct']}")
-        break'''
 
 STEP13 = '''\
 from salaries_terminal.flows import departed_stays
@@ -199,7 +179,7 @@ nb.cells = [
         "**What you'll learn:** how every player-season row the Celtics have in the window (2023-24 to 2025-26) "
         "is grouped into inflow buckets by how the player arrived, and how departed rows are grouped by how they left. "
         "You'll see the same pivot the app runs, step by step, and read the final FlowView dict that Dash turns into a map.\n\n"
-        "**Where this fits:** database → data.py → metrics.py → **flows.py** → elements.py → Dash screen"
+        "**Where this fits:** database → data.py → metrics.py → **flows.py** → Dash screen"
     ),
     nbf.v4.new_markdown_cell(
         "## Setup\n\nThis cell lets the notebook use the app's own code (like importing `team_window_rows` from `flows.py`). "
@@ -249,7 +229,9 @@ nb.cells = [
     nbf.v4.new_markdown_cell(
         "Draft: **36.968** per $1M, NBA: **33.497**, Free Agency: **138.090**, Else: no rows → None. "
         "These match the golden numbers in SPEC §14. Notice Free Agency's high number: small total salary ($20.1M) "
-        "but real production ($2,782) — a high return per dollar.\n\n"
+        "but real production ($2,782) — a high return per dollar. "
+        "Per $1M is still computed and kept in the data, but v0.0.3 doesn't show it on the map — the map shows "
+        "production points and % of team.\n\n"
         "Now let's call `compute_flow_view` and confirm the inflow part matches exactly."
     ),
     nbf.v4.new_code_cell(STEP6),
@@ -278,23 +260,35 @@ nb.cells = [
     nbf.v4.new_markdown_cell(
         "## 4. Children — the NBA group's details\n\n"
         "Every group has children (conferences for Draft, teams for NBA and Free Agency). "
-        "Let's list all the NBA children sorted by production, then show the top 6 + \"Other (4)\" the app actually sends to the screen."
+        "In v0.0.3, the server sends **every** child, sorted — largest production first, "
+        "children with no salaried rows last. The browser shows the top 6 and folds "
+        "the rest into \"+k more\" (only when there are more than 7).\n\n"
+        "Let's list all the NBA children."
     ),
     nbf.v4.new_code_cell(STEP10),
     nbf.v4.new_markdown_cell(
-        "Above: the 10 NBA children sorted by production. The app shows the top 6 and merges the rest into \"Other (k)\". "
-        "Let's verify the merge."
+        "Above: the 10 NBA children sorted by production. The server sends all 10; "
+        "the browser will show the top 6 and fold the last 4 into \"+4 more\". "
+        "Let's add them up the way the browser does: the last 4 are Chicago Bulls, "
+        "Philadelphia 76ers, Orlando Magic and Utah Jazz."
     ),
-    nbf.v4.new_code_cell(STEP11),
+    nbf.v4.new_code_cell('''\
+# The last 4 children, summed the way the browser does it
+last4 = child_df.tail(4)
+print(f"Last 4 children:\\n{last4[['child', 'production']].to_string(index=False)}")
+print()
+sum_prod = last4["production"].sum()
+sum_pct = sum_prod / team_prod * 100
+print(f"Sum of last 4: {sum_prod:.1f} pts = {sum_pct:.1f}% of {team_prod:,.0f}")
+print()
+print("The browser computes: pts from summed production, % from (sum \u00f7 team total).")
+print("The per-$1M and per-child %s are not added up — they come from the same summed totals.")
+'''),
     nbf.v4.new_markdown_cell(
-        "The Other node's per $1M is computed from **summed totals** — production = 105.357 + 76.750 + 49.370 + 25.495 = 256.972, "
-        "salary = sum of each, then divided. That gives **17.533**, not an average of the four individual per-$1M ratios. "
-        "Let's confirm this matches what `compute_flow_view` produces."
-    ),
-    nbf.v4.new_code_cell(STEP12),
-    nbf.v4.new_markdown_cell(
-        "Matches perfectly: 17.533 per $1M, 1.020% of team. "
-        "This is the salary-weighted approach — same logic as the portfolio return analogy from notebook 02."
+        "The last 4 children sum to **248.3** production points, which is **1.0%** of "
+        "the Celtics' 24,340 total. The browser would show this as \"+4 more 248 pts 1.0%\". "
+        "The per-$1M values are still computed and available in the data, but v0.0.3 "
+        "doesn't show them on the map tiles — the map shows pts and % of team."
     ),
     nbf.v4.new_markdown_cell(
         "## 5. Outflow \"For team\"\n\n"

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css"
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/tailwind.css --minify"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

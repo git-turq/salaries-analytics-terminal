@@ -18,7 +18,7 @@ cells.append(nbf.v4.new_markdown_cell(
     "# 01 · Database tour\n\n"
     "**What you will learn:** where the data comes from, what each table holds, how rows connect,\n"
     "and which rows the app actually uses (regular season, with salary).\n\n"
-    "**Where this fits:** **database** → data.py → metrics.py → flows.py → elements.py → Dash screen\n\n"
+    "**Where this fits:** **database** → data.py → metrics.py → flows.py → the browser map (flowmap.js)\n\n"
     "> **Who reads these:** the Chief of Design. MIS major, minors in Finance and Statistics.\n"
     "> Comfortable with spreadsheets, basic SQL ideas, averages and weighted averages, and \"return per dollar\" thinking.\n"
     "> **Has never used Dash.** Has read only a little pandas."

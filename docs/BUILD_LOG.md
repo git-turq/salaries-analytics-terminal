@@ -162,42 +162,42 @@ git status salaries_terminal/ assets/ tests/ app.py main.py → no modifications
 **Who did what**
 
 - Junior V1 (automated checks, read-only): uv sync, doctor, check-app, pytest, DB integrity, forbidden-things search.
-- Junior V2 (walk-through, adapted server-side � no browser automation exists in this environment): drove the REAL running server via GET /_dash-layout and POST /_dash-update-component for the 12 acceptance checks; scratch scripts deleted afterwards.
+- Junior V2 (walk-through, adapted server-side — no browser automation exists in this environment): drove the REAL running server via GET /_dash-layout and POST /_dash-update-component for the 12 acceptance checks; scratch scripts deleted afterwards.
 - Senior: README.md (rewritten for the Chief), final BUILD_LOG entry, final report.
 
 **Checks run (V1)**
 
 ```
-uv sync                       ? Resolved 86 packages / Checked 80 packages
-dashkit.py doctor             ? installed == reference (dash 4.5.1, cyto 1.0.2, dmc 3.0.0, plotly 7.1.0)
-dashkit.py check-app app.py   ? ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200 x2)
-uv run pytest -q              ? 26 passed, 1 warning
-git status db/                ? db/nba.duckdb staged (intended per Git rule; file NOT modified during the build; no .wal file)
-forbidden-things search       ? no bare python/pip in project code; no read_only=False; no SQL writes; no tooltips; side/under panels truly empty (toggle buttons live in the title row)
+uv sync                       → Resolved 86 packages / Checked 80 packages
+dashkit.py doctor             → installed == reference (dash 4.5.1, cyto 1.0.2, dmc 3.0.0, plotly 7.1.0)
+dashkit.py check-app app.py   → ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200 x2)
+uv run pytest -q              → 26 passed, 1 warning
+git status db/                → db/nba.duckdb staged (intended per Git rule; file NOT modified during the build; no .wal file)
+forbidden-things search       → no bare python/pip in project code; no read_only=False; no SQL writes; no tooltips; side/under panels truly empty (toggle buttons live in the title row)
 ```
 
 **Checks run (V2, server-side proxy of the browser walk-through)**
 
 ```
-1  first load (defaults, 42.061, note '4 player-seasons left out (no salary)')  ? ?
-2  layout (panels start retracted per Chief's design; overflow hidden)          ? ?
-3  look (15 elements, pastel classes, data(width) edges)                        ? ?
-4  drift prerequisites (hx/hy on every node; /assets/float.js served; no drag/zoom/pan) ? ?
-5  % of team (labels %, team stays per $1M; inflow pct sums 99.999�100)         ? ?
-6  FA off (no Free Agency groups)                                               ? ?
-7  expand NBA with FA off (Direct/Agents present)                               ? ?
-8  focus in:Draft (no team node, 1 ghost '? Boston Celtics', back button shown) ? ?
-9  LAL 2024-25?2024-25 (per_1m 27.167, map redraws, no errors)                  ? ?
-10 invalid window (both select errors, store no_update)                         ? ?
-11 For next team (Out NBA 28.738, FA 67.752, Else None)                         ? ?
-12 browser console                                                             ? UNVERIFIABLE without a browser (Chief's pass)
+1  first load (defaults, 42.061, note '4 player-seasons left out (no salary)')  → ✓
+2  layout (panels start retracted per Chief's design; overflow hidden)          → ✓
+3  look (15 elements, pastel classes, data(width) edges)                        → ✓
+4  drift prerequisites (hx/hy on every node; /assets/float.js served; no drag/zoom/pan) → ✓
+5  % of team (labels %, team stays per $1M; inflow pct sums 99.999≈100)         → ✓
+6  FA off (no Free Agency groups)                                               → ✓
+7  expand NBA with FA off (Direct/Agents present)                               → ✓
+8  focus in:Draft (no team node, 1 ghost '→ Boston Celtics', back button shown) → ✓
+9  LAL 2024-25→2024-25 (per_1m 27.167, map redraws, no errors)                  → ✓
+10 invalid window (both select errors, store no_update)                         → ✓
+11 For next team (Out NBA 28.738, FA 67.752, Else None)                         → ✓
+12 browser console                                                             → UNVERIFIABLE without a browser (Chief's pass)
 ```
 
 **Findings:** nothing that breaks the SPEC; no fixes needed.
 
 **README:** written (what it is, how to run, what everything means, clicking, notebooks + reading order, tests, known limitations, project map).
 
-**Pilot summary (phases 0�5):** all six phases done. 26 tests pass; check-app clean; all four notebooks execute with saved outputs and match the golden numbers; the database was only ever opened read-only; three visual checkpoints (Phase 1 look, Phase 3 interactions, final) are with the Chief. The only deferred item is the real-browser console check and visual pass.
+**Pilot summary (phases 0–5):** all six phases done. 26 tests pass; check-app clean; all four notebooks execute with saved outputs and match the golden numbers; the database was only ever opened read-only; three visual checkpoints (Phase 1 look, Phase 3 interactions, final) are with the Chief. The only deferred item is the real-browser console check and visual pass.
 
 **Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). All files staged for the Chief.
 
@@ -207,10 +207,10 @@ forbidden-things search       ? no bare python/pip in project code; no read_only
 
 **Who did what**
 
-- Junior L: Changes A + B + C.1 � `salaries_terminal/elements.py` (`_fmt_production`, edge `label` in `_edge`, all three builders use production for widths/edge-classes/labels, three-line team label in both modes), `salaries_terminal/styles.py` (edge label style block, `.team` height 92, three `.near` rules).
-- Junior H: Change C.2 + C.3 � new `assets/hover.js` (exact listing from TWEAKS), `assets/float.js` (skip `near` nodes; `queue: false`).
+- Junior L: Changes A + B + C.1 — `salaries_terminal/elements.py` (`_fmt_production`, edge `label` in `_edge`, all three builders use production for widths/edge-classes/labels, three-line team label in both modes), `salaries_terminal/styles.py` (edge label style block, `.team` height 92, three `.near` rules).
+- Junior H: Change C.2 + C.3 — new `assets/hover.js` (exact listing from TWEAKS), `assets/float.js` (skip `near` nodes; `queue: false`).
 - Junior T: 5 new tests in `tests/test_elements.py` (edge labels in/out/next-team, expanded child edge labels, three-line team label both modes).
-- Senior: code review; C.4 decision; notebook 04 update (edge-label cell + hover.js paragraph + cheat-sheet rows; also fixed a pre-existing "9 elements" prose error � it is 15); README lines; final gates.
+- Senior: code review; C.4 decision; notebook 04 update (edge-label cell + hover.js paragraph + cheat-sheet rows; also fixed a pre-existing "9 elements" prose error — it is 15); README lines; final gates.
 
 **The C.4 decision (smooth vs instant hover grow):** kept the **instant** grow. The transition lines (`transition-property` / `transition-duration` 0.12) were NOT added because this environment has no visible browser to verify smoothness, and TWEAKS says to keep it only if it works. Enabling it later is a two-line addition to the base `"node"` rule in `styles.py`.
 
@@ -219,14 +219,84 @@ forbidden-things search       ? no bare python/pip in project code; no read_only
 **Checks run**
 
 ```
-uv run pytest -q                    ? 31 passed, 1 warning in 22.41s
-dashkit.py check-app app.py         ? ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200 x2)
-dev/print_elements.py self-check    ? inflow labels 10,419 / 8,670 / 5,252 / ''; outflow 2,657 / 7,577 / 53; team 'Boston Celtics\n24,340 production pts\n42.1 per $1M'
-GET /assets/hover.js                ? 200, exact listing served; float.js contains 'near' skip + 'queue: false'
-dev/make_notebook_04.py + nbconvert ? notebook 04 rewritten (40 cells, 15 code) and re-executed, 0 error outputs; edge-label output present
-node --check                        ? skipped (node not installed)
+uv run pytest -q                    → 31 passed, 1 warning in 22.41s
+dashkit.py check-app app.py         → ok: true (17 IDs, 1 Cytoscape graph, 4 callbacks, HTTP 200 x2)
+dev/print_elements.py self-check    → inflow labels 10,419 / 8,670 / 5,252 / ''; outflow 2,657 / 7,577 / 53; team 'Boston Celtics\n24,340 production pts\n42.1 per $1M'
+GET /assets/hover.js                → 200, exact listing served; float.js contains 'near' skip + 'queue: false'
+dev/make_notebook_04.py + nbconvert → notebook 04 rewritten (40 cells, 15 code) and re-executed, 0 error outputs; edge-label output present
+node --check                        → skipped (node not installed)
 ```
 
-**Browser checks a�h:** a/b/c/f-structure and g verified Python-side (labels, elements, click logic unchanged from v0.0.1 Phase 3). d/e (cursor grow) and h (console) require a real browser � deferred to the Chief.
+**Browser checks a–h:** a/b/c/f-structure and g verified Python-side (labels, elements, click logic unchanged from v0.0.1 Phase 3). d/e (cursor grow) and h (console) require a real browser — deferred to the Chief.
 
 **Commit:** skipped: git identity still not configured (`Author identity unknown ... unable to auto-detect email address`). Files staged, not committed.
+
+---
+
+## v0.0.3 (redesign per instructions/v0.0.3) — autonomous run A–E
+
+Reading list completed: SPEC_v0.0.3.md, mockup R3 (index.html, full script), DESIGN_DIRECTION.md (Round 3 update), both skills + recipes, phase files. Git is paused for this run; progress recorded here instead.
+
+### Phase A: setup (Senior alone)
+
+**Baseline:** `uv run pytest -q` → 31 passed, 1 warning (v0.0.2 state intact).
+
+**Steps**
+- `uv remove dash-cytoscape dash-mantine-components` + `uv sync` → uninstalled both; 79 packages checked.
+- Design kit copied: 30 team logos → `assets/logos/`, 32 conference logos → `assets/logos/conf/`, `team_colors.json` + `conference_colors.json` → `salaries_terminal/branding/`.
+- `package.json`: `build:css` now writes `./assets/tailwind.css --minify`. `dist/` deleted.
+- `uv run node --version` → v24.19.0. `uv run npm run build:css` → exit 0; `assets/tailwind.css` created.
+- `tailwindkit.py doctor --project .` → Tailwind **4.3.5**, local CLI found, no notices.
+
+**Gate A**
+- → pyproject/uv.lock list no `dash-cytoscape`/`dash-mantine-components` (0 refs); `dash==4.5.1` still pinned.
+- → 30 + 32 logos counted; both JSONs in `salaries_terminal/branding/`.
+- → `uv run npm run build:css` exit 0; `assets/tailwind.css` exists.
+- → `dist/` gone.
+
+Gate passed → continuing to Phase B.
+
+### Phase B
+- ✅ all three test files pass: 26 passed (flows + cache + branding); no v0.0.1 golden edited except the one replacement
+- ✅ second cached call effectively instant: 0.93 s first, then ~0
+- ✅ branding: 30 teams, 32 conferences, POR = Portland / Trail Blazers
+Gate passed → continuing to Phase C.
+
+### Phase C
+- ✅ pytest: 28 passed (test_elements.py deleted with the old modules)
+- ✅ check-app: ok, 18 component IDs, 4 callbacks, 0 Cytoscape, no errors/warnings
+- ✅ node --check assets/flowmap.js: exit 0
+- ✅ build:css + tailwindkit audit: no missing classes in project source (only regex-fragment false positives in flowmap.js / old mockups / .venv)
+- ✅ import app: ok; no dash_cytoscape / dash_mantine_components anywhere in salaries_terminal/
+- ⏭ browser smoke: skipped, Playwright not installed (do not install)
+- ✅ section 10 data goldens via cached view: hub 24,340; in Draft 10,419/42.8 / NBA 8,670/35.6 / FA 5,252/21.6 / Else none; out FA 2,657/10.9 / NBA 7,577/31.1 / Other 53/0.2; params.top_n 6; in:NBA has 10 children
+- ✅ integration: deleted elements.py, styles.py, float.js, hover.js, style.css, test_elements.py; dev/ scripts that import them (check_phase2.py, check_phase3.py, print_elements.py, check_notebooks.py, spotcheck_notebooks.py) are v0.0.1 history, left in place, not runnable
+- ❌ visual comparison with mockup R3: no browser in this environment; the drawing (flowmap.js) is syntax-checked and ported per SPEC, but the visual pass is deferred to Phase E / the Chief
+Gate passed → continuing to Phase D.
+
+### Phase D
+- ✅ notebooks 03 and 04 updated and re-executed, 0 error cells (03: server sends every child, browser shows top 6 + '+k more', last 4 of in:NBA sum to 248.3 pts = 1.0% of 24,340; 04: layout ids, cached timing, FlowView + branding, clientside registration, Tailwind build, updated cheat-sheet)
+- ✅ notebooks 01 and 02: only change was a small senior fix — their 'where this fits' line still referenced the deleted elements.py; replaced with 'flows.py → the browser map (flowmap.js)', regenerated and re-executed, 0 error cells
+- ✅ Select-String -Path notebooks\*.ipynb -Pattern 'cytoscape|mantine|elements.py' → no matches
+Gate passed → continuing to Phase E.
+
+### Phase E
+- ✅ E1 server-side proxy (no browser in this environment): 18/18 checklist items verified against layout.py / callbacks.py / flowmap.js / input.css / tailwind.css / guide.py (top bar structure and classes, title, hub markup and tint, groups + Other, band lead and dashed zero, tile colors/logos, fonts via GOOGLE_FONTS_URL, float loop, 18 px hover, conference branch, +k more/Show fewer, magnifier focus, Back button left-6 top-[62px], names toggle, team recolor, season-error, Guide overlay with the Tatum example)
+- ✅ E2 (Tester E2): pytest 28 passed; check-app ok; node --check exit 0; tailwind.css 24.3 KB > 10 KB; callback probe: invalid window returns no flow-view update + season-error class on both dropdowns; SPEC section 10 numbers all match cached_flow_view when rounded
+- ✅ README.md rewritten for v0.0.3 (hub/groups/tiles/bands/+k more/magnifier/Guide vocabulary, new run block with build:css, updated project map, no v0.0.1-only controls or removed libraries)
+- ✅ BUILD_LOG closes the v0.0.3 section (this list)
+- ⏭ E1 items 4-8 pixel look, 9-10 drift smoothness, 20 browser console: need the Chief's browser pass (E1 differences list and design questions are in the final report)
+Gate passed → v0.0.3 complete. Final report sent to the Chief.
+
+### Fix v0.0.3a (bands invisible, dropdowns collapsed)
+- ✅ `assets/flowmap.js`: `bandsSvg.className` = ... replaced with setAttribute("class", ...) + style.overflow = "visible" (SVG className is read-only, was silently ignored and clipped all paths)
+- ✅ salaries_terminal/layout.py: all three Dropdowns wrapped in sizing Divs (w-[230px] shrink-0 text-[13px] team, w-[120px] shrink-0 text-[13px] seasons); inner Dropdown className=""
+- ✅ salaries_terminal/callbacks.py: season className outputs are now "season-error" / "" (width stays on the wrapper Div)
+- ✅ uv run npm run build:css → exit 0; Select-String assets/tailwind.css -Pattern shrink-0 → 1 match
+- ✅ uv run node --check assets/flowmap.js → exit 0; uv run pytest -q → 28 passed
+- ⏭ browser confirmation (bands visible with numbers, spokes fan out, logos and years show): needs the Chief's refresh — no browser here
+
+### Fix v0.0.3b (start with every group closed)
+- ✅ assets/flowmap.js: on viewSig change the app now starts on the overview — state.open = { in: null, out: null } (no auto-opened NBA group, no tiles); clicking a group still opens it, Names keeps whatever is open; state.more / state.focus unchanged
+- ✅ uv run node --check assets/flowmap.js → exit 0; uv run pytest -q → 28 passed; no CSS rebuild needed (no new classes)
+- ⏭ the Chief refreshes and confirms the map opens with all groups closed

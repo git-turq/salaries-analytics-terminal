@@ -1,159 +1,93 @@
-"""All Dash callbacks (SPEC v0.0.1 section 12)."""
+"""All Dash callbacks (SPEC v0.0.3 §7)."""
 
-from dash import Input, Output, State, ctx, no_update
+from dash import (
+    ClientsideFunction,
+    Input,
+    Output,
+    State,
+    ctx,
+    no_update,
+)
 
-from salaries_terminal.data import load_tables
-from salaries_terminal.flows import compute_flow_view
-from salaries_terminal.elements import build_elements
-
-
-def _next_ui_state(trigger, tap_kind, tap_id, current):
-    """Pure decision logic for update_ui_state (SPEC §12).
-
-    Returns the new ui_state dict or dash.no_update.
-    tap_kind and tap_id come from tapNode["data"]["kind"] and ["id"],
-    already processed (magnifier id stripped to group key).
-    """
-    control_ids = {
-        "team-select", "metric-select", "season-start",
-        "season-end", "separate-fa", "outflow-basis",
-    }
-
-    if trigger in control_ids:
-        return {"expanded": None, "focus": None}
-
-    if trigger == "back-button":
-        exp = current.get("expanded") if current else None
-        return {"expanded": exp, "focus": None}
-
-    if trigger == "flow-map":
-        if tap_kind is None:
-            return no_update
-
-        current_expanded = current.get("expanded") if current else None
-
-        if tap_kind == "group":
-            if tap_id == current_expanded:
-                return {"expanded": None, "focus": None}
-            return {"expanded": tap_id, "focus": None}
-
-        if tap_kind == "magnifier":
-            if current_expanded:
-                return {"expanded": current_expanded, "focus": current_expanded}
-            return {"expanded": None, "focus": None}
-
-        if tap_kind == "ghost":
-            return {"expanded": current_expanded, "focus": None}
-
-        if tap_kind in ("team", "child"):
-            return no_update
-
-    return no_update
+from salaries_terminal.branding import get_branding
+from salaries_terminal.cache import cached_flow_view
 
 
 def register_callbacks(app):
     @app.callback(
         Output("flow-view", "data"),
-        Output("excluded-note", "children"),
-        Output("season-start", "error"),
-        Output("season-end", "error"),
-        Input("team-select", "value"),
-        Input("metric-select", "value"),
+        Output("season-start", "className"),
+        Output("season-end", "className"),
+        Input("team", "value"),
         Input("season-start", "value"),
         Input("season-end", "value"),
-        Input("separate-fa", "checked"),
+        Input("separate-fa", "value"),
         Input("outflow-basis", "value"),
-        prevent_initial_call=False,
     )
-    def update_view(team_id, metric, season_start, season_end, separate_fa, outflow_basis):
-        invalid = season_start and season_end and season_start > season_end
-        if invalid:
-            return (
-                no_update,
-                no_update,
-                "Start must be on or before end",
-                "Start must be on or before end",
-            )
+    def update_view(team, season_start, season_end, separate_fa, outflow_basis):
+        if season_start and season_end and season_start > season_end:
+            return no_update, "season-error", "season-error"
+        view = cached_flow_view(team, season_start, season_end, "on" in separate_fa, outflow_basis)
+        return view, "", ""
 
-        tables = load_tables()
-        view = compute_flow_view(tables, team_id, season_start, season_end, separate_fa, outflow_basis)
-        n = view["team"]["excluded_no_salary"]
-        note = f"{n} player-seasons left out (no salary)" if n else ""
-        return view, note, None, None
-
-    @app.callback(
-        Output("flow-map", "elements"),
-        Output("flow-map", "layout"),
-        Output("back-button", "style"),
+    app.clientside_callback(
+        ClientsideFunction(namespace="sat", function_name="render_map"),
+        Output("flow-map-status", "children"),
         Input("flow-view", "data"),
-        Input("mode-control", "value"),
-        Input("ui-state", "data"),
-        prevent_initial_call=False,
+        Input("names", "value"),
+        State("branding", "data"),
     )
-    def render_map(view, mode, ui_state):
-        if view is None:
-            return [], {"name": "preset", "fit": True, "padding": 30}, {"display": "none"}
-
-        elements = build_elements(view, mode, ui_state)
-        layout = {"name": "preset", "fit": True, "padding": 30}
-        back_style = {"display": "block"} if ui_state and ui_state.get("focus") else {"display": "none"}
-        return elements, layout, back_style
 
     @app.callback(
-        Output("ui-state", "data"),
-        Input("flow-map", "tapNode"),
-        Input("back-button", "n_clicks"),
-        Input("team-select", "value"),
-        Input("metric-select", "value"),
-        Input("season-start", "value"),
-        Input("season-end", "value"),
-        Input("separate-fa", "checked"),
-        Input("outflow-basis", "value"),
-        State("ui-state", "data"),
-        prevent_initial_call=False,
+        Output("side-panel", "className"),
+        Output("under-panel", "className"),
+        Output("btn-guide", "className"),
+        Output("btn-under", "className"),
+        Input("btn-guide", "n_clicks"),
+        Input("close-guide", "n_clicks"),
+        Input("btn-under", "n_clicks"),
+        Input("close-under", "n_clicks"),
+        State("side-panel", "className"),
+        State("under-panel", "className"),
     )
-    def update_ui_state(tap_node, n_clicks, team_id, metric, season_start, season_end, separate_fa, outflow_basis, current_state):
-        triggered = ctx.triggered_id
-        current = current_state or {"expanded": None, "focus": None}
+    def toggle_panels(bg, cg, bu, cu, side_cls, under_cls):
+        tid = ctx.triggered_id
+        side_open = "translate-x-full" not in side_cls.split()
+        under_open = "translate-y-full" not in under_cls.split()
 
-        if triggered == "flow-map" and tap_node is not None:
-            data = tap_node.get("data", {}) if isinstance(tap_node, dict) else {}
-            tap_kind = data.get("kind")
-            tap_id = data.get("id")
-            if tap_kind == "magnifier" and tap_id:
-                tap_id = tap_id[4:]
+        if tid in ("btn-guide", "close-guide"):
+            side_open = not side_open
+        elif tid in ("btn-under", "close-under"):
+            under_open = not under_open
+
+        parts_side = side_cls.split()
+        if side_open:
+            parts_side = [p for p in parts_side if p != "translate-x-full"]
         else:
-            tap_kind = None
-            tap_id = None
+            if "translate-x-full" not in parts_side:
+                parts_side.append("translate-x-full")
+        new_side = " ".join(parts_side)
 
-        return _next_ui_state(triggered, tap_kind, tap_id, current)
+        parts_under = under_cls.split()
+        if under_open:
+            parts_under = [p for p in parts_under if p != "translate-y-full"]
+        else:
+            if "translate-y-full" not in parts_under:
+                parts_under.append("translate-y-full")
+        new_under = " ".join(parts_under)
 
-    # Retractable side/under panels (Chief's design request, 2026-11-21):
-    # both start retracted so the flow map fills the screen; the title-row
-    # buttons bring back the (empty) panels. The left column is flex:1, so
-    # hiding the side panel gives its 30% to the map.
+        btn_guide_cls = "tool" + (" on" if side_open else "")
+        btn_under_cls = "tool px-2" + (" on" if under_open else "")
+
+        return new_side, new_under, btn_guide_cls, btn_under_cls
+
     @app.callback(
-        Output("side-panel", "style"),
-        Output("under-panel", "style"),
-        Output("panel-state", "data"),
-        Input("toggle-side", "n_clicks"),
-        Input("toggle-under", "n_clicks"),
-        State("panel-state", "data"),
-        prevent_initial_call=False,
+        Output("guide-body", "children"),
+        Input("flow-view", "data"),
+        Input("names", "value"),
     )
-    def toggle_panels(side_clicks, under_clicks, state):
-        state = state or {"side": False, "under": False}
-        triggered = ctx.triggered_id
-        if triggered == "toggle-side" and side_clicks:
-            state = {**state, "side": not state["side"]}
-        elif triggered == "toggle-under" and under_clicks:
-            state = {**state, "under": not state["under"]}
-        side_style = (
-            {"width": "30%", "minHeight": 0, "flexShrink": 0}
-            if state["side"] else {"display": "none"}
-        )
-        under_style = (
-            {"flex": "3", "minHeight": 0}
-            if state["under"] else {"display": "none"}
-        )
-        return side_style, under_style, state
+    def update_guide(view, names):
+        if view is None:
+            return []
+        from salaries_terminal.guide import build_guide
+        return build_guide(view, get_branding(), names)

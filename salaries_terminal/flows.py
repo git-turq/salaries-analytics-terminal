@@ -281,44 +281,6 @@ def build_children(rows, child_col, team_production, split_col=None, key_prefix=
     # last (SPEC section 7d).
     children.sort(key=lambda c: (c["rows"] == 0, -c["production"]))
 
-    if len(children) > TOP_N_CHILDREN:
-        top = children[:TOP_N_CHILDREN]
-        rest = children[TOP_N_CHILDREN:]
-        merged_prod = sum(c["production"] for c in rest)
-        merged_sal = sum(c["salary"] for c in rest)
-        merged_players = sum(c["players"] for c in rest)
-        merged_rows = sum(c["rows"] for c in rest)
-        k = len(rest)
-        merged = {
-            "label": f"Other ({k})",
-            "key": f"{key_prefix}:Other ({k})" if key_prefix is not None else None,
-            "production": merged_prod,
-            "salary": merged_sal,
-            "per_1m": per_million(merged_prod, merged_sal),
-            "pct": percent_of(merged_prod, team_production),
-            "players": merged_players,
-            "rows": merged_rows,
-            "direct": None,
-            "agents": None,
-        }
-        if split_col is not None:
-            all_rest = pd.concat(
-                [grp for label, grp in rows.groupby(child_col)
-                 for c in rest if c["label"] == label],
-                ignore_index=True,
-            ) if rest else pd.DataFrame()
-            if not all_rest.empty:
-                if split_col == "arrival_route":
-                    d_mask = all_rest["arrival_route"].isin(("trade", "waiver_claim"))
-                    a_mask = all_rest["arrival_route"] == "free_agency"
-                else:
-                    d_mask = all_rest["departure_route"].isin(("trade", "waived"))
-                    a_mask = all_rest["departure_route"] == "free_agency"
-                merged["direct"] = _sub_summary(all_rest[d_mask], team_production) if d_mask.any() else {"production": 0, "salary": 0, "per_1m": None, "pct": None}
-                merged["agents"] = _sub_summary(all_rest[a_mask], team_production) if a_mask.any() else {"production": 0, "salary": 0, "per_1m": None, "pct": None}
-        top.append(merged)
-        children = top
-
     for c in children:
         for k in ("production", "salary"):
             c[k] = _clean(c[k])
@@ -420,6 +382,7 @@ def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis):
             "end": end,
             "separate_fa": separate_fa,
             "outflow_basis": outflow_basis,
+            "top_n": TOP_N_CHILDREN,
         },
         "inflow": inflow_groups,
         "outflow": outflow_groups,

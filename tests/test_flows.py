@@ -73,11 +73,23 @@ def test_in_nba_child_spurs():
     assert n["pct"] == pytest.approx(12.925, abs=0.01)
 
 
-def test_in_nba_child_other():
+def test_in_nba_full_children():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
-    n = node(view, "inflow", "in:NBA:Other (4)")
-    assert n["per_1m"] == pytest.approx(17.533, abs=0.01)
-    assert n["pct"] == pytest.approx(1.020, abs=0.01)
+    in_nba = node(view, "inflow", "in:NBA")
+    children = in_nba["children"]
+    assert len(children) == 10
+    # The last 4 (by production) should be Chicago Bulls, Philadelphia 76ers, Orlando Magic and Utah Jazz
+    last4 = set(c["label"] for c in children[-4:])
+    assert last4 == {"Chicago Bulls", "Philadelphia 76ers", "Orlando Magic", "Utah Jazz"}
+    last4_prod = sum(c["production"] for c in children[-4:])
+    assert last4_prod == pytest.approx(248.3, abs=0.5)
+    # in:Free Agency has 14 children, out:NBA has 9, out:Free Agency has 7
+    in_fa = node(view, "inflow", "in:Free Agency")
+    assert len(in_fa["children"]) == 14
+    out_nba = node(view, "outflow", "out:NBA")
+    assert len(out_nba["children"]) == 9
+    out_fa = node(view, "outflow", "out:Free Agency")
+    assert len(out_fa["children"]) == 7
 
 
 def test_in_draft_child_acc():
@@ -176,3 +188,19 @@ def test_inflow_pct_sums_to_100_sepfa_off():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", False, "For team")
     total = sum(g["pct"] for g in view["inflow"] if g["pct"] is not None)
     assert total == pytest.approx(100.0, abs=0.05)
+
+
+def test_children_sorted():
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
+    for side in ("inflow", "outflow"):
+        for group in view[side]:
+            children = group.get("children", [])
+            salaried = [c for c in children if c["rows"] > 0]
+            for i in range(1, len(salaried)):
+                assert salaried[i - 1]["production"] >= salaried[i]["production"], \
+                    f"{group['key']} children not sorted: {salaried[i-1]['label']} ({salaried[i-1]['production']}) < {salaried[i]['label']} ({salaried[i]['production']})"
+
+
+def test_params_top_n():
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
+    assert view["params"]["top_n"] == 6

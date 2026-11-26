@@ -1,244 +1,194 @@
-"""Page layout for the Salaries Analytics Terminal (SPEC v0.0.1 section 9).
-
-Phase 1: static layout with placeholder network, no callbacks.
-"""
+"""Page layout for the Salaries Analytics Terminal (SPEC v0.0.3 §6)."""
 
 from dash import dcc, html
-import dash_cytoscape as cyto
-import dash_mantine_components as dmc
 
+from salaries_terminal.branding import get_branding
 from salaries_terminal.config import DEFAULT_TEAM, DEFAULT_START, DEFAULT_END
 from salaries_terminal.data import load_tables
-from salaries_terminal.styles import STYLESHEET
 
-_tables = load_tables()
-_team_df = _tables["team"]
-_season_df = _tables["season"]
 
-TEAMS = sorted(
-    (row["team_id"], row["team_fullname"])
-    for _, row in _team_df.iterrows()
-)
-TEAM_DATA = [{"value": tid, "label": name} for tid, name in TEAMS]
+_seasons = sorted(load_tables()["season"]["season"].tolist())
+_branding = get_branding()
+_teams_sorted = sorted(_branding["teams"].items(), key=lambda t: t[1]["full"])
 
-SEASONS = _season_df["season"].tolist()
-SEASON_DATA = [{"value": s, "label": s} for s in SEASONS]
+TEAM_OPTIONS = [
+    {
+        "label": html.Span(
+            [html.Img(src=info["logo"], className="h-5 w-5 object-contain"),
+             html.Span(info["full"])],
+            className="flex items-center gap-2",
+        ),
+        "value": tid,
+        "search": info["full"],
+    }
+    for tid, info in _teams_sorted
+]
+
+SEASON_OPTIONS = [{"label": s, "value": s} for s in _seasons]
 
 
 def build_layout():
-    # Panels start retracted (Chief's request: the map fills the screen);
-    # the two title-row buttons bring the empty side/under panels back.
-    return dmc.MantineProvider(
-        html.Div(
-            [
-                dmc.Group(
-                    [
-                        dmc.Title("Salaries Analytics Terminal", order=3),
-                        dmc.Group(
-                            [
-                                dmc.Button(
-                                    "Side panel",
-                                    id="toggle-side",
-                                    variant="subtle",
-                                    size="xs",
-                                ),
-                                dmc.Button(
-                                    "Under panel",
-                                    id="toggle-under",
-                                    variant="subtle",
-                                    size="xs",
-                                ),
-                            ],
-                            gap="xs",
-                        ),
-                    ],
-                    justify="space-between",
-                    style={"padding": "12px 12px 0 12px"},
-                ),
-                html.Div(
-                    [
-                        # -- Left column (70%) --
-                        html.Div(
-                            [
-                                # Main panel (70% height of left column)
-                                dmc.Paper(
-                                    [
-                                        # Controls row 1
-                                        dmc.Group(
-                                            [
-                                                dmc.Select(
-                                                    id="team-select",
-                                                    label="Team",
-                                                    data=TEAM_DATA,
-                                                    value=DEFAULT_TEAM,
-                                                    searchable=True,
-                                                    allowDeselect=False,
-                                                    size="sm",
-                                                    style={"width": 200},
-                                                ),
-                                                dmc.Select(
-                                                    id="metric-select",
-                                                    label="Metric",
-                                                    data=[{"value": "game_score",
-                                                           "label": "Game Score per $1M"}],
-                                                    value="game_score",
-                                                    allowDeselect=False,
-                                                    size="sm",
-                                                    style={"width": 220},
-                                                ),
-                                                dmc.Group(
-                                                    [
-                                                        dmc.Text("Mode", size="sm"),
-                                                        dmc.SegmentedControl(
-                                                            id="mode-control",
-                                                            data=["Per $1M", "% of team"],
-                                                            value="Per $1M",
-                                                            size="sm",
-                                                        ),
-                                                    ],
-                                                    gap="xs",
-                                                ),
-                                            ],
-                                            gap="md",
-                                            mb="xs",
-                                        ),
-                                        # Controls row 2
-                                        dmc.Group(
-                                            [
-                                                dmc.Select(
-                                                    id="season-start",
-                                                    label="Season start",
-                                                    data=SEASON_DATA,
-                                                    value=DEFAULT_START,
-                                                    allowDeselect=False,
-                                                    size="sm",
-                                                    style={"width": 160},
-                                                ),
-                                                dmc.Select(
-                                                    id="season-end",
-                                                    label="Season end",
-                                                    data=SEASON_DATA,
-                                                    value=DEFAULT_END,
-                                                    allowDeselect=False,
-                                                    size="sm",
-                                                    style={"width": 160},
-                                                ),
-                                                dmc.Group(
-                                                    [
-                                                        dmc.Text("Outflow", size="sm"),
-                                                        dmc.SegmentedControl(
-                                                            id="outflow-basis",
-                                                            data=["For team", "For next team"],
-                                                            value="For team",
-                                                            size="sm",
-                                                        ),
-                                                    ],
-                                                    gap="xs",
-                                                ),
-                                            ],
-                                            gap="md",
-                                            mb="xs",
-                                        ),
-                                        # Controls row 3
-                                        dmc.Group(
-                                            [
-                                                dmc.Checkbox(
-                                                    id="separate-fa",
-                                                    label="Separate free agency",
-                                                    checked=True,
-                                                    size="sm",
-                                                ),
-                                                dmc.Text(
-                                                    id="excluded-note",
-                                                    children="",
-                                                    size="xs",
-                                                    c="dimmed",
-                                                ),
-                                                dmc.Button(
-                                                    "← Back to full map",
-                                                    id="back-button",
-                                                    variant="light",
-                                                    size="xs",
-                                                    style={"display": "none"},
-                                                ),
-                                            ],
-                                            gap="md",
-                                            mb="sm",
-                                        ),
-                                        # Map fills remaining space
-                                        html.Div(
-                                            cyto.Cytoscape(
-                                                id="flow-map",
-                                                layout={
-                                                    "name": "preset",
-                                                    "fit": True,
-                                                    "padding": 30,
-                                                },
-                                                style={"width": "100%", "height": "100%"},
-                                                stylesheet=STYLESHEET,
-                                                elements=[],
-                                                autoungrabify=True,
-                                                userZoomingEnabled=False,
-                                                userPanningEnabled=False,
-                                                boxSelectionEnabled=False,
-                                                responsive=True,
-                                            ),
-                                            style={"flex": "1", "minHeight": 0},
-                                        ),
-                                    ],
-                                    withBorder=True,
-                                    style={
-                                        "flex": "7",
-                                        "display": "flex",
-                                        "flexDirection": "column",
-                                        "minHeight": 0,
-                                        "padding": "8px 12px",
-                                    },
-                                ),
-                                # Under panel (30% height of left column)
-                                dmc.Paper(
-                                    id="under-panel",
-                                    withBorder=True,
-                                    style={
-                                        "display": "none",
-                                    },
-                                ),
-                            ],
-                            style={
-                                "flex": "1",
-                                "display": "flex",
-                                "flexDirection": "column",
-                                "minHeight": 0,
-                            },
-                        ),
-                        # -- Side panel (30%) --
-                        dmc.Paper(
-                            id="side-panel",
-                            withBorder=True,
-                            style={
-                                "display": "none",
-                            },
-                        ),
-                    ],
-                    style={
-                        "flex": "1",
-                        "display": "flex",
-                        "flexDirection": "row",
-                        "minHeight": 0,
-                        "gap": "12px",
-                        "padding": "12px",
-                    },
-                ),
-                # Stores
-                dcc.Store(id="flow-view"),
-                dcc.Store(id="ui-state", data={"expanded": None, "focus": None}),
-                dcc.Store(id="panel-state", data={"side": False, "under": False}),
-            ],
-            style={
-                "height": "100vh",
-                "display": "flex",
-                "flexDirection": "column",
-                "overflow": "hidden",
-            },
-        ),
+    return html.Div(
+        className="grid h-screen grid-rows-[auto_1fr] bg-canvas font-sans text-ink antialiased",
+        children=[
+            html.Header(
+                className="flex items-center gap-4 whitespace-nowrap border-b border-line bg-bar px-4 py-2.5",
+                children=[
+                    html.Div(
+                        "Salaries Analytics Terminal",
+                        className="text-[15px] font-semibold tracking-[-0.01em]",
+                    ),
+                    html.Div(
+                        className="flex items-center gap-2",
+                        children=[
+                            html.Span("Team", className="ctl-label"),
+                            html.Div(dcc.Dropdown(
+                                id="team",
+                                options=TEAM_OPTIONS,
+                                value=DEFAULT_TEAM,
+                                clearable=False,
+                                searchable=True,
+                                className="",
+                            ), className="w-[230px] shrink-0 text-[13px]"),
+                        ],
+                    ),
+                    html.Div(
+                        className="flex items-center gap-2",
+                        children=[
+                            html.Span("Seasons", className="ctl-label"),
+                            html.Div(dcc.Dropdown(
+                                id="season-start",
+                                options=SEASON_OPTIONS,
+                                value=DEFAULT_START,
+                                clearable=False,
+                                className="",
+                            ), className="w-[120px] shrink-0 text-[13px]"),
+                            html.Span("\u2013", className="text-ink-3"),
+                            html.Div(dcc.Dropdown(
+                                id="season-end",
+                                options=SEASON_OPTIONS,
+                                value=DEFAULT_END,
+                                clearable=False,
+                                className="",
+                            ), className="w-[120px] shrink-0 text-[13px]"),
+                        ],
+                    ),
+                    html.Div(
+                        className="flex items-center gap-2",
+                        children=[
+                            html.Span("Outflow", className="ctl-label"),
+                            dcc.RadioItems(
+                                id="outflow-basis",
+                                options=[
+                                    {"label": "For team", "value": "For team"},
+                                    {"label": "For next team", "value": "For next team"},
+                                ],
+                                value="For team",
+                                className="seg",
+                                inline=True,
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="flex items-center gap-2",
+                        children=[
+                            html.Span("Separate FA", className="ctl-label"),
+                            dcc.Checklist(
+                                id="separate-fa",
+                                options=[{"label": "Separate FA", "value": "on"}],
+                                value=["on"],
+                                className="switch-wrap",
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="flex items-center gap-2",
+                        children=[
+                            html.Span("Names", className="ctl-label"),
+                            dcc.RadioItems(
+                                id="names",
+                                options=[
+                                    {"label": "Full", "value": "full"},
+                                    {"label": "Nickname", "value": "nick"},
+                                ],
+                                value="full",
+                                className="seg",
+                                inline=True,
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="ml-auto flex items-center gap-2",
+                        children=[
+                            html.Button(
+                                id="btn-guide",
+                                className="tool",
+                                children=[
+                                    html.Img(src="/assets/icons/guide.svg", className="h-4 w-4"),
+                                    "Guide",
+                                ],
+                            ),
+                            html.Button(
+                                id="btn-under",
+                                className="tool px-2",
+                                title="Under panel",
+                                children=[
+                                    html.Img(src="/assets/icons/panel-under.svg", className="h-4 w-4"),
+                                ],
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+            html.Main(
+                id="map-area",
+                className="relative overflow-hidden",
+                children=[
+                    html.H1(
+                        "production flow",
+                        className="pointer-events-none absolute left-6 top-4 z-10 text-[26px] font-semibold tracking-[-0.015em] text-ink",
+                    ),
+                    html.Div(id="flow-map", className="absolute inset-0"),
+                    html.Aside(
+                        id="side-panel",
+                        className="panel guide right-0 top-0 bottom-0 w-[380px] translate-x-full overflow-y-auto border-l border-line px-6 py-5",
+                        children=[
+                            html.Div(
+                                className="flex items-center justify-between",
+                                children=[
+                                    html.H2("Guide", className="text-[15px] font-semibold"),
+                                    html.Button(
+                                        "\u2715",
+                                        id="close-guide",
+                                        className="text-ink-3 hover:text-ink",
+                                    ),
+                                ],
+                            ),
+                            html.Div(id="guide-body"),
+                        ],
+                    ),
+                    html.Aside(
+                        id="under-panel",
+                        className="panel bottom-0 left-0 right-0 h-[210px] translate-y-full border-t border-line px-6 py-4",
+                        children=[
+                            html.Div(
+                                className="flex items-center justify-between",
+                                children=[
+                                    html.H2("Under panel", className="text-[13px] font-semibold text-ink-2"),
+                                    html.Button(
+                                        "\u2715",
+                                        id="close-under",
+                                        className="text-ink-3 hover:text-ink",
+                                    ),
+                                ],
+                            ),
+                            html.P("Empty for now.", className="mt-2 text-[13px] text-ink-3"),
+                        ],
+                    ),
+                ],
+            ),
+            dcc.Store(id="flow-view"),
+            dcc.Store(id="branding", data=_branding),
+            html.Div(id="flow-map-status", hidden=True),
+        ],
     )
