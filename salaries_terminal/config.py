@@ -1,17 +1,31 @@
-"""Constants for the Salaries Analytics Terminal (SPEC v0.0.3)."""
+"""Constants for the NBA Salary-Production Tool (SPEC v0.0.4b)."""
 
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "db" / "nba.duckdb"
 
-APP_TITLE = "Salaries Analytics Terminal"
+APP_TITLE = "NBA Salary-Production Tool"
 
 DEFAULT_TEAM = "BOS"
 DEFAULT_START = "2023-24"
 DEFAULT_END = "2025-26"
 
 TOP_N_CHILDREN = 6
+
+DEFAULT_METRIC = "production"
+SALARY_FLOOR = 500_000
+
+METRICS = {
+    "production": (None,             "pts", "production pts", "production"),
+    "points":     ("avg_pts",        "pts", "points",         "points"),
+    "rebounds":   ("tot_rb",         "reb", "rebounds",       "rebounds"),
+    "assists":    ("asts",           "ast", "assists",        "assists"),
+    "steals":     ("stls",           "stl", "steals",         "steals"),
+    "blocks":     ("blks",           "blk", "blocks",         "blocks"),
+    "threes":     ("thr_pt",         "3pm", "3-pointers",     "3-pointers"),
+    "minutes":    ("minutes_played", "min", "minutes",        "minutes"),
+}
 
 OUT_FOR_TEAM = "For team"
 OUT_FOR_NEXT = "For next team"

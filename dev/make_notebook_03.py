@@ -348,6 +348,156 @@ print("The per-$1M and per-child %s are not added up — they come from the same
         "Empty groups (like Else) exist with all-None values so the map still draws a placeholder. "
         "This is the bridge between the data pipeline and the screen."
     ),
+    nbf.v4.new_markdown_cell(
+        "## Other leagues (v0.0.4)\n\n"
+        "In v0.0.4 the Chief researched where NBA players came from and went "
+        "when the raw data only said \"Other\". For each move the Chief asked: "
+        "did this player come from / go to a specific league outside the NBA? "
+        "A one-time scripted fix "
+        "(`data_fix/other_league/apply_other_league_fix.py`) applied **2,549** "
+        "logged changes to the database, each one recorded in "
+        "`meta.data_fix_log`. The map's \"Other\" now shows real leagues — "
+        "G League, ACB, CBA, and so on — wherever the Chief could find an answer."
+    ),
+    nbf.v4.new_code_cell(
+        'ol = tables["other_league"]\n'
+        'stay = tables["stay"]\n'
+        "\n"
+        "# Departures to other leagues (went-to side)\n"
+        "dep = stay.merge(ol, left_on=\"departure_to\", right_on=\"node_id\", how=\"inner\")\n"
+        "dep_counts = (\n"
+        "    dep.groupby(\"league_name\")\n"
+        "    .size()\n"
+        '    .reset_index(name="departures")\n'
+        '    .sort_values("departures", ascending=False)\n'
+        "    .reset_index(drop=True)\n"
+        ")\n"
+        'print("= Departures to leagues (top 10) =")'
+        "\n"
+        "dep_counts.head(10)\n"
+        "\n"
+        "# Arrivals from other leagues (came-from side)\n"
+        "arr = stay.merge(ol, left_on=\"arrival_from\", right_on=\"node_id\", how=\"inner\")\n"
+        "arr_counts = (\n"
+        "    arr.groupby(\"league_name\")\n"
+        "    .size()\n"
+        '    .reset_index(name="arrivals")\n'
+        '    .sort_values("arrivals", ascending=False)\n'
+        "    .reset_index(drop=True)\n"
+        ")\n"
+        'print("\\n= Arrivals from leagues (top 10) =")'
+        "\n"
+        "arr_counts.head(10)"
+    ),
+    nbf.v4.new_code_cell(
+        "from salaries_terminal.flows import compute_flow_view\n"
+        "\n"
+        "view = compute_flow_view(\n"
+        '    tables, "BOS", "2023-24", "2025-26", True, "For team"\n'
+        ")\n"
+        'else_in = [g for g in view["inflow"] if g["label"] == "Else"][0]\n'
+        'print("in:Else children (BOS default view, separate FA on):")\n'
+        "for ch in else_in[\"children\"]:\n"
+        '    pct = f"{ch[\'pct\']:.3f}%" if ch["pct"] is not None else "\u2014"\n'
+        '    print(f"  {ch["label"]}: production={ch["production"]:.1f}, '
+        'pct={pct}")'
+    ),
+    nbf.v4.new_markdown_cell(
+        "## Stat menu and unsalaried rows (v0.0.4b)\n\n"
+        "In v0.0.4b the app gained a **stat menu** that lets you switch "
+        "the metric that `production` means.  The eight choices are "
+        "all lowercase, and the top-bar title doubles as the menu:\n\n"
+        "| Menu key | Per-game column | Unit |\n"
+        "|---|---|---|\n"
+        "| `production` | Game Score \u00d7 games | pts |\n"
+        "| `points` | avg_pts \u00d7 games | pts |\n"
+        "| `rebounds` | tot_rb \u00d7 games | reb |\n"
+        "| `assists` | asts \u00d7 games | ast |\n"
+        "| `steals` | stls \u00d7 games | stl |\n"
+        "| `blocks` | blks \u00d7 games | blk |\n"
+        "| `threes` | thr_pt \u00d7 games | 3pm |\n"
+        "| `minutes` | minutes_played \u00d7 games | min |\n\n"
+        "Every stat is per-game \u00d7 games.  Production still defaults "
+        "to Game Score \u00d7 games, but from v0.0.4b the `production` "
+        "column means **the selected metric\u2019s season total**."
+    ),
+    nbf.v4.new_code_cell(
+        "from salaries_terminal.config import METRICS\n"
+        'print("METRICS keys:", list(METRICS.keys()))'
+    ),
+    nbf.v4.new_markdown_cell(
+        "### Unsalaried rows: counted in totals and %, not per $1M\n\n"
+        "Rows without a salary (`has_salary` is False) now count "
+        "in the team\u2019s total production and in each group\u2019s "
+        "production and %.  But they are **excluded from the per $1M "
+        "calculation** \u2014 you cannot divide by zero salary.\n\n"
+        "This means a group of players who have production but no "
+        "salary still contributes to the team total, but its per $1M "
+        "is `None`.  The Grizzlies child under Free Agency is an "
+        "example:"
+    ),
+    nbf.v4.new_code_cell(
+        'view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")\n'
+        'for g in view["inflow"]:\n'
+        '    if g["label"] == "Free Agency":\n'
+        '        for c in g["children"]:\n'
+        '            if "Grizzlies" in c["label"] or "Memphis" in c["label"]:\n'
+        '                print(f"Child: {c[\'label\']}")\n'
+        '                print(f"  production = {c[\'production\']:.1f}")\n'
+        '                print(f"  per_1m     = {c[\'per_1m\']}")\n'
+        '                print(f"  salary     = {c[\'salary\']}")\n'
+        "                print()\n"
+        '                print("The Memphis Grizzlies child has ~7.2 production '
+        "from unsalaried rows, so its per_1m is None.\")"
+    ),
+    nbf.v4.new_markdown_cell(
+        "The Grizzlies child has about 7.2 production, but no salary "
+        "\u2014 so its per $1M is `None`.  The player count and "
+        "production still feed into the team totals and percentages, "
+        "but the per $1M column shows nothing.  Never a \u201c\u2014\u201d "
+        "on screen: the parameter serialisation handles it.\n\n"
+        "### Empty groups are hidden\n\n"
+        "If an entire group has no rows at all \u2014 for example, "
+        "Else when every row has a known arrival route \u2014 the group "
+        "is simply not drawn.  v0.0.3 drew a placeholder; v0.0.4b "
+        "omits it entirely.  The map shows only groups that have data."
+    ),
+    nbf.v4.new_markdown_cell(
+        "## Kept vs left: what share of the output is still here\n\n"
+        "Under the team box, in for-team mode: of everything the team "
+        "produced in the selected seasons, the share earned by players "
+        "still on the roster at the end of those seasons (kept), and by "
+        "players who departed along the way (left). In portfolio terms: "
+        "of all the returns earned this period, how much came from "
+        "holdings you still own, and how much from positions you sold. "
+        "It\u2019s weighted by output (a departed star moves it a lot; "
+        "a departed bench player barely does)."
+    ),
+    nbf.v4.new_code_cell(
+        'from salaries_terminal.cache import cached_flow_view\n'
+        '\n'
+        'view = cached_flow_view("BOS", "2023-24", "2025-26", True, "For team")\n'
+        'team_prod = view["team"]["production"]\n'
+        'left_prod = sum(g["production"] for g in view["outflow"] if g["production"] is not None)\n'
+        'kept_prod = team_prod - left_prod\n'
+        'print(f"Production \u2014 kept: {kept_prod:.1f} pts ({kept_prod/team_prod*100:.1f}%), '
+        'left: {left_prod:.1f} pts ({left_prod/team_prod*100:.1f}%)")\n'
+        '\n'
+        'view_min = cached_flow_view("BOS", "2023-24", "2025-26", True, "For team", metric="minutes")\n'
+        'team_min = view_min["team"]["production"]\n'
+        'left_min = sum(g["production"] for g in view_min["outflow"] if g["production"] is not None)\n'
+        'kept_min = team_min - left_min\n'
+        'print(f"Minutes \u2014 kept: {kept_min:.1f} ({kept_min/team_min*100:.1f}%), '
+        'left: {left_min:.1f} ({left_min/team_min*100:.1f}%)")'
+    ),
+    nbf.v4.new_markdown_cell(
+        "With minutes selected, the kept/left split tells you how much "
+        "of the rotation is still here \u2014 the share of total minutes "
+        "played in the window by players who are still on the roster. "
+        "A low kept number means a lot of turnover in the rotation; "
+        "a high kept number means the same players are logging most of "
+        "the minutes across all the seasons."
+    ),
 ]
 
 nbf.write(nb, "notebooks/03_inflows_and_outflows.ipynb")

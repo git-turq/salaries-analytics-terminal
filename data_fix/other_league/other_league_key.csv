@@ -1,0 +1,77 @@
+﻿kind,code,name,applies_to,country,node_id,db_effect,notes
+ANSWER,KEEP,The current record is already right,ARRIVAL;DEPARTURE;DRAFT_PREV,,,no change,use when you're confident nothing is missing
+ANSWER,FROM_LEAGUE,Came to this NBA team from a non-NBA league,ARRIVAL,,,stay.arrival_route='other_league'; stay.arrival_from=<node_id of league_code>,needs league_code
+ANSWER,FROM_COLLEGE,"First pro contract straight from college / high school / prep (undrafted), no league in between",ARRIVAL,,,stay.arrival_route='free_agency'; stay.arrival_from=NULL,same as today for free-agent rows; fixes rows that had no route
+ANSWER,FROM_NBA_TEAM,Signed as a free agent; his previous team was an NBA team the record missed,ARRIVAL,,,stay.arrival_route='free_agency'; stay.arrival_from=<team.node_id of team_code>,needs team_code
+ANSWER,COMEBACK,"Returned after retiring / sitting out, without playing in any league in between",ARRIVAL,,,stay.arrival_route=NULL; stay.arrival_from=NULL,the schema's comeback form
+ANSWER,TO_LEAGUE,"After leaving this NBA team, his next pro stop was a non-NBA league",DEPARTURE,,,stay.departure_route='other_league'; stay.departure_to=<node_id of league_code>,needs league_code; even if he later came back to the NBA
+ANSWER,RETIRED,Stopped playing pro basketball (or never played pro again),DEPARTURE,,,stay.departure_route='retirement'; stay.departure_to=NULL,includes simply never signing again
+ANSWER,TO_NBA_TEAM,His next stop was an NBA team the record missed,DEPARTURE,,,stay.departure_route='free_agency'; stay.departure_to=<team.node_id of team_code>,needs team_code; rare
+ANSWER,PREV_LEAGUE,Before the draft he played professionally in a non-NBA league,DRAFT_PREV,,,stay.arrival_from=<node_id of league_code> (arrival_route stays 'draft'),needs league_code (schema rule H6)
+ANSWER,NO_LEAGUE,Drafted out of college / high school / prep; no pro league before the draft,DRAFT_PREV,,,no change (arrival_from stays NULL),
+ANSWER,UNKNOWN,Not sure,ARRIVAL;DEPARTURE;DRAFT_PREV,,,no change,always better than guessing
+LEAGUE,GLEAGUE,NBA G League (incl. D-League),league_code,USA,31,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id",
+LEAGUE,GLI,G League Ignite,league_code,USA,32,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id",
+LEAGUE,OTE,Overtime Elite,league_code,USA,33,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id",
+LEAGUE,ACB,Liga ACB,league_code,Spain,34,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LEB,LEB Oro / Spanish lower divisions,league_code,Spain,35,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LNB,LNB Pro A (Betclic Elite),league_code,France,36,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LBA,Lega Basket Serie A,league_code,Italy,37,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BSL,Basketbol Super Ligi,league_code,Turkey,38,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,GBL,Greek Basket League,league_code,Greece,39,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,VTB,VTB United League,league_code,Russia,40,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,ISBL,Israeli Basketball Premier League,league_code,Israel,41,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,ABA,ABA League (Adriatic),league_code,Balkans,42,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BBL,Basketball Bundesliga,league_code,Germany,43,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LKL,Lithuanian Basketball League,league_code,Lithuania,44,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,PLK,Polish Basketball League,league_code,Poland,45,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BNXT,BNXT League / Belgian & Dutch leagues,league_code,Belgium/Netherlands,46,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,CBA,Chinese Basketball Association,league_code,China,47,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BLG,B.League,league_code,Japan,48,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,KBL,Korean Basketball League,league_code,South Korea,49,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,PBA,Philippine Basketball Association,league_code,Philippines,50,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,TWN,Taiwan pro leagues (P. League+ / T1 / TPBL / SBL),league_code,Taiwan,51,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,NBL,"National Basketball League (Australia, incl. NZ clubs)",league_code,Australia,52,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,ABL,ASEAN Basketball League,league_code,Southeast Asia,53,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LNB_ARG,Liga Nacional de Basquet,league_code,Argentina,54,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,NBB,Novo Basquete Brasil,league_code,Brazil,55,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BSN,Baloncesto Superior Nacional,league_code,Puerto Rico,56,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LPB,Liga Profesional de Baloncesto,league_code,Venezuela,57,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,LNBP,Liga Nacional de Baloncesto Profesional,league_code,Mexico,58,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,CEBL,Canadian Elite Basketball League,league_code,Canada,59,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,NBL_CAN,National Basketball League of Canada,league_code,Canada,60,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BIG3,BIG3,league_code,USA,61,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,ABA_USA,American Basketball Association (US minor league),league_code,USA,62,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,BAL,Basketball Africa League,league_code,Africa,63,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,MIDEAST,"Middle East leagues (Lebanon, Qatar, UAE, Bahrain, Iran, Saudi...)",league_code,Middle East,64,"create other_league(league_id, node_id, league_name) + node(node_id,'league') if missing; then point the stay at node_id","use the player's domestic league, not EuroLeague/EuroCup/BCL"
+LEAGUE,OTHER,Any league not listed: write its name in league_detail,league_code,,,"PM/engineer reads league_detail, adds a new league row with the next free node_id, then applies",
+TEAM,ATL,Atlanta Hawks,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,BOS,Boston Celtics,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,BRK,Brooklyn Nets,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,CHI,Chicago Bulls,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,CHO,Charlotte Hornets,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,CLE,Cleveland Cavaliers,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,DAL,Dallas Mavericks,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,DEN,Denver Nuggets,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,DET,Detroit Pistons,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,GSW,Golden State Warriors,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,HOU,Houston Rockets,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,IND,Indiana Pacers,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,LAC,Los Angeles Clippers,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,LAL,Los Angeles Lakers,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,MEM,Memphis Grizzlies,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,MIA,Miami Heat,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,MIL,Milwaukee Bucks,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,MIN,Minnesota Timberwolves,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,NOP,New Orleans Pelicans,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,NYK,New York Knicks,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,OKC,Oklahoma City Thunder,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,ORL,Orlando Magic,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,PHI,Philadelphia 76ers,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,PHO,Phoenix Suns,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,POR,Portland Trail Blazers,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,SAC,Sacramento Kings,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,SAS,San Antonio Spurs,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,TOR,Toronto Raptors,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,UTA,Utah Jazz,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"
+TEAM,WAS,Washington Wizards,team_code,USA/Canada,,use team.node_id for this team_id,"use these codes exactly (BRK, CHO, PHO...)"

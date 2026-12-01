@@ -122,7 +122,7 @@ Whole page: `html.Div(className="grid h-screen grid-rows-[auto_1fr] bg-canvas fo
 
 | Item | Component and id | Details |
 |---|---|---|
-| App name | `html.Div("Salaries Analytics Terminal")` | `text-[15px] font-semibold tracking-[-0.01em]`. Regular case. **No colored square** |
+| App name | SPT logo `spt_mark.png` (22 px tall) + `"NBA Salary-Production Tool"` | `text-[14px] font-semibold`. Regular case. **No colored square**. Renamed and logo added in FIX_v0.0.3c; the tab icon is `assets/favicon.ico` |
 | Team | label `Team` + `dcc.Dropdown(id="team")` | all 30 teams sorted by full name. Each option's label is a component: `html.Span([html.Img(src=logo, className="h-5 w-5 object-contain"), html.Span(full)], className="flex items-center gap-2")`, plus `"search": full`. `value="BOS"`, `clearable=False`, `searchable=True`. **Wrap it** in `html.Div(className="w-[230px] shrink-0 text-[13px]")`. Dash 4 puts `className` on an inner button set to 100% of a shrinking wrapper, so the width must be on our own wrapper (FIX_v0.0.3a) |
 | Seasons | label `Seasons` + `dcc.Dropdown(id="season-start")`, a "–", `dcc.Dropdown(id="season-end")` | all 22 seasons. Defaults 2023-24 and 2025-26. `clearable=False`. Each one wrapped in `html.Div(className="w-[120px] shrink-0 text-[13px]")` |
 | Outflow | label `Outflow` + `dcc.RadioItems(id="outflow-basis")` | options "For team" / "For next team"; value "For team"; `className="seg"`, `inline=True`. Styled as a segmented control by §9.2's Dash override CSS |

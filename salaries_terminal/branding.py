@@ -43,8 +43,22 @@ def get_branding() -> dict:
             "logo": f"/assets/logos/conf/{info['file']}",
         }
 
+    with open(branding_dir / "league_branding.json") as f:
+        league_branding = json.load(f)
+
+    leagues = {}
+    for code, info in league_branding.items():
+        leagues[info["name"]] = {
+            "code": code,
+            "short": info["short"],
+            "country": info["country"],
+            "color": info["color"],
+            "logo": info["logo"],
+        }
+
     return {
         "teams": teams,
         "by_full": by_full,
         "conferences": conferences,
+        "leagues": leagues,
     }

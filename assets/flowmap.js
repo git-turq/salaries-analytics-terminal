@@ -1,11 +1,15 @@
-// flowmap.js — Salaries Analytics Terminal v0.0.3
+// flowmap.js — NBA Salary-Production Tool v0.0.3
 // Ported from docs/design/mockups_R3/index.html second <script> block.
 
 var SVGNS = "http://www.w3.org/2000/svg";
 var GV = { "Draft": "draft", "NBA": "nba", "Free Agency": "fa", "Else": "other" };
 
 var fmtP = function(p) { return (p === null || p === undefined) ? "\u2014" : Math.round(p).toLocaleString("en-US"); };
-var fmtPct = function(p) { return p.toFixed(1) + "%"; };
+var fmtPct = function(p) {
+  if (p > 0 && p < 0.05) return "<0.1%";
+  if (p >= -0.05 && p < 0) return ">-0.1%";
+  return p.toFixed(1) + "%";
+};
 var esc = function(s) { return String(s).replace(/[&<>"]/g, function(c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]; }); };
 
 var bandW = function(p, maxP, min, span) { return (!p ? 0 : p < 0 ? min : min + span * Math.min(1, p / maxP)); };
@@ -13,7 +17,7 @@ var bandW = function(p, maxP, min, span) { return (!p ? 0 : p < 0 ? min : min + 
 var state = { viewSig: null, open: {}, more: {}, focus: null };
 var nodes = [], bands = [];
 var world = null, bandsSvg = null, backBtn = null, wrap = null;
-var _view = null, _branding = null, _names = "full";
+var _view = null, _branding = null, _names = "full", _per1mMode = false;
 var reduce = false;
 
 function identify(c) {
@@ -24,6 +28,8 @@ function identify(c) {
   var teams = _branding.teams;
   var confs = _branding.conferences;
   if (byFull[label]) { var id = byFull[label], t = teams[id]; return { type: "team", id: id, t: t, strong: t.strong, tint: t.tint, logo: t.logo }; }
+  var lg = _branding.leagues && _branding.leagues[label];
+  if (lg) return { type: "league", lg: lg, strong: lg.color, tint: lg.color, logo: lg.logo };
   if (confs[label]) return { type: "conf", strong: confs[label].color, tint: confs[label].color, logo: confs[label].logo };
   return { type: "plain" };
 }
@@ -36,16 +42,36 @@ function kidsFor(g) {
   if (all.length <= topN + 1) return all;
   var rest = all.slice(topN);
   var sumProd = rest.reduce(function(a, c) { return a + (c.production || 0); }, 0);
-  return all.slice(0, topN).concat([{
+  var more = {
     key: g.key + ":more", _more: rest.length, label: "+" + rest.length + " more",
     production: sumProd,
     pct: _view.team.production ? sumProd / _view.team.production * 100 : 0
-  }]);
+  };
+  if (_per1mMode) {
+    var sumSalProd = rest.reduce(function(a, c) { return a + (c.per_1m !== null && c.per_1m !== undefined ? c.per_1m * (c.salary || 0) / 1e6 : 0); }, 0);
+    var sumSal = rest.reduce(function(a, c) { return a + (c.salary || 0); }, 0);
+    more.per_1m = sumSal > 0 ? sumSalProd / (sumSal / 1e6) : null;
+  }
+  return all.slice(0, topN).concat([more]);
 }
 
 function nums(d) {
-  var none = !d.production, neg = d.production < 0;
-  var pts = '<span class="pts' + (neg ? " neg" : "") + (none ? " dash" : "") + '">' + (none ? "\u2014" : fmtP(d.production) + " pts") + "</span>";
+  if (_per1mMode) {
+    var p1m = d.per_1m;
+    var first = p1m !== null && p1m !== undefined ? p1m.toFixed(1) + "/$1M" : "";
+    var num1 = '<span class="pts">' + first + "</span>";
+    var teamRate = _view.team.per_1m;
+    var ratio = p1m !== null && p1m !== undefined && teamRate !== null && teamRate > 0 ? p1m / teamRate : null;
+    var num2 = "";
+    if (ratio !== null) {
+      var cls = ratio >= 1 ? " above" : " below";
+      num2 = '<span class="pct' + cls + '">' + ratio.toFixed(1) + "\u00D7 team</span>";
+    }
+    return '<div class="nums">' + num1 + num2 + "</div>";
+  }
+  var none = d.production === null || d.production === undefined, neg = d.production < 0;
+  var unit = _view.params.unit;
+  var pts = '<span class="pts' + (neg ? " neg" : "") + '">' + (none ? "" : fmtP(d.production) + " " + unit) + "</span>";
   var pct = !none && d.pct !== null && d.pct !== undefined ? '<span class="pct' + (neg ? " neg" : "") + '">' + fmtPct(d.pct) + "</span>" : "";
   return '<div class="nums">' + pts + pct + "</div>";
 }
@@ -67,6 +93,7 @@ function build() {
     var sgn = side === "in" ? -1 : 1;
     if (state.focus && state.focus.indexOf(side + ":") !== 0) return;
     var shown = state.focus ? groups.filter(function(g) { return g.key === state.focus; }) : groups;
+    if (_per1mMode) shown = shown.filter(function(g) { return (g.salary || 0) >= _view.params.salary_floor && g.per_1m !== null && g.per_1m !== undefined; });
     var gn = shown.map(function(g) {
       return { id: g.key, kind: "group", side: side, g: g, gv: GV[g.label], w: G.w, h: G.h, x: sgn * G.x,
                open: (state.focus === g.key || state.open[side] === g.key) && g.children.length > 0 };
@@ -84,7 +111,23 @@ function build() {
 
     var og = gn.find(function(n) { return n.open; });
     if (!og) return;
-    var kids = kidsFor(og.g), cols = kids.length > 8 ? 2 : 1, rows = Math.ceil(kids.length / cols);
+    var kids;
+    if (_per1mMode) {
+      var rateable = og.g.children.filter(function(c) {
+        return (c.salary || 0) >= _view.params.salary_floor && c.per_1m !== null && c.per_1m !== undefined;
+      });
+      var rateableSum = rateable.reduce(function(a, c) { return a + (c.production || 0); }, 0);
+      kids = kidsFor(Object.assign({}, og.g, { children: rateable, production: rateableSum }));
+    } else {
+      kids = kidsFor(og.g);
+    }
+    if (kids.length === 0) {
+      var idx = nodes.indexOf(og);
+      if (idx >= 0) nodes.splice(idx, 1);
+      bands = bands.filter(function(b) { return b.a !== og.id && b.b !== og.id; });
+      return;
+    }
+    var cols = kids.length > 8 ? 2 : 1, rows = Math.ceil(kids.length / cols);
     kids.forEach(function(c, i) {
       var col = Math.floor(i / rows), row = i % rows;
       var cn = { id: c.key, kind: "tile", side: side, c: c, gkey: og.g.key, who: identify(c), w: C.w, h: C.h,
@@ -99,7 +142,7 @@ function build() {
 
 function render() {
   var v = _view, T = _branding.teams[v.team.team_id];
-  world.querySelectorAll(".node, .mag, .ghost, .gdot, .sidehint").forEach(function(e) { e.remove(); });
+  world.querySelectorAll(".node, .mag, .ghost, .gdot, .sidehint, .hubnote").forEach(function(e) { e.remove(); });
   backBtn.classList.toggle("hidden", !state.focus);
   bandsSvg.innerHTML = "";
   var byId = {};
@@ -110,27 +153,32 @@ function render() {
     if (n.kind === "hub") {
       el.innerHTML = '<div class="flex items-center gap-3.5"><img class="h-16 w-16 object-contain" src="' + esc(T.logo) + '" alt="' + esc(T.full) + ' logo">'
         + '<div>' + (_names === "full" ? '<div class="city">' + esc(T.city) + "</div>" : "") + '<div class="nm">' + esc(T.nick) + "</div></div></div>"
-        + '<div class="total">' + fmtP(v.team.production) + '<span class="unit">production pts</span></div>';
+        + '<div class="total">' + (_per1mMode ? v.team.per_1m.toFixed(1) : fmtP(v.team.production)) + '<span class="unit">' + (_per1mMode ? "per $1M \u00B7 team rate" : v.params.unit_long) + '</span></div>';
     } else if (n.kind === "group") {
       el.style.setProperty("--gfill", "var(--g-" + n.gv + ")");
       el.style.setProperty("--gband", "var(--g-" + n.gv + "-b)");
       el.innerHTML = '<div class="nm">' + (n.g.label === "Else" ? "Other" : esc(n.g.label)) + "</div>" + nums(n.g);
       if (n.g.children.length) {
         el.classList.add("click"); el.setAttribute("role", "button"); el.tabIndex = 0;
-        el.onclick = function() { if (state.focus) return; state.open[n.side] = state.open[n.side] === n.g.key ? null : n.g.key;
-                                   if (!state.open[n.side]) state.focus = null; build(); };
+        el.onclick = function() {
+          if (state.focus) { state.focus = null; build(); return; }   // same as Back (FIX_v0.0.3c)
+          state.open[n.side] = state.open[n.side] === n.g.key ? null : n.g.key;
+          if (!state.open[n.side]) state.focus = null;
+          build();
+        };
       }
       if (n.open) el.classList.add("open");
       if (n.open) { var d = document.createElement("div"); d.className = "gdot"; d.style.setProperty("--gband", "var(--g-" + n.gv + "-b)"); n.dot = d; world.appendChild(d); }
     } else {
       var w = n.who;
-      if (w.type === "team" || w.type === "conf") {
+      if (w.type === "team" || w.type === "conf" || w.type === "league") {
         el.style.setProperty("--c-tint", w.tint);
         el.style.setProperty("--c-strong", w.strong);
         el.style.setProperty("--c-ink2", "color-mix(in srgb, " + w.strong + " 55%, #1C1C1C)");
       } else el.classList.add(w.type === "more" || w.type === "fewer" ? "more" : "plain");
       var name;
       if (w.type === "team") name = (_names === "full" ? '<div class="city">' + esc(w.t.city) + "</div>" : "") + '<div class="nm">' + esc(w.t.nick) + "</div>";
+      else if (w.type === "league") name = (_names === "full" ? '<div class="city">' + esc(w.lg.country) + "</div>" : "") + '<div class="nm">' + esc(w.lg.short) + "</div>";
       else if (w.type === "more") name = '<div class="nm text-ink-2">+' + w.k + " more</div>";
       else if (w.type === "fewer") name = '<div class="nm text-ink-2">Show fewer</div>';
       else name = '<div class="nm">' + esc(n.c.label) + "</div>";
@@ -156,6 +204,16 @@ function render() {
       n.mag = mg; world.appendChild(mg);
     }
   });
+
+  var hu = byId["hub"];
+  if (hu && !_per1mMode && !state.focus && _view.params.outflow_basis === "For team" && _view.team.production > 0) {
+    var lSum = _view.outflow.reduce(function(a, g) { return a + (g.production || 0); }, 0);
+    var lPct = lSum / _view.team.production * 100;
+    var kPct = 100 - lPct;
+    var d = document.createElement("div"); d.className = "hubnote";
+    d.innerHTML = '<span class="v">' + kPct.toFixed(1) + '%</span> <span class="lbl">kept</span> \u00B7 <span class="v">' + lPct.toFixed(1) + '%</span> <span class="lbl">left</span>';
+    hu.note = d; world.appendChild(d);
+  }
 
   ["in", "out"].forEach(function(side) {
     var gs = nodes.filter(function(n) { return n.kind === "group" && n.side === side; });
@@ -220,6 +278,7 @@ function frame(t) {
       if (n.mag) { n.mag.style.left = (X + sg * (n.w / 2 + 9) - 12) + "px"; n.mag.style.top = (Y - 38) + "px"; }
       if (n.ghost) { n.ghost.style.left = (X - 62) + "px"; n.ghost.style.top = (Y - n.h / 2 - 38) + "px"; }
       if (n.dot) { n.dot.style.left = (X + sg * (n.w / 2 + 9) - 5) + "px"; n.dot.style.top = Y + "px"; }
+      if (n.note) { n.note.style.left = X + "px"; n.note.style.top = (Y + n.h / 2 + 14) + "px"; }
     });
     bands.forEach(function(b) {
       var A = b.A, B = b.B;
@@ -251,7 +310,7 @@ function hoverHandler(e) {
 
 window.dash_clientside = Object.assign({}, window.dash_clientside, {
   sat: {
-    render_map: function(view, names, branding) {
+    render_map: function(view, names, per1m, branding) {
       if (!view || !branding) return "";
       try {
         var T = branding.teams[view.team.team_id];
@@ -295,6 +354,7 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
         _view = view;
         _branding = branding;
         _names = names;
+        _per1mMode = per1m && per1m.indexOf("on") >= 0;
 
         build();
 

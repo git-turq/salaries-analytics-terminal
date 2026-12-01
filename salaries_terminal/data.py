@@ -8,6 +8,7 @@ from salaries_terminal.config import DB_PATH
 STAT_COLS = [
     "avg_pts", "field_goals", "fg_att", "fre_att", "free_thr",
     "off_rb", "def_rb", "stls", "asts", "blks", "fouls", "tnvs",
+    "tot_rb", "thr_pt", "minutes_played",
     "games", "cash_salary",
 ]
 
@@ -32,6 +33,9 @@ def load_tables() -> dict:
         season = con.execute(
             "SELECT season FROM season ORDER BY season"
         ).df()
+        other_league = con.execute(
+            "SELECT league_id, node_id, league_name FROM other_league"
+        ).df()
     finally:
         con.close()
 
@@ -44,4 +48,5 @@ def load_tables() -> dict:
         "player": player,
         "college": college,
         "season": season,
+        "other_league": other_league,
     }

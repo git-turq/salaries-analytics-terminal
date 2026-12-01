@@ -392,6 +392,66 @@ cells.append(nbf.v4.new_markdown_cell(
 ))
 
 # ---------------------------------------------------------------------------
+# Section 8: Reading per $1M
+# ---------------------------------------------------------------------------
+cells.append(nbf.v4.new_markdown_cell(
+    "## 8. Reading per $1M: a return on that slice of payroll\n\n"
+    "A group\u2019s per $1M number tells us what each million dollars "
+    "of salary in that group delivered in production.  Think of it like "
+    "a rate of return on every million you invested.\n\n"
+    "**Above the team rate = a higher return on that slice of payroll.**  "
+    "When a group\u2019s per $1M is higher than the team\u2019s overall "
+    "per $1M, every dollar you spent in that group bought more output "
+    "than the team\u2019s average dollar did.  You got a better deal there.\n\n"
+    "**Below the team rate** isn\u2019t automatically bad.  "
+    "Stars are paid for scarcity: a max-contract player costs a lot "
+    "but is hard to replace.  The question is whether the lower return "
+    "is justified by what the player does that the numbers don\u2019t "
+    "capture \u2014 leadership, playoff experience, drawing fans."
+))
+cells.append(nbf.v4.new_code_cell(
+    '# For BOS default view: each inflow group per_1m, team rate, and ratio\n'
+    "view = compute_flow_view(load_tables(), \"BOS\", \"2023-24\", \"2025-26\", True, \"For team\")\n"
+    'team_pm = view["team"]["per_1m"]\n'
+    'print(f"Team per $1M: {team_pm:.2f}\\n")\n'
+    'print(f"{\'Group\':15s}  {\'Per $1M\':>9s}  {\'Ratio\':>6s}")\n'
+    'print("-" * 35)\n'
+    'for g in view["inflow"]:\n'
+    '    if g["per_1m"] is not None:\n'
+    '        ratio = g["per_1m"] / team_pm\n'
+    '        print(f\"{g[\'label\']:15s}  {g[\'per_1m\']:9.2f}  {ratio:6.1f}\")\n'
+    '    else:\n'
+    '        print(f\"{g[\'label\']:15s}  {\'None\':>9s}  {\'N/A\':>6s}\")'
+))
+cells.append(nbf.v4.new_markdown_cell(
+    "Reading the output above:\n\n"
+    "* **Free Agency** at 3.6\u00d7 the team rate means cheap signings "
+    "punched well above their cost.  Free agents the Celtics picked up "
+    "for small salaries delivered far more per dollar than the team average.\n\n"
+    "* **Draft** and **NBA** below the team rate means those groups "
+    "cost more per unit of output \u2014 max contracts and high draft "
+    "picks are priced for scarcity, not efficiency.\n\n"
+    "* **Else** above the team rate includes special cases like "
+    "comebacks and expansion-draft acquisitions, which often come "
+    "at below-market salaries."
+))
+cells.append(nbf.v4.new_markdown_cell(
+    "### The $500K guard: why tiny salaries make the ratio meaningless\n\n"
+    "A rookie on a minimum contract earns about $4,600 per season.  "
+    "If that rookie has even a modest Game Score, his per $1M number "
+    "can be 600\u00d7 or more \u2014 a number that dominates every "
+    "comparison and makes the rest of the map unreadable.\n\n"
+    "v0.0.4b introduces a **$500K salary floor**.  Groups whose total "
+    "salary is below $500K are hidden when the per $1M switch is on.  "
+    "They aren\u2019t lost \u2014 they return when you turn the switch "
+    "off.  The point is: at tiny salary levels the ratio is not "
+    "meaningful; you need enough salary mass for the per-dollar "
+    "comparison to make sense.\n\n"
+    "Empty groups (a group with no rows at all) are simply not drawn.  "
+    "The map shows only groups that have data."
+))
+
+# ---------------------------------------------------------------------------
 # Write
 # ---------------------------------------------------------------------------
 nb.cells = cells

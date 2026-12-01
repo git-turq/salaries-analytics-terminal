@@ -54,6 +54,13 @@ def build_guide(view, branding, names):
             ],
             className="calc",
         ),
+        html.H3("The stat menu"),
+        html.P(
+            '"production" is production points: Game Score × games. '
+            "The other choices are plain box-score totals: per-game average × games played, "
+            "in their own units (pts, reb, ast, stl, blk, 3pm, min). "
+            "Totals weight each player by how many games he played."
+        ),
         html.H3("% of team"),
         html.P("A box's production divided by the team's total for the seasons picked."),
         html.Div(
@@ -79,15 +86,48 @@ def build_guide(view, branding, names):
             "On: free-agent signings get their own group. Off: they fold "
             "into NBA (from another team) or Other (no previous team)."
         ),
+        html.H3("Per $1M: return on payroll"),
+        html.P(
+            "Turn on per $1M to see how much each box produced for every $1M it was paid. "
+            "The team's own rate is the benchmark. Above the team rate means a higher return "
+            "on that slice of payroll: each $1M bought more than the team's average dollar did. "
+            "Below isn't automatically bad: stars are paid for being scarce, so a group holding "
+            "max contracts often sits below the team rate. Boxes paid less than $500K in total "
+            "are left out of this view, because tiny salaries make the rate meaningless. They "
+            "come back when per $1M is turned off."
+        ),
         html.H3('"+ more"'),
         html.P(
             "Each group shows its six largest sources; the rest are "
             "combined into one box. Click it to list them all."
         ),
+        html.H3("Other leagues"),
+        html.P(
+            'Other on the came-from side now includes players who arrived from '
+            'leagues outside the NBA (the G League, Europe, China, Australia…). '
+            'On the went-to side it includes players who left for them. Draft '
+            'can show the pro league a player came from before the draft. '
+            'These moves come from a one-time research pass done for this '
+            'project. Treat any single move as a best estimate.'
+        ),
+        html.H3("Kept \u00b7 left"),
+        html.P(
+            "Under the team box, in for-team mode: of everything the team "
+            "produced in the selected seasons, the share earned by players "
+            "still on the roster at the end of those seasons (kept), and by "
+            "players who departed along the way (left). In portfolio terms: "
+            "of all the returns earned this period, how much came from "
+            "holdings you still own, and how much from positions you sold. "
+            "It\u2019s weighted by output (a departed star moves it a lot; "
+            "a departed bench player barely does). With minutes selected, "
+            "it shows how much of the rotation is still here. Neither number "
+            "is good or bad on its own; it describes turnover."
+        ),
         html.H3("What's left out"),
         html.P(
-            f"Regular season only. Player-seasons with no recorded salary are "
-            f"left out ({view['team']['excluded_no_salary']} in this view)."
+            f"Regular season only. Player-seasons with no recorded salary "
+            f"(often two-way or 10-day contracts) count in totals and % of team, "
+            f"but not in per $1M ({view['team']['excluded_no_salary']} in this view)."
         ),
     ]
 

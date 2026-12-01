@@ -42,35 +42,35 @@ def test_in_draft():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "inflow", "in:Draft")
     assert n["per_1m"] == pytest.approx(36.968, abs=0.01)
-    assert n["pct"] == pytest.approx(42.804, abs=0.01)
+    assert n["pct"] == pytest.approx(42.613, abs=0.01)
 
 
 def test_in_nba():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "inflow", "in:NBA")
     assert n["per_1m"] == pytest.approx(33.497, abs=0.01)
-    assert n["pct"] == pytest.approx(35.619, abs=0.01)
+    assert n["pct"] == pytest.approx(35.459, abs=0.01)
 
 
 def test_in_free_agency():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "inflow", "in:Free Agency")
-    assert n["per_1m"] == pytest.approx(138.090, abs=0.01)
-    assert n["pct"] == pytest.approx(21.577, abs=0.01)
+    assert n["per_1m"] == pytest.approx(152.359, abs=0.01)
+    assert n["pct"] == pytest.approx(15.352, abs=0.01)
 
 
 def test_in_else():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "inflow", "in:Else")
-    assert n["per_1m"] is None
-    assert n["pct"] is None
+    assert n["per_1m"] == pytest.approx(113.911, abs=0.01)
+    assert n["pct"] == pytest.approx(6.576, abs=0.01)
 
 
 def test_in_nba_child_spurs():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "inflow", "in:NBA:San Antonio Spurs")
     assert n["per_1m"] == pytest.approx(48.342, abs=0.01)
-    assert n["pct"] == pytest.approx(12.925, abs=0.01)
+    assert n["pct"] == pytest.approx(12.867, abs=0.01)
 
 
 def test_in_nba_full_children():
@@ -85,7 +85,7 @@ def test_in_nba_full_children():
     assert last4_prod == pytest.approx(248.3, abs=0.5)
     # in:Free Agency has 14 children, out:NBA has 9, out:Free Agency has 7
     in_fa = node(view, "inflow", "in:Free Agency")
-    assert len(in_fa["children"]) == 14
+    assert len(in_fa["children"]) == 13
     out_nba = node(view, "outflow", "out:NBA")
     assert len(out_nba["children"]) == 9
     out_fa = node(view, "outflow", "out:Free Agency")
@@ -96,7 +96,7 @@ def test_in_draft_child_acc():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "inflow", "in:Draft:ACC")
     assert n["per_1m"] == pytest.approx(26.782, abs=0.01)
-    assert n["pct"] == pytest.approx(28.152, abs=0.01)
+    assert n["pct"] == pytest.approx(28.026, abs=0.01)
 
 
 def test_in_draft_child_sec():
@@ -110,21 +110,21 @@ def test_out_nba():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "outflow", "out:NBA")
     assert n["per_1m"] == pytest.approx(25.380, abs=0.01)
-    assert n["pct"] == pytest.approx(31.129, abs=0.01)
+    assert n["pct"] == pytest.approx(31.161, abs=0.01)
 
 
 def test_out_free_agency():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "outflow", "out:Free Agency")
     assert n["per_1m"] == pytest.approx(70.079, abs=0.01)
-    assert n["pct"] == pytest.approx(10.915, abs=0.01)
+    assert n["pct"] == pytest.approx(11.113, abs=0.01)
 
 
 def test_out_else():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     n = node(view, "outflow", "out:Else")
     assert n["per_1m"] == pytest.approx(44.134, abs=0.01)
-    assert n["pct"] == pytest.approx(0.219, abs=0.01)
+    assert n["pct"] == pytest.approx(0.247, abs=0.01)
 
 
 # ---- Separate FA = OFF ----
@@ -133,21 +133,21 @@ def test_sepfa_off_in_nba():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", False, "For team")
     n = node(view, "inflow", "in:NBA")
     assert n["per_1m"] == pytest.approx(43.551, abs=0.01)
-    assert n["pct"] == pytest.approx(50.590, abs=0.01)
+    assert n["pct"] == pytest.approx(50.811, abs=0.01)
 
 
 def test_sepfa_off_in_else():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", False, "For team")
     n = node(view, "inflow", "in:Else")
     assert n["per_1m"] == pytest.approx(113.911, abs=0.01)
-    assert n["pct"] == pytest.approx(6.606, abs=0.01)
+    assert n["pct"] == pytest.approx(6.576, abs=0.01)
 
 
 def test_sepfa_off_out_nba():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", False, "For team")
     n = node(view, "outflow", "out:NBA")
     assert n["per_1m"] == pytest.approx(30.417, abs=0.01)
-    assert n["pct"] == pytest.approx(42.044, abs=0.01)
+    assert n["pct"] == pytest.approx(42.274, abs=0.01)
 
 
 # ---- Outflow "For next team" ----
@@ -204,3 +204,67 @@ def test_children_sorted():
 def test_params_top_n():
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
     assert view["params"]["top_n"] == 6
+
+
+def test_invariants_default_view():
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
+    team = view["team"]
+    assert team["production"] == pytest.approx(24449.6, abs=0.5)
+    in_draft = node(view, "inflow", "in:Draft")
+    assert in_draft["production"] == pytest.approx(10418.7, abs=0.5)
+    in_nba = node(view, "inflow", "in:NBA")
+    assert in_nba["production"] == pytest.approx(8669.6, abs=0.5)
+    in_fa = node(view, "inflow", "in:Free Agency")
+    in_else = node(view, "inflow", "in:Else")
+    assert in_fa["production"] + in_else["production"] == pytest.approx(5361.3, abs=0.5)
+    out_fa = node(view, "outflow", "out:Free Agency")
+    out_nba = node(view, "outflow", "out:NBA")
+    out_else = node(view, "outflow", "out:Else")
+    assert out_fa["production"] + out_nba["production"] + out_else["production"] == pytest.approx(10396.3, abs=0.5)
+
+
+def test_draft_child_is_league():
+    view = compute_flow_view(tables, "MIL", "2023-24", "2025-26", True, "For team")
+    n = node(view, "inflow", "in:Draft:National Basketball League (Australia, incl. NZ clubs)")
+    assert n is not None
+    assert n["production"] > 0
+
+
+def test_other_is_not_empty():
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
+    n = node(view, "inflow", "in:Else")
+    assert n["production"] > 0
+
+
+def test_no_salary_rows_counted():
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
+    fa = node(view, "inflow", "in:Free Agency")
+    memphis = [c for c in fa["children"] if c["label"] == "Memphis Grizzlies"]
+    assert len(memphis) == 1
+    assert memphis[0]["production"] == pytest.approx(7.2, abs=0.2)
+    assert memphis[0]["per_1m"] is None
+
+
+@pytest.mark.parametrize("metric,column", [
+    ("points", "avg_pts"),
+    ("rebounds", "tot_rb"),
+    ("assists", "asts"),
+    ("steals", "stls"),
+    ("blocks", "blks"),
+    ("threes", "thr_pt"),
+    ("minutes", "minutes_played"),
+])
+def test_metric_totals(metric, column):
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team", metric=metric)
+    pts = tables["pts"]
+    bos_pts = pts[(pts["team_id"] == "BOS") & (pts["season"] >= "2023-24") & (pts["season"] <= "2025-26")]
+    expected = float((bos_pts[column] * bos_pts["games"]).sum())
+    assert view["team"]["production"] == pytest.approx(expected, abs=0.5)
+
+
+def test_params_metric():
+    view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team")
+    assert view["params"]["metric"] == "production"
+    assert view["params"]["unit"] == "pts"
+    assert view["params"]["unit_long"] == "production pts"
+    assert view["params"]["salary_floor"] == 500000

@@ -5,11 +5,11 @@ import math
 import numpy as np
 import pandas as pd
 
-from salaries_terminal.config import TOP_N_CHILDREN
-from salaries_terminal.metrics import add_game_score, per_million, percent_of
+from salaries_terminal.config import DEFAULT_METRIC, SALARY_FLOOR, TOP_N_CHILDREN, METRICS
+from salaries_terminal.metrics import add_game_score, apply_metric, per_million, percent_of
 
 
-def team_window_rows(tables, team_id, start, end):
+def team_window_rows(tables, team_id, start, end, metric=DEFAULT_METRIC):
     """Return the team's rows in the window, merged with stay/player/college,
     with game_score, production, conference_label, and team name mappings."""
     pts = tables["pts"].copy()
@@ -19,6 +19,7 @@ def team_window_rows(tables, team_id, start, end):
         & (pts["season"] <= end)
     ]
     pts = add_game_score(pts)
+    pts = apply_metric(pts, metric)
 
     stay = tables["stay"]
     team = tables["team"]
@@ -28,12 +29,20 @@ def team_window_rows(tables, team_id, start, end):
     team_node_map = dict(zip(team["node_id"], team["team_id"]))
     team_name_map = dict(zip(team["team_id"], team["team_fullname"]))
 
+    other_league = tables.get("other_league")
+    if other_league is not None and len(other_league) > 0:
+        league_name_map = dict(zip(other_league["node_id"], other_league["league_name"]))
+    else:
+        league_name_map = {}
+
     rows = pts.merge(stay, on="stay_id", how="left", suffixes=("", "_stay"))
     rows = rows.merge(player, on="player_id", how="left", suffixes=("", "_player"))
     rows = rows.merge(college, on="college_id", how="left")
 
     rows["arrival_from_team"] = rows["arrival_from"].map(team_node_map)
     rows["departure_to_team"] = rows["departure_to"].map(team_node_map)
+    rows["arrival_from_league"] = rows["arrival_from"].map(league_name_map)
+    rows["departure_to_league"] = rows["departure_to"].map(league_name_map)
     rows["arrival_from_name"] = rows["arrival_from_team"].map(team_name_map)
     rows["departure_to_name"] = rows["departure_to_team"].map(team_name_map)
 
@@ -71,6 +80,8 @@ def inflow_child(row, separate_fa):
     """Inflow child label for one row (SPEC section 7a)."""
     group = inflow_group(row, separate_fa)
     if group == "Draft":
+        if pd.notna(row.get("arrival_from_league")):
+            return row["arrival_from_league"]
         return row["conference_label"]
     route = row["arrival_route"]
     if group == "Free Agency":
@@ -87,6 +98,8 @@ def inflow_child(row, separate_fa):
         if route == "expansion_draft":
             return "Expansion draft"
         if route == "other_league":
+            if pd.notna(row.get("arrival_from_league")):
+                return row["arrival_from_league"]
             return "Other league"
         if route == "free_agency":
             return "Undrafted free agent"
@@ -141,6 +154,8 @@ def outflow_child(row, separate_fa):
         if route == "waived":
             return "Waived, unclaimed"
         if route == "other_league":
+            if pd.notna(row.get("departure_to_league")):
+                return row["departure_to_league"]
             return "Other league"
         return "Other"
     return "Other"
@@ -213,9 +228,7 @@ def _clean(val):
 
 
 def summarize(rows, team_production=None):
-    """Compute production/salary/per_1m/pct/players/rows for salaried rows."""
-    sal = rows[rows["has_salary"]]
-    if len(sal) == 0:
+    if len(rows) == 0:
         return {
             "production": 0,
             "salary": 0,
@@ -224,14 +237,15 @@ def summarize(rows, team_production=None):
             "players": 0,
             "rows": 0,
         }
-    prod = float(sal["production"].sum())
-    salary = float(sal["cash_salary"].sum())
-    players = int(sal["player_id"].nunique())
-    nrows = int(len(sal))
+    prod = float(rows["production"].sum())
+    salary = float(rows.loc[rows["has_salary"], "cash_salary"].sum())
+    sal_prod = float(rows.loc[rows["has_salary"], "production"].sum())
+    players = int(rows["player_id"].nunique())
+    nrows = int(len(rows))
     return {
         "production": prod,
         "salary": salary,
-        "per_1m": per_million(prod, salary),
+        "per_1m": per_million(sal_prod, salary) if salary > 0 else None,
         "pct": percent_of(prod, team_production),
         "players": players,
         "rows": nrows,
@@ -242,11 +256,12 @@ def _sub_summary(rows, team_production):
     if len(rows) == 0:
         return {"production": 0, "salary": 0, "per_1m": None, "pct": None}
     prod = float(rows["production"].sum())
-    salary = float(rows["cash_salary"].sum())
+    salary = float(rows.loc[rows["has_salary"], "cash_salary"].sum())
+    sal_prod = float(rows.loc[rows["has_salary"], "production"].sum())
     return {
         "production": prod,
         "salary": salary,
-        "per_1m": per_million(prod, salary),
+        "per_1m": per_million(sal_prod, salary) if salary > 0 else None,
         "pct": percent_of(prod, team_production),
     }
 
@@ -279,7 +294,7 @@ def build_children(rows, child_col, team_production, split_col=None, key_prefix=
 
     # Sort by production, largest first; children with no salaried rows sort
     # last (SPEC section 7d).
-    children.sort(key=lambda c: (c["rows"] == 0, -c["production"]))
+    children.sort(key=lambda c: -c["production"])
 
     for c in children:
         for k in ("production", "salary"):
@@ -288,11 +303,10 @@ def build_children(rows, child_col, team_production, split_col=None, key_prefix=
     return children
 
 
-def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis):
-    """Assemble the full FlowView dict (SPEC section 8).
+def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis, metric=DEFAULT_METRIC):
+    rows = team_window_rows(tables, team_id, start, end, metric=metric)
 
-    Returns plain JSON-serializable types only. NaN becomes None."""
-    rows = team_window_rows(tables, team_id, start, end)
+    _unit, _unit_long = METRICS[metric][1], METRICS[metric][2]
 
     excluded_no_salary = int((~rows["has_salary"]).sum())
     team_summary = summarize(rows)
@@ -339,6 +353,7 @@ def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis):
         outflow_src = next_team_rows(tables, departed, start, end)
         if len(outflow_src) > 0:
             outflow_src = add_game_score(outflow_src)
+            outflow_src = apply_metric(outflow_src, metric)
     else:
         outflow_src = departed
 
@@ -378,6 +393,10 @@ def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis):
             "excluded_no_salary": excluded_no_salary,
         },
         "params": {
+            "metric": metric,
+            "unit": _unit,
+            "unit_long": _unit_long,
+            "salary_floor": SALARY_FLOOR,
             "start": start,
             "end": end,
             "separate_fa": separate_fa,

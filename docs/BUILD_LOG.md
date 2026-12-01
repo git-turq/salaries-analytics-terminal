@@ -300,3 +300,85 @@ Gate passed → v0.0.3 complete. Final report sent to the Chief.
 - ✅ assets/flowmap.js: on viewSig change the app now starts on the overview — state.open = { in: null, out: null } (no auto-opened NBA group, no tiles); clicking a group still opens it, Names keeps whatever is open; state.more / state.focus unchanged
 - ✅ uv run node --check assets/flowmap.js → exit 0; uv run pytest -q → 28 passed; no CSS rebuild needed (no new classes)
 - ⏭ the Chief refreshes and confirms the map opens with all groups closed
+
+### Fix v0.0.3c (segment text, focus exit, new name and logo)
+- ✅ section 1: selected-segment rule now covers :hover and :focus-within (background team color, white text); ocus-within found in the rebuilt tailwind.css
+- ✅ section 2: clicking the focused group leaves focus mode, same as Back (state.focus = null; build())
+- ✅ section 3: new name "NBA Salary-Production Tool" in config.APP_TITLE, layout.py, flowmap.js first comment, README title and first sentence; module docstrings updated; test_layout.py needed no edit (no old-title assertion)
+- ✅ section 4: top bar shows the SPT mark (assets/sptlogo/spt_mark.png, h-[22px] w-auto) next to the name; favicon.ico served automatically by Dash
+- ✅ section 5: header gap-3 px-3 overflow-x-auto; team wrapper w-[190px]; season wrappers w-[108px]; title block shrink-0 — compiled classes verified in tailwind.css (escaped-bracket selectors present)
+- ✅ uv run npm run build:css exit 0; uv run node --check assets/flowmap.js exit 0; uv run pytest -q 28 passed
+- ⏭ the Chief refreshes (Ctrl+F5) and confirms (a) white segment text right after clicking, (b) group click exits focus, (c) name next to SPT logo, (d) SPT tab icon, (e) full top bar visible at 1440 px
+
+## v0.0.4 (other leagues) — autonomous run A-D
+
+### Phase A: back up, apply the data fix
+- ✅ A1 backup: db/backup/nba_before_v0.0.4.duckdb created before the fix, same size as db/nba.duckdb at backup time (20,459,520 bytes); raw league files moved out of assets/ (answers CSV + 34 raw files to data_fix/other_league/raw_league_logos/), assets/leagues/ deleted
+- ✅ A2 script: data_fix/other_league/apply_other_league_fix.py (dry run default, --apply writes, optional --db)
+- ✅ A3 dry run reconciles with PLAN: 34 league rows to insert; per-column changes arrival_from 410 / arrival_route 278 / departure_route 964 / departure_to 897 decode exactly to the plan's final-state counts (FROM_LEAGUE 269 stays x2 cols + PREV_LEAGUE 132 x1, TO_LEAGUE 891 x2); verified independently (dev/reconcile logic) -> 401 arrival_from->league, 891 departure other_league
+- ⚠ DuckDB limitation found and worked around: UPDATE of a stay row referenced by player_teamseason fails even for non-key columns, and its FK-column updates fail outright; ALTER TABLE DROP CONSTRAINT not implemented in duckdb 2.0.1. Fix script now empties player_teamseason into meta.pts_v004_save around the fix transaction and restores it in every path (real save table = crash-recoverable); also added the missing CREATE TABLE meta.data_fix_log (brief step 1). All 10 FK constraints preserved; verified on scratch copies before the real run
+- ✅ A3 apply: 2549 changes on db/nba.duckdb; second --apply reports 0 changes (idempotent)
+- ✅ Tester A + senior recount: other_league 34; log 2549; player_teamseason 17189 (12592 regular); FK constraints 10; PLAN A3 final-state counts exact: arrival_route other_league 269, departure_route other_league 891, arrival_from->league 401 (269 + 132 draft-route); the tester's 1077 OR-count is the union minus 83 stays that have both routes as other_league (arrived from a league and left to one) - not a discrepancy
+Gate passed → continuing to Phase B.
+
+### Phase B: show leagues in the app
+- ✅ Junior B1: data.py returns other_league (34 rows); flows.py maps arrival_from/departure_to to league names and surfaces them in inflow_child (Draft branch + Else) and outflow_child (Else); branding.get_branding() adds leagues (34 entries keyed by full name, logo possibly None); guide.py adds the Other leagues section
+- ✅ Junior B2: flowmap.js identify() league case (before conference check), league tiles use lg.color tint, lg.short/lg.country labels by Names toggle, null logo = plain tile; node --check exit 0
+- ✅ Senior: build:css exit 0; app boots (check-app ok, 18 IDs, 4 callbacks); /_dash-layout serves the leagues in the branding store (G League entry present) and the new title
+Gate passed → continuing to Phase C.
+
+### Phase C: tests
+- ✅ 6 new tests: test_data_fix.py (answers_applied over all 1886 answers; leagues_present 34 + node rows), test_flows.py (invariants_default_view with the plan's five totals, draft_child_is_league via AJ Johnson/MIL, other_is_not_empty), test_branding.py (leagues_branding 34, logos exist, only Israel None)
+- ✅ invariant test passed WITHOUT being edited (its numbers came from the plan)
+- ✅ re-baselined goldens (all on the allowed list): in:Free Agency per_1m 138.090 -> 152.359, pct 21.577 -> 14.971; in:Else per_1m None -> 113.911, pct None -> 6.606; in:FA children 14 -> 13
+- ✅ Tester C: pytest 34 passed; node --check exit 0; check-app ok, no errors/warnings
+Gate passed → continuing to Phase D.
+
+### Phase D: notebook, README
+- ✅ notebook 03: new final section "Other leagues (v0.0.4)" (research pass + 2549 logged changes; stays-per-league counts; BOS in:Else children with league names); re-executed with 0 error cells across all notebooks
+- ✅ README: other-leagues paragraph, project map entries for data_fix/other_league/ and assets/logos/leagues/, undo note (db backup), re-run apply_other_league_fix.py --apply after any reload
+Gate passed → v0.0.4 complete. Final report sent to the Chief.
+
+## v0.0.4b (stat menu, per $1M, no empty boxes) — autonomous run A-D
+
+### Phase A: numbers
+- ✅ A1: config METRICS/DEFAULT_METRIC/SALARY_FLOOR; data.py adds tot_rb/thr_pt/minutes_played; metrics.apply_metric after add_game_score; flows metric through team_window_rows/compute_flow_view + params metric/unit/unit_long/salary_floor; summarize/_sub_summary count all rows for production/rows/players, salary over salaried only, per_1m from salaried production only; build_children sorts by -production; cache passes metric through
+- ✅ pytest: 21 passed, 13 failed — every failure is a production or pct golden (Phase C re-baselines); NO per_1m golden failed
+- ✅ check-app ok (app starts)
+Gate passed → continuing to Phase B.
+
+### Phase B: the page
+- ✅ Junior B1: under panel removed (btn-under, under-panel, close-under + callback wiring); title-row with the metric dropdown + flow span; per-1m switch between Seasons and Outflow; update_view takes metric; clientside render_map is (view, names, per1m, branding); toggle_panels now Guide-only; guide.py adds The stat menu + Per $1M: return on payroll + updated What's left out
+- ✅ Junior B2: flowmap.js render_map(view, names, per1m, branding); empty groups skipped (no box/band/hub slot); side labels skipped when a side is empty; nums uses params.unit; hub unit_long; per-$1M mode shows per_1m + ratio x team with above/below classes, hides unratable boxes before the top-6 split, +k more merges salaried production, hub shows team rate; no dash ever; <0.1% and >-0.1% rules; node --check exit 0
+- ✅ Junior B3: title-metric dropdown styles + pct.above/.below outside any layer, built clean
+- ✅ Senior: assets/icons/panel-under.svg deleted; CSS rebuilt (exit 0); app starts (layout 200 with metric, per-1m, title-row; under-panel gone); node --check exit 0
+Gate passed → continuing to Phase C.
+
+### Phase C: tests
+- ✅ 5 new tests: test_no_salary_rows_counted (Grizzlies tile 7.2, per_1m None); test_metric_totals parametrized over the 7 box-score metrics vs direct DB sums; test_params_metric; test_cache_metric (different metrics = different cache entries); test_layout metric + per-1m ids, under-panel ids removed and asserted absent
+- ✅ invariant test updated to the plan's new totals (team 24,449.6; FA+Other in 5,361.3; out sum 10,396.3; Draft and NBA-in unchanged)
+- ✅ re-baselined goldens are production/pct only (12 pct values + the invariants); NO per_1m golden was edited
+- ✅ Tester C: pytest 44 passed; node --check exit 0; check-app ok, 18 IDs, 4 callbacks, HTTP 200, no errors/warnings
+Gate passed → continuing to Phase D.
+
+### Phase D: notebooks, README
+- ✅ notebook 02: new section 'Reading per $1M: a return on that slice of payroll' (live per_1m + ratio per inflow group, the reading, the $500K guard); re-executed, 0 error cells across all notebooks
+- ✅ notebook 03: new section 'Stat menu and unsalaried rows (v0.0.4b)' (8 metrics, unsalaried rows count in totals/% but not per $1M with the live Grizzlies example, empty groups hidden)
+- ✅ README: v0.0.4b (stat menu, per $1M switch, $500K guard, no-salary rule); no under-panel mentions remain
+Gate passed → v0.0.4b complete. Final report sent to the Chief.
+
+### Fix v0.0.4b-a (per-$1M line spills out of its box)
+- ✅ assets/flowmap.js nums(): the per-$1M label is now '<n>/$1M' (was '<n> per $1M'), so the longest line is ~21 monospace chars and fits; ratio text and the hub's 'per $1M · team rate' unchanged
+- ✅ src/input.css: .node .nums is nowrap (gap-2.5 → gap-2 + whitespace-nowrap) and .node .nums > span { flex: none; } added in the layer; CSS rebuilt (tailwind 4.3.5, exit 0)
+- ✅ src/input.css: .pct.above is now bold black (color-ink, weight 700) instead of team green; .pct.below unchanged (grey, normal)
+- ✅ node --check exit 0; pytest 44 passed
+- ⏭ the Chief refreshes, turns per $1M on, and checks the flagged boxes (Celtics left Free Agency and the 3-digit-team-rate view: left FA 376.3 … 3.7×, left Other 369.3 … 3.6×, right FA 189.6 … 1.9×, right Other 209.4 … 2.1×, plus opened groups with big values): numbers on one line inside the box, above-team bold black not green
+
+### Fix v0.0.4b-b (kept · left caption under the team box)
+- ✅ assets/flowmap.js: hub caption div.hubnote created in render() when for-team + per-$1M-off + not focus + team production > 0; left = sum of ALL outflow groups' production / team production x 100 (data, not drawn subset), kept = 100 - left, one decimal; innerHTML '<span class=v>kept</span> · <span class=lbl>left</span>' format; .hubnote added to the cleanup selector; frame loop positions it at (X, Y + h/2 + 14) so it drifts with the hub
+- ✅ src/input.css: .hubnote / .hubnote .v / .hubnote .lbl in @layer components; CSS rebuilt (exit 0, .hubnote compiled)
+- ✅ guide.py: Kept · left section with the portfolio analogy
+- ✅ notebook 03: 'Kept vs left' section (definition + live kept/left for production and minutes from cached_flow_view + rotation-continuity note); re-executed, 0 error cells
+- ✅ numbers verified server-side: minutes 58.2% kept / 41.8% left (matches the PM's 24,818 of 59,388); production 57.5% / 42.5%
+- ✅ node --check exit 0; pytest 44 passed
+- ⏭ the Chief refreshes and confirms: minutes Celtics shows '58.2% kept · 41.8% left' floating under the team box and drifting with it; it disappears in for-next-team mode, with per $1M on, and in focus mode; the Guide has the Kept · left section

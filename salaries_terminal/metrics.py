@@ -32,3 +32,14 @@ def percent_of(part: float, whole: float):
     if part is None:
         return None
     return 100.0 * part / whole
+
+
+def apply_metric(df: pd.DataFrame, metric: str) -> pd.DataFrame:
+    """From v0.0.4b the `production` column means 'the selected metric's season total'."""
+    from salaries_terminal.config import METRICS
+    if metric == "production":
+        return df
+    col = METRICS[metric][0]
+    result = df.copy()
+    result["production"] = result[col] * result["games"]
+    return result

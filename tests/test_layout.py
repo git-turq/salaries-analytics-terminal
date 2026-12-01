@@ -13,16 +13,15 @@ REQUIRED_IDS = {
     "separate-fa",
     "names",
     "btn-guide",
-    "btn-under",
     "close-guide",
-    "close-under",
     "flow-map",
     "flow-map-status",
     "flow-view",
     "branding",
     "side-panel",
-    "under-panel",
     "guide-body",
+    "metric",
+    "per-1m",
 }
 
 
@@ -44,6 +43,7 @@ def test_layout_ids_present():
     found = _walk_ids(app.layout)
     for rid in sorted(REQUIRED_IDS):
         assert rid in found, f"Missing required id: {rid}"
+    assert "under-panel" not in found, "under-panel should have been removed"
 
 
 def test_no_old_libraries():

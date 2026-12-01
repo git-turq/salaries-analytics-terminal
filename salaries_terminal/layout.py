@@ -1,9 +1,9 @@
-"""Page layout for the Salaries Analytics Terminal (SPEC v0.0.3 §6)."""
+"""Page layout for the NBA Salary-Production Tool (SPEC v0.0.3 §6)."""
 
 from dash import dcc, html
 
 from salaries_terminal.branding import get_branding
-from salaries_terminal.config import DEFAULT_TEAM, DEFAULT_START, DEFAULT_END
+from salaries_terminal.config import DEFAULT_TEAM, DEFAULT_START, DEFAULT_END, METRICS
 from salaries_terminal.data import load_tables
 
 
@@ -32,11 +32,12 @@ def build_layout():
         className="grid h-screen grid-rows-[auto_1fr] bg-canvas font-sans text-ink antialiased",
         children=[
             html.Header(
-                className="flex items-center gap-4 whitespace-nowrap border-b border-line bg-bar px-4 py-2.5",
+                className="flex items-center gap-3 whitespace-nowrap border-b border-line bg-bar px-3 py-2.5 overflow-x-auto",
                 children=[
                     html.Div(
-                        "Salaries Analytics Terminal",
-                        className="text-[15px] font-semibold tracking-[-0.01em]",
+                        [html.Img(src="/assets/sptlogo/spt_mark.png", alt="SPT logo", className="h-[22px] w-auto"),
+                         html.Div("NBA Salary-Production Tool", className="text-[14px] font-semibold tracking-[-0.01em]")],
+                        className="mr-1 flex shrink-0 items-center gap-2",
                     ),
                     html.Div(
                         className="flex items-center gap-2",
@@ -49,7 +50,7 @@ def build_layout():
                                 clearable=False,
                                 searchable=True,
                                 className="",
-                            ), className="w-[230px] shrink-0 text-[13px]"),
+                            ), className="w-[190px] shrink-0 text-[13px]"),
                         ],
                     ),
                     html.Div(
@@ -62,7 +63,7 @@ def build_layout():
                                 value=DEFAULT_START,
                                 clearable=False,
                                 className="",
-                            ), className="w-[120px] shrink-0 text-[13px]"),
+                            ), className="w-[108px] shrink-0 text-[13px]"),
                             html.Span("\u2013", className="text-ink-3"),
                             html.Div(dcc.Dropdown(
                                 id="season-end",
@@ -70,7 +71,19 @@ def build_layout():
                                 value=DEFAULT_END,
                                 clearable=False,
                                 className="",
-                            ), className="w-[120px] shrink-0 text-[13px]"),
+                            ), className="w-[108px] shrink-0 text-[13px]"),
+                        ],
+                    ),
+                    html.Div(
+                        className="flex items-center gap-2",
+                        children=[
+                            html.Span("per $1M", className="ctl-label"),
+                            dcc.Checklist(
+                                id="per-1m",
+                                options=[{"label": "per $1M", "value": "on"}],
+                                value=[],
+                                className="switch-wrap",
+                            ),
                         ],
                     ),
                     html.Div(
@@ -128,14 +141,6 @@ def build_layout():
                                     "Guide",
                                 ],
                             ),
-                            html.Button(
-                                id="btn-under",
-                                className="tool px-2",
-                                title="Under panel",
-                                children=[
-                                    html.Img(src="/assets/icons/panel-under.svg", className="h-4 w-4"),
-                                ],
-                            ),
                         ],
                     ),
                 ],
@@ -144,10 +149,12 @@ def build_layout():
                 id="map-area",
                 className="relative overflow-hidden",
                 children=[
-                    html.H1(
-                        "production flow",
-                        className="pointer-events-none absolute left-6 top-4 z-10 text-[26px] font-semibold tracking-[-0.015em] text-ink",
-                    ),
+                    html.Div(id="title-row", className="title-metric absolute left-6 top-3.5 z-10 flex items-center gap-2.5", children=[
+                        html.Div(dcc.Dropdown(id="metric", value="production", clearable=False, searchable=False,
+                                              options=[{"label": v[3], "value": k} for k, v in METRICS.items()]),
+                                 className="metric-wrap"),
+                        html.Span("flow", className="text-[26px] font-semibold tracking-[-0.015em] text-ink"),
+                    ]),
                     html.Div(id="flow-map", className="absolute inset-0"),
                     html.Aside(
                         id="side-panel",
@@ -167,24 +174,7 @@ def build_layout():
                             html.Div(id="guide-body"),
                         ],
                     ),
-                    html.Aside(
-                        id="under-panel",
-                        className="panel bottom-0 left-0 right-0 h-[210px] translate-y-full border-t border-line px-6 py-4",
-                        children=[
-                            html.Div(
-                                className="flex items-center justify-between",
-                                children=[
-                                    html.H2("Under panel", className="text-[13px] font-semibold text-ink-2"),
-                                    html.Button(
-                                        "\u2715",
-                                        id="close-under",
-                                        className="text-ink-3 hover:text-ink",
-                                    ),
-                                ],
-                            ),
-                            html.P("Empty for now.", className="mt-2 text-[13px] text-ink-3"),
-                        ],
-                    ),
+                    
                 ],
             ),
             dcc.Store(id="flow-view"),

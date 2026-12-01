@@ -23,11 +23,12 @@ def register_callbacks(app):
         Input("season-end", "value"),
         Input("separate-fa", "value"),
         Input("outflow-basis", "value"),
+        Input("metric", "value"),
     )
-    def update_view(team, season_start, season_end, separate_fa, outflow_basis):
+    def update_view(team, season_start, season_end, separate_fa, outflow_basis, metric):
         if season_start and season_end and season_start > season_end:
             return no_update, "season-error", "season-error"
-        view = cached_flow_view(team, season_start, season_end, "on" in separate_fa, outflow_basis)
+        view = cached_flow_view(team, season_start, season_end, "on" in separate_fa, outflow_basis, metric)
         return view, "", ""
 
     app.clientside_callback(
@@ -35,30 +36,23 @@ def register_callbacks(app):
         Output("flow-map-status", "children"),
         Input("flow-view", "data"),
         Input("names", "value"),
+        Input("per-1m", "value"),
         State("branding", "data"),
     )
 
     @app.callback(
         Output("side-panel", "className"),
-        Output("under-panel", "className"),
         Output("btn-guide", "className"),
-        Output("btn-under", "className"),
         Input("btn-guide", "n_clicks"),
         Input("close-guide", "n_clicks"),
-        Input("btn-under", "n_clicks"),
-        Input("close-under", "n_clicks"),
         State("side-panel", "className"),
-        State("under-panel", "className"),
     )
-    def toggle_panels(bg, cg, bu, cu, side_cls, under_cls):
+    def toggle_panels(bg, cg, side_cls):
         tid = ctx.triggered_id
         side_open = "translate-x-full" not in side_cls.split()
-        under_open = "translate-y-full" not in under_cls.split()
 
         if tid in ("btn-guide", "close-guide"):
             side_open = not side_open
-        elif tid in ("btn-under", "close-under"):
-            under_open = not under_open
 
         parts_side = side_cls.split()
         if side_open:
@@ -68,18 +62,9 @@ def register_callbacks(app):
                 parts_side.append("translate-x-full")
         new_side = " ".join(parts_side)
 
-        parts_under = under_cls.split()
-        if under_open:
-            parts_under = [p for p in parts_under if p != "translate-y-full"]
-        else:
-            if "translate-y-full" not in parts_under:
-                parts_under.append("translate-y-full")
-        new_under = " ".join(parts_under)
-
         btn_guide_cls = "tool" + (" on" if side_open else "")
-        btn_under_cls = "tool px-2" + (" on" if under_open else "")
 
-        return new_side, new_under, btn_guide_cls, btn_under_cls
+        return new_side, btn_guide_cls
 
     @app.callback(
         Output("guide-body", "children"),
