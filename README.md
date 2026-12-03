@@ -4,17 +4,23 @@ A one-screen, localhost-only Dash app (the Salaries Analytics Terminal) that dra
 
 ## Run it (Windows, PowerShell)
 
-Run this from the project folder. The environment is stored in Local AppData and dependencies are copied to avoid OneDrive hardlink errors.
+Install Git and uv before the first launch. uv is available at https://docs.astral.sh/uv/getting-started/installation/. The first run needs internet access to download Python and dependencies.
+
+Clone the final branch and launch it from PowerShell.
 
 ```powershell
-$env:UV_PROJECT_ENVIRONMENT = Join-Path $env:LOCALAPPDATA "NBA-Salary-Production-Tool\Season-Preview-venv"
-$env:UV_LINK_MODE = "copy"
+git clone --single-branch --branch Analytics-Terminal-Final https://github.com/git-turq/salaries-analytics-terminal.git "Analytics Terminal Final"
+cd "Analytics Terminal Final"
 uv run --locked app.py
 ```
 
 Open http://127.0.0.1:8051 after Dash starts. Use **Compare seasons** next to the stat menu to see each selected season side by side. Press Ctrl+C to stop the server.
 
-The checked-in stylesheet is used at startup. If you edit Tailwind classes, rebuild the stylesheet using the same PowerShell environment.
+For later launches, open PowerShell in the cloned folder and run `uv run --locked app.py` again. uv creates and manages the project's Python environment. Copy mode is configured in `pyproject.toml` to avoid hardlink errors.
+
+The repository includes its database, logos, and compiled stylesheet. The app reads its local database during the demo. Both `app.py` and `main.py` launch with debug mode on.
+
+If you edit Tailwind classes, rebuild the stylesheet.
 
 ```powershell
 uv run --locked npm ci
