@@ -11,8 +11,6 @@ from dash import (
 
 from salaries_terminal.branding import get_branding
 from salaries_terminal.cache import cached_flow_view
-from salaries_terminal.comparison import build_season_comparison
-from salaries_terminal.data import load_tables
 
 
 def register_callbacks(app):
@@ -28,6 +26,8 @@ def register_callbacks(app):
         Input("metric", "value"),
     )
     def update_view(team, season_start, season_end, separate_fa, outflow_basis, metric):
+        if not team:
+            return no_update, no_update, no_update
         if season_start and season_end and season_start > season_end:
             return no_update, "season-error", "season-error"
         view = cached_flow_view(team, season_start, season_end, "on" in separate_fa, outflow_basis, metric)
@@ -39,34 +39,8 @@ def register_callbacks(app):
         Input("flow-view", "data"),
         Input("names", "value"),
         Input("per-1m", "value"),
-        Input("map-area", "hidden"),
         State("branding", "data"),
     )
-
-    @app.callback(
-        Output("season-comparison", "hidden"),
-        Output("map-area", "hidden"),
-        Output("season-preview", "data-view"),
-        Output("compare-seasons", "aria-expanded"),
-        Output("compare-seasons", "children"),
-        Input("compare-seasons", "n_clicks"),
-    )
-    def switch_view(clicks):
-        if clicks and clicks % 2:
-            return False, True, "comparison", "true", "Back to flow map"
-        return True, False, "flow", "false", "Compare seasons"
-
-    @app.callback(
-        Output("season-comparison", "children"),
-        Input("season-comparison", "hidden"),
-        Input("flow-view", "data"),
-    )
-    def update_comparison(hidden, view):
-        if hidden:
-            return []
-        if view is None:
-            return "Loading season totals…"
-        return build_season_comparison(load_tables(), view)
 
     @app.callback(
         Output("side-panel", "className"),

@@ -105,6 +105,24 @@
 .switch-wrap .dash-options-list-option.selected::after { left: 16px; }
 .season-error { outline: 2px solid var(--color-neg); border-radius: 6px; }
 
+/* Dropdown search: keep the search box fixed and let the option list scroll. */
+header .dash-dropdown-content:has(> .dash-dropdown-search-container) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header .dash-dropdown-content > .dash-dropdown-search-container {
+  position: static;
+  flex: none;
+}
+
+header .dash-dropdown-content > .dash-dropdown-options:not(:has(.dash-options-list-virtualized)) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
 /* ---- stat menu (title-metric) and per-$1M mode: outside @layer ---- */
 .title-metric .dash-dropdown-wrapper { display: inline-block; width: auto; }
 .title-metric .dash-dropdown { width: auto; flex: none; background: transparent; border: 0; box-shadow: none; padding: 0;

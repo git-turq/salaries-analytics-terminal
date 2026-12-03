@@ -382,3 +382,11 @@ Gate passed → v0.0.4b complete. Final report sent to the Chief.
 - ✅ numbers verified server-side: minutes 58.2% kept / 41.8% left (matches the PM's 24,818 of 59,388); production 57.5% / 42.5%
 - ✅ node --check exit 0; pytest 44 passed
 - ⏭ the Chief refreshes and confirms: minutes Celtics shows '58.2% kept · 41.8% left' floating under the team box and drifting with it; it disappears in for-next-team mode, with per $1M on, and in focus mode; the Guide has the Kept · left section
+
+## FIX v0.0.4b-c (remove Compare seasons, restore layout, hide Top 3 in per $1M, stress test)
+
+### Phase 1: build
+- ✅ G1 Part 1: HEAD and origin/main both 8f743ec; diff 5e19ee4..HEAD touches only the four expected files; five files restored from f0de3d9 (unstaged); git diff f0de3d9 on the five prints nothing (senior-confirmed)
+- ✅ J1: salaries_terminal/comparison.py deleted; assets/season-comparison.css deleted after copying its three header .dash-dropdown-content rules verbatim into the un-layered Dash 4 overrides block of src/input.css (with the required comment); CSS rebuilt; flowmap.js hub Top 3 (hasTopThreeShare + top_players) wrapped in if (!_per1mMode); guide.py Top 3 paragraph replaced; README Compare-seasons mentions removed (plus two table rows J1 flagged, fixed by the senior)
+- ✅ Gate 1: grep compar|season-preview over salaries_terminal, src, tests, assets JS/CSS, README = 1 hit only (the legit 'map compares each group's rate'); build:css exit 0; node --check exit 0; pytest 47 passed; import app -> ok
+Gate passed → continuing to Phase 2.

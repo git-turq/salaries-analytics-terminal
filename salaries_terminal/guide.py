@@ -28,20 +28,9 @@ def build_guide(view, branding, names):
             "each team gets credit for the stats he recorded there."
         ),
         html.P(
-            "Top 3 uses raw stat totals even when per $1M is on. A larger share means more of the "
-            "selected stat came from three players. If the team total is zero or negative, the "
-            "share is unavailable."
-        ),
-        html.H3("Compare seasons"),
-        html.P(
-            "Choose a team, stat, and season range, then click Compare seasons next to the stat menu. "
-            "Each season has its own column with the stat total, the rate per $1M, the Top 3 share, "
-            "and the three leaders and their totals. The players are ranked separately each season, "
-            "so the names can change from one column to the next."
-        ),
-        html.P(
-            "Scroll sideways for longer ranges. Click Back to flow map to see the combined totals "
-            "and Top 3 for the entire range using your same selections."
+            "A larger share means more of the selected stat came from three players. The list and "
+            "share are hidden when per $1M is on: they measure output, not return on salary. If "
+            "the team total is zero or negative, the share isn't shown."
         ),
         html.H3("Production points"),
         html.P(

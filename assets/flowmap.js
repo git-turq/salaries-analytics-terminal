@@ -160,22 +160,24 @@ function render() {
       el.innerHTML = '<div class="flex items-center gap-3.5"><img class="h-16 w-16 object-contain" src="' + esc(T.logo) + '" alt="' + esc(T.full) + ' logo">'
         + '<div>' + (_names === "full" ? '<div class="city">' + esc(T.city) + "</div>" : "") + '<div class="nm">' + esc(T.nick) + "</div></div></div>"
         + '<div class="total">' + total + '<span class="unit">' + esc(unit) + '</span></div>';
-      var hasTopThreeShare = Number.isFinite(v.team.top_three_share_pct);
-      if (hasTopThreeShare) {
-        el.innerHTML += '<div class="nums"><span class="font-sans text-ink-2">Top 3 share of '
-          + esc(v.params.unit_long) + '</span><span class="pts">' + esc(fmtPct(v.team.top_three_share_pct)) + '</span></div>';
-      }
-      if (v.team.top_players && v.team.top_players.length) {
-        var topPlayersLabel = "Top players by " + v.params.unit_long;
-        if (!hasTopThreeShare) {
-          el.innerHTML += '<div class="text-[12px] text-ink-2">' + esc(topPlayersLabel) + '</div>';
+      if (!_per1mMode) {
+        var hasTopThreeShare = Number.isFinite(v.team.top_three_share_pct);
+        if (hasTopThreeShare) {
+          el.innerHTML += '<div class="nums"><span class="font-sans text-ink-2">Top 3 share of '
+            + esc(v.params.unit_long) + '</span><span class="pts">' + esc(fmtPct(v.team.top_three_share_pct)) + '</span></div>';
         }
-        el.innerHTML += '<ol class="mt-2 border-t border-line-2 py-1 text-[12px]" aria-label="' + esc(topPlayersLabel) + '">'
-          + v.team.top_players.map(function(player) {
-            return '<li class="flex justify-between gap-2"><span class="min-w-0">' + esc(player.name)
-              + '</span><span class="shrink-0 whitespace-nowrap font-mono">'
-              + fmtP(player.production) + ' ' + esc(v.params.unit) + '</span></li>';
-          }).join("") + '</ol>';
+        if (v.team.top_players && v.team.top_players.length) {
+          var topPlayersLabel = "Top players by " + v.params.unit_long;
+          if (!hasTopThreeShare) {
+            el.innerHTML += '<div class="text-[12px] text-ink-2">' + esc(topPlayersLabel) + '</div>';
+          }
+          el.innerHTML += '<ol class="mt-2 border-t border-line-2 py-1 text-[12px]" aria-label="' + esc(topPlayersLabel) + '">'
+            + v.team.top_players.map(function(player) {
+              return '<li class="flex justify-between gap-2"><span class="min-w-0">' + esc(player.name)
+                + '</span><span class="shrink-0 whitespace-nowrap font-mono">'
+                + fmtP(player.production) + ' ' + esc(v.params.unit) + '</span></li>';
+            }).join("") + '</ol>';
+        }
       }
     } else if (n.kind === "group") {
       el.style.setProperty("--gfill", "var(--g-" + n.gv + ")");
@@ -283,26 +285,21 @@ function render() {
 }
 
 function fit() {
-  if (!wrap.clientWidth || !wrap.clientHeight) return;
   var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   nodes.forEach(function(n) { x0 = Math.min(x0, n.x - n.w / 2); x1 = Math.max(x1, n.x + n.w / 2); y0 = Math.min(y0, n.y - n.h / 2); y1 = Math.max(y1, n.y + n.h / 2); });
   var half = Math.max(-x0, x1) + 16, halfY = Math.max(-y0, y1, 240) + 44;
-  var W = wrap.clientWidth - 48, H = wrap.clientHeight - 16;
+  var top = 70, W = wrap.clientWidth - 48, H = wrap.clientHeight - top - 16;
   if (state.focus) {
     var bw = x1 - x0 + 60, bh = y1 - y0 + 110, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 18;
     var s = Math.min(W / bw, H / bh, 1.6);
-    world.style.transform = "translate(" + (-cx * s) + "px, " + (-cy * s) + "px) scale(" + s + ")";
+    world.style.transform = "translate(" + (-cx * s) + "px, " + (top / 2 - cy * s) + "px) scale(" + s + ")";
     return;
   }
   var s = Math.min(W / (2 * half), H / (2 * halfY), 1.3);
-  world.style.transform = "scale(" + s + ")";
+  world.style.transform = "translate(0px, " + top / 2 + "px) scale(" + s + ")";
 }
 
 function frame(t) {
-  if (wrap.parentElement.hidden) {
-    requestAnimationFrame(frame);
-    return;
-  }
   try {
     nodes.forEach(function(n) {
       if (!reduce && !n.near) {
@@ -347,7 +344,7 @@ function hoverHandler(e) {
 
 window.dash_clientside = Object.assign({}, window.dash_clientside, {
   sat: {
-    render_map: function(view, names, per1m, mapHidden, branding) {
+    render_map: function(view, names, per1m, branding) {
       if (!view || !branding) return "";
       try {
         var T = branding.teams[view.team.team_id];
@@ -355,7 +352,6 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
         var r = document.documentElement.style;
         r.setProperty("--t-strong", T.strong);
         r.setProperty("--t-tint", T.tint);
-        if (mapHidden) return "";
 
         if (!world) {
           var fm = document.getElementById("flow-map");
@@ -373,7 +369,7 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
           fm.appendChild(world);
 
           backBtn = document.createElement("button");
-          backBtn.className = "tool absolute left-6 top-3.5 z-10 hidden";
+          backBtn.className = "tool absolute left-6 top-[62px] z-10 hidden";
           backBtn.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg>Back to full map';
           backBtn.onclick = function() { state.focus = null; build(); };
           fm.appendChild(backBtn);
@@ -404,11 +400,7 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
           wrap.addEventListener("mouseleave", function() {
             nodes.forEach(function(n) { n.near = false; if (n.el) n.el.classList.remove("near"); });
           });
-          if (typeof ResizeObserver === "function") {
-            new ResizeObserver(fit).observe(wrap);
-          } else {
-            window.addEventListener("resize", fit);
-          }
+          window.addEventListener("resize", fit);
         }
       } catch (e) {}
       return "";

@@ -1,6 +1,6 @@
 # Analytics Terminal Final
 
-A local Dash app for exploring an NBA team's production, salary efficiency, roster movement, and dependence on its top contributors. This branch includes the flow map and a separate season comparison view.
+A local Dash app for exploring an NBA team's production, salary efficiency, roster movement, and dependence on its top contributors.
 
 ## Run it (Windows, PowerShell)
 
@@ -14,7 +14,7 @@ cd "Analytics Terminal Final"
 uv run --locked app.py
 ```
 
-Open http://127.0.0.1:8051 after Dash starts. Use **Compare seasons** next to the stat menu to see each selected season side by side. Press Ctrl+C to stop the server.
+Open http://127.0.0.1:8051 after Dash starts. Press Ctrl+C to stop the server.
 
 For later launches, open PowerShell in the cloned folder and run `uv run --locked app.py` again. uv creates and manages the project's Python environment. Copy mode is configured in `pyproject.toml` to avoid hardlink errors.
 
@@ -41,13 +41,7 @@ uv run --locked npm run build:css
 
 Each player's selected stat is summed across the chosen seasons for the selected team. The three largest player totals are added and divided by the team's total. A player traded midseason contributes only the stats recorded for that team. Former players can appear among its leaders.
 
-The player list and share use raw stat totals, including when the map is in per-$1M mode. A higher share indicates more concentrated output. The share is unavailable when the team total is zero or negative.
-
-### Compare seasons
-
-Click **Compare seasons** to open a dedicated table with one column per selected season. Each column shows the stat total, stat per $1M of salary, Top 3 share, and the three player leaders. Each year gets its own ranking, so its leaders can differ from the combined map's leaders.
-
-Scroll horizontally to see additional years. Team, season, and stat selectors remain available. **Back to flow map** returns to the map with the same selections. Map-specific controls and the map are hidden while the comparison is open.
+The player list and share use raw stat totals and are hidden in per-$1M mode. The share is unavailable when the team total is zero or negative.
 
 ### Outflow and free agency
 
@@ -59,7 +53,7 @@ Scroll horizontally to see additional years. Team, season, and stat selectors re
 
 Per $1M equals the selected stat total from rows with recorded positive salaries divided by those salaries in millions. The map compares each group's rate with the team's rate. For example, 1.2x team indicates 20% more output per $1M.
 
-The map hides groups and source or destination boxes with less than $500,000 in recorded salary in per-$1M mode. Band thickness continues to represent raw stat totals. The season comparison displays raw totals and salary efficiency together.
+The map hides groups and source or destination boxes with less than $500,000 in recorded salary in per-$1M mode. Band thickness continues to represent raw stat totals.
 
 ### Kept and left
 
@@ -78,7 +72,7 @@ The four notebooks include saved outputs and can be read in VS Code.
 3. `notebooks/03_inflows_and_outflows.ipynb` explains grouping, the stat menu, salary handling, and kept/left.
 4. `notebooks/04_how_dash_draws_the_map.ipynb` explains the earlier map layout, callbacks, and browser rendering.
 
-These notebooks document earlier builds. Top 3 and the separate season comparison were added afterward. Their current implementations are in `flows.py`, `comparison.py`, `callbacks.py`, and `assets/flowmap.js`.
+These notebooks document earlier builds. Top 3 was added afterward. Its current implementation is in `flows.py` and `assets/flowmap.js`.
 
 To execute a notebook and replace its saved outputs, run this from the project folder.
 
@@ -102,7 +96,7 @@ The current suite has 48 test cases across five files.
 | `tests/test_data_fix.py` | Database corrections for researched league moves |
 | `tests/test_layout.py` | Required UI IDs, initial view visibility, map containment, and excluded legacy libraries |
 
-These automated tests exercise calculations, data, and layout structure. Live dropdown interaction, horizontal scrolling, visual overlap, and switching views require a browser check. The suite has no dedicated automated comparison-table or view-switch callback tests.
+These automated tests exercise calculations, data, and layout structure. Live dropdown interaction, horizontal scrolling, visual overlap, and switching views require a browser check.
 
 ## Known limitations
 
@@ -111,8 +105,8 @@ These automated tests exercise calculations, data, and layout structure. Live dr
 - Production points use Game Score, a box-score summary. The app does not predict wins or establish that a roster move caused a change in performance.
 - Game Score and some production totals can be negative. A Top 3 share can exceed 100% when other players have negative contributions. The share is hidden for a zero or negative team total.
 - Rows with missing or nonpositive salaries count toward raw stat totals and shares. Salary efficiency uses the rows with recorded positive salaries.
-- Small salaries can inflate efficiency. The map applies a $500,000 display threshold, while the comparison shows each season's aggregate team rate.
-- Multi-season map totals reward accumulated contribution and time with the team. Season comparison ranks each year separately. Different season lengths and player availability affect totals.
+- Small salaries can inflate efficiency. The map applies a $500,000 display threshold.
+- Multi-season map totals reward accumulated contribution and time with the team. Different season lengths and player availability affect totals.
 - Kept/left follows recorded team stints and their departures. Returning players may have both retained and departed stints in a selection.
 - Next-team outflow depends on an identified next NBA team and available stats within the selected range.
 - League-move classifications come from a one-time research pass and may contain uncertainty.
@@ -131,14 +125,12 @@ These automated tests exercise calculations, data, and layout structure. Live dr
 | `salaries_terminal/data.py` | Cached, read-only DuckDB loading into pandas |
 | `salaries_terminal/metrics.py` | Game Score, selected stat totals, salary efficiency, and percentage calculations |
 | `salaries_terminal/flows.py` | Team summaries, Top 3 leaders and share, and inflow/outflow data |
-| `salaries_terminal/comparison.py` | One-season summaries and the horizontally scrollable comparison table |
 | `salaries_terminal/cache.py` | Cached wrapper around flow calculations |
 | `salaries_terminal/branding.py`, `salaries_terminal/branding/` | Team, conference, and league names, colors, and logo references |
 | `salaries_terminal/guide.py` | In-app explanation of metrics and controls |
-| `salaries_terminal/layout.py` | Header controls, map and comparison containers, Guide panel, and data stores |
-| `salaries_terminal/callbacks.py` | Six callbacks for flow data, map rendering, view switching, comparison content, Guide visibility, and Guide content |
+| `salaries_terminal/layout.py` | Header controls, the map, Guide panel, and data stores |
+| `salaries_terminal/callbacks.py` | Four callbacks for flow data, map rendering, panel visibility, and Guide content |
 | `assets/flowmap.js` | Browser-side flow map, Top 3 display, kept/left caption, interactions, and resizing |
-| `assets/season-comparison.css` | Comparison layout, season dividers, view visibility, and dropdown search scrolling styles |
 | `assets/tailwind.css` | Compiled Tailwind stylesheet |
 | `src/input.css` | Tailwind theme, component styles, and Dash overrides |
 | `assets/logos/`, `assets/icons/`, `assets/sptlogo/` | Local team, conference, league, and application images |
