@@ -85,7 +85,8 @@ function build() {
   var maxP = Math.max(1, Math.max.apply(null, all.map(function(g) { return Math.abs(g.production || 0); })));
   var maxC = Math.max(1, Math.max.apply(null, all.flatMap(function(g) { return g.children.map(function(c) { return Math.abs(c.production || 0); }); })));
   var sideSum = [v.inflow, v.outflow].map(function(gs) { return gs.reduce(function(a, g) { return a + (bandW(g.production, maxP, 18, 30) || 1) + 6; }, 0); });
-  var hub = { id: "hub", kind: "hub", x: 0, y: 0, w: 300, h: Math.max(160, Math.max.apply(null, sideSum) + 30) };
+  var hubMinHeight = Number.isFinite(v.team.top_three_share_pct) ? 182 : 160;
+  var hub = { id: "hub", kind: "hub", x: 0, y: 0, w: 300, h: Math.max(hubMinHeight, Math.max.apply(null, sideSum) + 30) };
   nodes.push(hub);
 
   [["in", v.inflow], ["out", v.outflow]].forEach(function(sideInfo) {
@@ -151,9 +152,31 @@ function render() {
     var el = document.createElement("div");
     el.className = "node " + n.kind;
     if (n.kind === "hub") {
+      var total = fmtP(v.team.production);
+      if (_per1mMode) {
+        total = Number.isFinite(v.team.per_1m) ? v.team.per_1m.toFixed(1) : fmtP(null);
+      }
+      var unit = _per1mMode ? "per $1M \u00B7 team rate" : v.params.unit_long;
       el.innerHTML = '<div class="flex items-center gap-3.5"><img class="h-16 w-16 object-contain" src="' + esc(T.logo) + '" alt="' + esc(T.full) + ' logo">'
         + '<div>' + (_names === "full" ? '<div class="city">' + esc(T.city) + "</div>" : "") + '<div class="nm">' + esc(T.nick) + "</div></div></div>"
-        + '<div class="total">' + (_per1mMode ? v.team.per_1m.toFixed(1) : fmtP(v.team.production)) + '<span class="unit">' + (_per1mMode ? "per $1M \u00B7 team rate" : v.params.unit_long) + '</span></div>';
+        + '<div class="total">' + total + '<span class="unit">' + esc(unit) + '</span></div>';
+      var hasTopThreeShare = Number.isFinite(v.team.top_three_share_pct);
+      if (hasTopThreeShare) {
+        el.innerHTML += '<div class="nums"><span class="font-sans text-ink-2">Top 3 share of '
+          + esc(v.params.unit_long) + '</span><span class="pts">' + esc(fmtPct(v.team.top_three_share_pct)) + '</span></div>';
+      }
+      if (v.team.top_players && v.team.top_players.length) {
+        var topPlayersLabel = "Top players by " + v.params.unit_long;
+        if (!hasTopThreeShare) {
+          el.innerHTML += '<div class="text-[12px] text-ink-2">' + esc(topPlayersLabel) + '</div>';
+        }
+        el.innerHTML += '<ol class="mt-2 border-t border-line-2 py-1 text-[12px]" aria-label="' + esc(topPlayersLabel) + '">'
+          + v.team.top_players.map(function(player) {
+            return '<li class="flex justify-between gap-2"><span class="min-w-0">' + esc(player.name)
+              + '</span><span class="shrink-0 whitespace-nowrap font-mono">'
+              + fmtP(player.production) + ' ' + esc(v.params.unit) + '</span></li>';
+          }).join("") + '</ol>';
+      }
     } else if (n.kind === "group") {
       el.style.setProperty("--gfill", "var(--g-" + n.gv + ")");
       el.style.setProperty("--gband", "var(--g-" + n.gv + "-b)");
@@ -189,9 +212,18 @@ function render() {
         el.onclick = function() { if (w.type === "more") state.more[n.gkey] = true; else delete state.more[n.gkey]; build(); };
       }
     }
-    el.style.width = n.w + "px"; el.style.height = n.h + "px";
-    el.style.left = (n.x - n.w / 2) + "px"; el.style.top = (n.y - n.h / 2) + "px";
+    el.style.width = n.w + "px";
+    el.style.left = (n.x - n.w / 2) + "px";
+    if (n.kind === "hub") {
+      el.style.minHeight = n.h + "px";
+    } else {
+      el.style.height = n.h + "px";
+    }
     n.el = el; world.appendChild(el);
+    if (n.kind === "hub") {
+      n.h = el.offsetHeight;
+    }
+    el.style.top = (n.y - n.h / 2) + "px";
     n.ph = Math.random() * 6.28; n.ph2 = Math.random() * 6.28; n.per = 5200 + Math.random() * 2600;
     n.amp = n.kind === "hub" ? 2 : 4; n.dx = 0; n.dy = 0; n.near = false; n.s = 1;
   });

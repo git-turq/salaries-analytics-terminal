@@ -258,8 +258,25 @@ def test_metric_totals(metric, column):
     view = compute_flow_view(tables, "BOS", "2023-24", "2025-26", True, "For team", metric=metric)
     pts = tables["pts"]
     bos_pts = pts[(pts["team_id"] == "BOS") & (pts["season"] >= "2023-24") & (pts["season"] <= "2025-26")]
-    expected = float((bos_pts[column] * bos_pts["games"]).sum())
+    stat_totals = bos_pts[column] * bos_pts["games"]
+    expected = float(stat_totals.sum())
     assert view["team"]["production"] == pytest.approx(expected, abs=0.5)
+    top_three = stat_totals.groupby(bos_pts["player_id"]).sum().nlargest(3)
+    player_names = tables["player"].set_index("player_id")["player_name"]
+    leaders = view["team"]["top_players"]
+    assert [player["name"] for player in leaders] == top_three.index.map(player_names).tolist()
+    assert [player["production"] for player in leaders] == pytest.approx(top_three.tolist())
+    assert view["team"]["top_three_share_pct"] == pytest.approx(100 * top_three.sum() / expected)
+
+
+@pytest.mark.parametrize("team,start,metric,expected", [
+    ("BOS", "2023-24", "production", 40.89318617),
+    ("GSW", "2023-24", "steals", 28.81880895),
+    ("GSW", "2025-26", "steals", 31.34272535),
+])
+def test_top_three_share_by_team_and_window(team, start, metric, expected):
+    view = compute_flow_view(tables, team, start, "2025-26", True, "For next team", metric=metric)
+    assert view["team"]["top_three_share_pct"] == pytest.approx(expected)
 
 
 def test_params_metric():

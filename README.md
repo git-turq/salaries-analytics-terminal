@@ -4,15 +4,22 @@ A one-screen, localhost-only Dash app (the Salaries Analytics Terminal) that dra
 
 ## Run it (Windows, PowerShell)
 
+Run this from the project folder. The environment is stored in Local AppData and dependencies are copied to avoid OneDrive hardlink errors.
+
 ```powershell
-uv sync
-uv run npm run build:css
-uv run app.py
+$env:UV_PROJECT_ENVIRONMENT = Join-Path $env:LOCALAPPDATA "NBA-Salary-Production-Tool\Latest-venv"
+$env:UV_LINK_MODE = "copy"
+uv run --locked app.py
 ```
 
-Then open http://127.0.0.1:8050 (stop the server with Ctrl+C). `uv run main.py` also works.
+Open http://127.0.0.1:8050 after Dash starts. Press Ctrl+C to stop the server.
 
-⚠ If you change any CSS class name in `.py` or `.js` files, re-run `build:css` so the generated stylesheet stays in sync.
+The checked-in stylesheet is used at startup. If you edit Tailwind classes, rebuild the stylesheet using the same PowerShell environment.
+
+```powershell
+uv run --locked npm ci
+uv run --locked npm run build:css
+```
 
 ## What you're looking at
 

@@ -312,6 +312,20 @@ def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis, m
     team_summary = summarize(rows)
     team_production = team_summary["production"]
     team_summary["pct"] = None
+    player_totals = rows.groupby("player_id").agg(
+        name=("player_name", "first"),
+        production=("production", "sum"),
+    )
+    top_players = player_totals.nlargest(3, "production")
+    team_summary["top_players"] = [
+        {"name": "Unknown player" if pd.isna(player.name) else player.name,
+         "production": float(player.production)}
+        for player in top_players.itertuples(index=False)
+    ]
+    top_three_total = float(top_players["production"].sum())
+    team_summary["top_three_share_pct"] = (
+        percent_of(top_three_total, team_production) if team_production > 0 else None
+    )
     team_name = tables["team"].set_index("team_id").loc[team_id, "team_fullname"]
 
     # --- Inflow ---

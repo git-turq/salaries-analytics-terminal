@@ -15,17 +15,27 @@ def build_guide(view, branding, names):
     return [
         html.H3("Reading the map"),
         html.P(
-            f"The {nick} sit in the middle. The left side shows where the "
-            "roster's production came from; the right side shows where "
-            "departing players took theirs. A thicker band means more "
-            "production. Click a group to open its teams. The magnifier "
-            "zooms into that one group and shows every source in it."
+            f"The {nick} card in the middle shows the team total for the selected stat and seasons. "
+            "The left side groups players by how they arrived. The right side groups departures by "
+            "where they went. Thicker bands represent larger totals. Click a group to see its "
+            "sources or destinations, or use the magnifier to focus on that group."
+        ),
+        html.H3("Top 3 players and share"),
+        html.P(
+            "The team card ranks players by their totals for the selected stat across the entire "
+            "season range. Top 3 share divides the sum of those three players' totals by the team "
+            "total. The list shows each player's name and total. When a player changes teams, "
+            "each team gets credit for the stats he recorded there."
+        ),
+        html.P(
+            "Top 3 uses raw stat totals even when per $1M is on. A larger share means more of the "
+            "selected stat came from three players. If the team total is zero or negative, the "
+            "share is unavailable."
         ),
         html.H3("Production points"),
         html.P(
-            "Every player-season gets a Game Score, John Hollinger's "
-            "one-number summary of a box score, then is multiplied by "
-            "games played."
+            "The app calculates John Hollinger's Game Score from each player's per-game box-score "
+            "averages, then multiplies it by games played for that team and season."
         ),
         html.Div(
             children=[
@@ -56,10 +66,9 @@ def build_guide(view, branding, names):
         ),
         html.H3("The stat menu"),
         html.P(
-            '"production" is production points: Game Score × games. '
-            "The other choices are plain box-score totals: per-game average × games played, "
-            "in their own units (pts, reb, ast, stl, blk, 3pm, min). "
-            "Totals weight each player by how many games he played."
+            "Use the stat menu above the map to choose production points, points, rebounds, assists, "
+            "steals, blocks, three-pointers made (3PM), or minutes. The app multiplies each "
+            "per-game average by games played to estimate the total."
         ),
         html.H3("% of team"),
         html.P("A box's production divided by the team's total for the seasons picked."),
@@ -67,44 +76,41 @@ def build_guide(view, branding, names):
             f"{big_label}: {_fmt(big['production'])} \u00f7 {_fmt(view['team']['production'])} = {_fmt_pct(big['pct'])}",
             className="calc",
         ),
-        html.H3("Outflow: for team vs. for next team"),
+        html.H3("Outflow settings"),
         html.P(
             children=[
                 html.B("For team", className="font-medium text-ink"),
                 " counts what departing players produced here before "
                 "leaving. ",
                 html.B("For next team", className="font-medium text-ink"),
-                " counts what they produced at the team they joined, "
-                "inside the same seasons, so players who left in the "
-                "last season show nothing yet. In this mode the "
-                "percentages still divide by this team's total, so they "
-                "don't add to 100%.",
+                " counts the stats recorded on their next NBA team within the selected seasons. "
+                "A midseason move can contribute to both views. Both modes use the selected "
+                "team's total as the denominator. The next-team shares can add up to more or "
+                "less than 100%.",
             ]
         ),
         html.H3("Separate FA"),
         html.P(
-            "On: free-agent signings get their own group. Off: they fold "
-            "into NBA (from another team) or Other (no previous team)."
+            "Turn this on to show Free Agency as its own group on both sides. With it off, "
+            "free-agent departures are grouped under NBA. Free-agent arrivals go under NBA "
+            "when the data records a previous team and under Other otherwise."
         ),
-        html.H3("Per $1M: return on payroll"),
+        html.H3("Per $1M in salary"),
         html.P(
-            "Turn on per $1M to see how much each box produced for every $1M it was paid. "
-            "The team's own rate is the benchmark. Above the team rate means a higher return "
-            "on that slice of payroll: each $1M bought more than the team's average dollar did. "
-            "Below isn't automatically bad: stars are paid for being scarce, so a group holding "
-            "max contracts often sits below the team rate. Boxes paid less than $500K in total "
-            "are left out of this view, because tiny salaries make the rate meaningless. They "
-            "come back when per $1M is turned off."
+            "This divides the selected stat total by recorded salary in millions. Only rows with "
+            "a recorded salary are used in that rate. On the map, 1.2× team means the group "
+            "produced 20% more per $1M than the team's rate. The map hides groups and source or "
+            "destination boxes with less than $500,000 in recorded salary when this mode is on."
         ),
         html.H3('"+ more"'),
         html.P(
-            "Each group shows its six largest sources; the rest are "
-            "combined into one box. Click it to list them all."
+            "Groups with more than seven entries show the six largest entries and a combined "
+            "box for the rest. Click that box to list them all."
         ),
         html.H3("Other leagues"),
         html.P(
-            'Other on the came-from side now includes players who arrived from '
-            'leagues outside the NBA (the G League, Europe, China, Australia…). '
+            'Other on the came-from side includes players who arrived from '
+            'leagues outside the NBA, including the G League and international leagues. '
             'On the went-to side it includes players who left for them. Draft '
             'can show the pro league a player came from before the draft. '
             'These moves come from a one-time research pass done for this '
@@ -112,22 +118,17 @@ def build_guide(view, branding, names):
         ),
         html.H3("Kept \u00b7 left"),
         html.P(
-            "Under the team box, in for-team mode: of everything the team "
-            "produced in the selected seasons, the share earned by players "
-            "still on the roster at the end of those seasons (kept), and by "
-            "players who departed along the way (left). In portfolio terms: "
-            "of all the returns earned this period, how much came from "
-            "holdings you still own, and how much from positions you sold. "
-            "It\u2019s weighted by output (a departed star moves it a lot; "
-            "a departed bench player barely does). With minutes selected, "
-            "it shows how much of the rotation is still here. Neither number "
-            "is good or bad on its own; it describes turnover."
+            "With Outflow set to For team and per $1M off, the full map shows how much of "
+            "the selected stat came from player stints that ended in the chosen seasons. "
+            "Left is the share from those departures. Kept is the rest. With Minutes selected, "
+            "the figures show how much playing time came from stints that ended."
         ),
         html.H3("What's left out"),
         html.P(
-            f"Regular season only. Player-seasons with no recorded salary "
-            f"(often two-way or 10-day contracts) count in totals and % of team, "
-            f"but not in per $1M ({view['team']['excluded_no_salary']} in this view)."
+            "The data covers the regular season. Player-seasons with missing salaries count "
+            f"toward totals and shares. This selection has {view['team']['excluded_no_salary']} "
+            "such rows. Totals estimated from rounded per-game averages can differ slightly "
+            "from published totals."
         ),
     ]
 
