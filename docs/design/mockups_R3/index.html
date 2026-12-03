@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salaries Analytics Terminal · Mockup R3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"DM Mono"', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          ink: { DEFAULT: '#1C1C1C', 2: '#4B515A', 3: '#7D838C' },
+          line: { DEFAULT: '#E4E6EB', 2: '#D3D7DE' },
+          canvas: '#FFFFFF', bar: '#FAFAFF',
+          neg: { DEFAULT: '#B9463F', band: '#F0CFCB' },
+        },
+      },
+    },
+  };
+</script>
+<style type="text/tailwindcss">
+  :root {
+    /* team accent (set from JS per selected team) */
+    --t-strong: #0A6B28; --t-tint: #148336;
+    /* group pastels: fill / band */
+    --g-draft: #E4ECF8;  --g-draft-b: #C3D4EE;
+    --g-nba: #FCE8D8;    --g-nba-b: #F2C7A5;
+    --g-fa: #F8E1E1;     --g-fa-b: #EBBDBD;
+    --g-other: #EFF1F4;  --g-other-b: #D5DAE1;
+  }
+  @layer components {
+    .ctl-label { @apply text-[11px] font-medium text-ink-3; }
+    .field { @apply flex items-center gap-1.5 h-8 rounded-md border border-line-2 bg-white px-2 text-[13px] text-ink; }
+    .seg { @apply flex h-8 rounded-md border border-line-2 bg-white p-0.5 text-[13px]; }
+    .seg button { @apply whitespace-nowrap rounded px-2 text-ink-2 transition-colors; }
+    .seg button.on { @apply text-white font-medium; background: var(--t-strong); }
+    .switch { @apply relative h-[18px] w-8 rounded-full bg-line-2 transition-colors; }
+    .switch::after { content: ""; @apply absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-white transition-all; }
+    .switch.on { background: var(--t-strong); }
+    .switch.on::after { @apply left-4; }
+    .tool { @apply flex h-8 items-center gap-1.5 rounded-md border border-line-2 bg-white px-2.5 text-[13px] text-ink-2 transition-colors; }
+    .tool.on { color: var(--t-strong); border-color: var(--t-strong); }
+
+    .node { @apply absolute select-none rounded-md; will-change: transform; transition: box-shadow .18s; }
+    .node .nm { @apply font-sans font-semibold uppercase tracking-[0.04em] text-ink leading-tight; }
+    .node .city { @apply font-sans text-[9.5px] font-medium uppercase tracking-[0.09em] leading-tight; color: var(--c-ink2, #7D838C); }
+    .node .nums { @apply mt-1 flex items-baseline gap-2.5 font-mono text-[12px]; }
+    .node .pts { @apply text-ink; }
+    .node .pct { @apply font-medium; color: var(--c-strong, var(--t-strong)); }
+    .node .neg { @apply text-neg; }
+    .node .dash { @apply text-ink-3; }
+    .node.near { box-shadow: 0 0 0 2px var(--c-strong, var(--t-strong)); }
+    .click { @apply cursor-pointer; }
+
+    .hub { @apply flex flex-col justify-center px-5 py-4; background: color-mix(in srgb, var(--t-tint) 13%, white); border: 1.5px solid var(--t-strong); }
+    .hub .nm { @apply text-[22px] tracking-[0.03em]; color: var(--t-strong); }
+    .hub .city { @apply text-[11px]; }
+    .hub .total { @apply mt-3 font-mono text-[22px] text-ink; }
+    .hub .unit { @apply ml-1.5 font-sans text-[12px] text-ink-2; }
+
+    .group { @apply px-3 py-2; background: var(--gfill); border: 1px solid color-mix(in srgb, var(--gband) 70%, white); }
+    .group .nm { @apply text-[13px]; }
+    .group.open { border-color: var(--gband); box-shadow: inset 0 0 0 1px var(--gband); }
+    .gdot { @apply absolute h-2.5 w-2.5 rounded-full; background: var(--gband); margin-top: -5px; }
+
+    .tile { @apply px-2.5 py-1.5; background: color-mix(in srgb, var(--c-tint) 11%, white); border: 1px solid color-mix(in srgb, var(--c-tint) 32%, white); }
+    .tile .nm { @apply text-[11.5px]; }
+    .tile .nums { @apply mt-0.5 text-[11px]; }
+    .tile .logo { @apply h-6 w-6 shrink-0 object-contain; }
+    .tile.plain { background: #F6F7F9; border-color: #E1E4E9; }
+    .tile.more { @apply bg-white; border: 1px dashed #CDD2D9; }
+
+    .mag { @apply absolute z-10 grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-line-2 bg-white text-ink-2 transition-transform; }
+    .mag.near { @apply scale-110; border-color: var(--t-strong); color: var(--t-strong); }
+    .ghost { @apply absolute cursor-pointer whitespace-nowrap rounded-md border border-dashed border-line-2 bg-white px-2.5 py-1 text-[12px] text-ink-2 transition-transform; }
+    .ghost.near { @apply scale-105; border-color: var(--t-strong); color: var(--t-strong); }
+    .sidehint { @apply pointer-events-none absolute w-48 -ml-24 text-center text-[11px] font-medium text-ink-3; }
+
+    .panel { @apply absolute z-20 bg-white transition-transform duration-200 ease-out; }
+    .guide h3 { @apply mt-5 mb-1.5 text-[13px] font-semibold text-ink; }
+    .guide p { @apply text-[13px] leading-relaxed text-ink-2; }
+    .guide .calc { @apply mt-2 rounded-md bg-[#F6F7F9] px-3 py-2 font-mono text-[12px] leading-6 text-ink; }
+  }
+</style>
+</head>
+<body class="h-full overflow-hidden bg-canvas font-sans text-ink antialiased">
+<div class="grid h-screen grid-rows-[auto_1fr]">
+
+  <!-- top bar -->
+  <header class="flex items-center gap-4 whitespace-nowrap border-b border-line bg-bar px-4 py-2.5">
+    <div class="mr-1 text-[15px] font-semibold tracking-[-0.01em]">Salaries Analytics Terminal</div>
+    <div class="flex items-center gap-2"><span class="ctl-label">Team</span>
+      <label class="field pr-1"><img id="teamLogo" class="h-5 w-5 object-contain" alt=""><select id="team" class="max-w-[190px] bg-transparent font-medium outline-none"></select></label></div>
+    <div class="flex items-center gap-2"><span class="ctl-label">Seasons</span>
+      <label class="field text-ink-2" title="Fixed in this mockup"><select disabled class="bg-transparent outline-none"><option>2023-24</option></select></label>
+      <span class="text-ink-3">–</span>
+      <label class="field text-ink-2" title="Fixed in this mockup"><select disabled class="bg-transparent outline-none"><option>2025-26</option></select></label></div>
+    <div class="flex items-center gap-2"><span class="ctl-label">Outflow</span>
+      <div class="seg" id="basis"><button data-v="team">For team</button><button data-v="next">For next team</button></div></div>
+    <div class="flex items-center gap-2"><span class="ctl-label">Separate FA</span><button class="switch" id="fa" aria-label="Show free agency as its own group"></button></div>
+    <div class="flex items-center gap-2"><span class="ctl-label">Names</span>
+      <div class="seg" id="names"><button data-v="full">Full</button><button data-v="nick">Nickname</button></div></div>
+    <div class="ml-auto flex items-center gap-2">
+      <button class="tool" id="btnGuide" aria-label="Guide">
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5c2-.8 3.8-.8 5.5.6v9c-1.7-1.4-3.5-1.4-5.5-.6zM13.5 3.5c-2-.8-3.8-.8-5.5.6v9c1.7-1.4 3.5-1.4 5.5-.6z"/></svg>Guide</button>
+      <button class="tool px-2" id="btnUnder" title="Under panel" aria-label="Under panel">
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 9.5h13"/></svg></button>
+    </div>
+  </header>
+
+  <!-- map -->
+  <main id="mapwrap" class="relative overflow-hidden">
+    <h1 class="pointer-events-none absolute left-6 top-4 z-10 font-sans text-[26px] font-semibold tracking-[-0.015em] text-ink">production flow</h1>
+    <button id="backBtn" class="tool absolute left-6 top-[62px] z-10 hidden">
+      <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg>Back to full map</button>
+    <div id="world" class="absolute left-1/2 top-1/2 origin-top-left"><svg id="bands" class="absolute left-0 top-0 h-px w-px overflow-visible"></svg></div>
+
+    <aside id="side" class="panel guide right-0 top-0 bottom-0 w-[380px] translate-x-full overflow-y-auto border-l border-line px-6 py-5">
+      <div class="flex items-center justify-between"><h2 class="text-[15px] font-semibold">Guide</h2>
+        <button data-close="side" class="text-ink-3 hover:text-ink" aria-label="Close guide">✕</button></div>
+      <div id="guideBody"></div>
+    </aside>
+    <aside id="under" class="panel bottom-0 left-0 right-0 h-[210px] translate-y-full border-t border-line px-6 py-4">
+      <div class="flex items-center justify-between"><h2 class="text-[13px] font-semibold text-ink-2">Under panel</h2>
+        <button data-close="under" class="text-ink-3 hover:text-ink" aria-label="Close under panel">✕</button></div>
+      <p class="mt-2 text-[13px] text-ink-3">Empty for now.</p>
+    </aside>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="conferences.js"></script>
+<script>
+(function () {
+  const M = window.MOCK, CONF = window.CONF || {};
+  const byFull = {};
+  Object.entries(M.teams).forEach(([id, t]) => { byFull[t.full] = id; });
+  const state = { team: "BOS", fa: 1, basis: "team", names: "full", open: {}, more: {}, focus: null };
+  const GV = { "Draft": "draft", "NBA": "nba", "Free Agency": "fa", "Else": "other" };
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const world = document.getElementById("world"), bandsSvg = document.getElementById("bands");
+  const wrap = document.getElementById("mapwrap");
+  let nodes = [], bands = [], view = null;
+
+  const fmtP = p => (p === null || p === undefined) ? "—" : Math.round(p).toLocaleString("en-US");
+  const fmtPct = p => p.toFixed(1) + "%";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // What a child box is: an NBA team, a college conference, "+k more" / "show fewer", or a plain label.
+  function identify(c) {
+    if (c._more) return { type: "more", k: c._more };
+    if (c._fewer) return { type: "fewer" };
+    const label = c.label;
+    if (byFull[label]) { const id = byFull[label], t = M.teams[id]; return { type: "team", id, t, strong: t.strong, tint: t.tint, logo: `logos/${id}.png` }; }
+    if (CONF[label]) return { type: "conf", strong: CONF[label].color, tint: CONF[label].color, logo: `logos/conf/${CONF[label].file}` };
+    return { type: "plain" };
+  }
+  function nums(d) {
+    const none = !d.production, neg = d.production < 0;
+    const pts = `<span class="pts ${neg ? "neg" : ""} ${none ? "dash" : ""}">${none ? "—" : fmtP(d.production) + " pts"}</span>`;
+    const pct = !none && d.pct !== null && d.pct !== undefined ? `<span class="pct ${neg ? "neg" : ""}">${fmtPct(d.pct)}</span>` : "";
+    return `<div class="nums">${pts}${pct}</div>`;
+  }
+
+  // ---------- layout ----------
+  const bandW = (p, maxP, min, span) => (!p ? 0 : p < 0 ? min : min + span * Math.min(1, p / maxP));
+  const TOP_N = 6;
+  // Which tiles a group shows: top 6 + "+k more", or every source (after "+k more" is clicked, or in focus mode).
+  function kidsFor(g) {
+    const all = g.children;
+    if (state.focus === g.key) return all;
+    if (state.more[g.key]) return all.concat([{ key: g.key + ":fewer", _fewer: true, label: "Show fewer" }]);
+    if (all.length <= TOP_N + 1) return all;
+    const rest = all.slice(TOP_N);
+    return all.slice(0, TOP_N).concat([{ key: g.key + ":more", _more: rest.length, label: `+${rest.length} more`,
+      production: rest.reduce((a, c) => a + (c.production || 0), 0), pct: rest.reduce((a, c) => a + (c.pct || 0), 0) }]);
+  }
+  function build() {
+    const v = view = M.views[`${state.team}|${state.fa}|${state.basis}`];
+    nodes = []; bands = [];
+    const G = { w: 188, h: 58, x: 350 };
+    // tiles cluster in one column beside their group; spokes fan out from the group's dot
+    const C = { w: 188, h: 56, x: 610, dy: 64 };
+    const all = v.inflow.concat(v.outflow);
+    const maxP = Math.max(1, ...all.map(g => Math.abs(g.production || 0)));
+    const maxC = Math.max(1, ...all.flatMap(g => g.children.map(c => Math.abs(c.production || 0))));
+    const sideSum = [v.inflow, v.outflow].map(gs => gs.reduce((a, g) => a + (bandW(g.production, maxP, 18, 30) || 1) + 6, 0));
+    const hub = { id: "hub", kind: "hub", x: 0, y: 0, w: 300, h: Math.max(160, Math.max(...sideSum) + 30) };
+    nodes.push(hub);
+
+    [["in", v.inflow], ["out", v.outflow]].forEach(([side, groups]) => {
+      const sgn = side === "in" ? -1 : 1;
+      // Focus mode: only the hub and the focused group (with every source) stay; the other side disappears.
+      if (state.focus && !state.focus.startsWith(side + ":")) return;
+      const shown = state.focus ? groups.filter(g => g.key === state.focus) : groups;
+      const gn = shown.map(g => ({ id: g.key, kind: "group", side, g, gv: GV[g.label], w: G.w, h: G.h, x: sgn * G.x,
+                                   open: (state.focus === g.key || state.open[side] === g.key) && g.children.length > 0 }));
+      const gap = 46, total = gn.length * G.h + gap * (gn.length - 1);
+      gn.forEach((n, i) => { n.y = -total / 2 + G.h / 2 + i * (G.h + gap); nodes.push(n); });
+
+      const ws = gn.map(n => bandW(n.g.production, maxP, 18, 30));
+      let py = -ws.reduce((a, w) => a + (w || 1) + 6, -6) / 2;
+      gn.forEach((n, i) => {
+        const w = ws[i], slot = py + (w || 1) / 2; py += (w || 1) + 6;
+        bands.push({ a: side === "in" ? n.id : "hub", b: side === "in" ? "hub" : n.id,
+                     aSlot: side === "in" ? 0 : slot, bSlot: side === "in" ? slot : 0, w, p: n.g.production, gv: n.gv });
+      });
+
+      const og = gn.find(n => n.open);
+      if (!og) return;
+      // One column up to 8 tiles; beyond that, two columns (largest sources in the inner column).
+      const kids = kidsFor(og.g), cols = kids.length > 8 ? 2 : 1, rows = Math.ceil(kids.length / cols);
+      kids.forEach((c, i) => {
+        const col = Math.floor(i / rows), row = i % rows;
+        const cn = { id: c.key, kind: "tile", side, c, gkey: og.g.key, who: identify(c), w: C.w, h: C.h,
+                     x: sgn * (C.x + col * (C.w + 18)), y: og.y + (row - (rows - 1) / 2) * C.dy };
+        nodes.push(cn);
+        bands.push({ spoke: true, outer: col > 0, a: side === "in" ? cn.id : og.id, b: side === "in" ? og.id : cn.id, aSlot: 0, bSlot: 0,
+                     w: c.production > 0 ? 1.5 + 6 * Math.min(1, c.production / maxC) : 1.2, p: c.production, gv: og.gv });
+      });
+    });
+    render();
+  }
+
+  // ---------- DOM ----------
+  function render() {
+    const T = M.teams[state.team], v = view;
+    world.querySelectorAll(".node, .mag, .ghost, .gdot, .sidehint").forEach(e => e.remove());
+    document.getElementById("backBtn").classList.toggle("hidden", !state.focus);
+    bandsSvg.innerHTML = "";
+    const byId = {};
+    nodes.forEach(n => {
+      byId[n.id] = n;
+      const el = document.createElement("div");
+      el.className = "node " + n.kind;
+      if (n.kind === "hub") {
+        el.innerHTML = `<div class="flex items-center gap-3.5"><img class="h-16 w-16 object-contain" src="logos/${state.team}.png" alt="${esc(T.full)} logo">
+          <div>${state.names === "full" ? `<div class="city">${esc(T.city)}</div>` : ""}<div class="nm">${esc(T.nick)}</div></div></div>
+          <div class="total">${fmtP(v.team.production)}<span class="unit">production pts</span></div>`;
+      } else if (n.kind === "group") {
+        el.style.setProperty("--gfill", `var(--g-${n.gv})`); el.style.setProperty("--gband", `var(--g-${n.gv}-b)`);
+        el.innerHTML = `<div class="nm">${n.g.label === "Else" ? "Other" : esc(n.g.label)}</div>${nums(n.g)}`;
+        if (n.g.children.length) {
+          el.classList.add("click"); el.setAttribute("role", "button"); el.tabIndex = 0;
+          el.onclick = () => { if (state.focus) return; state.open[n.side] = state.open[n.side] === n.g.key ? null : n.g.key;
+                               if (!state.open[n.side]) state.focus = null; build(); };
+        }
+        if (n.open) el.classList.add("open");
+        if (n.open) { const d = document.createElement("div"); d.className = "gdot"; d.style.setProperty("--gband", `var(--g-${n.gv}-b)`); n.dot = d; world.appendChild(d); }
+      } else {
+        const w = n.who;
+        if (w.type === "team" || w.type === "conf") {
+          el.style.setProperty("--c-tint", w.tint);
+          el.style.setProperty("--c-strong", w.strong);
+          el.style.setProperty("--c-ink2", `color-mix(in srgb, ${w.strong} 55%, #1C1C1C)`);
+        } else el.classList.add(w.type === "more" || w.type === "fewer" ? "more" : "plain");
+        let name;
+        if (w.type === "team") name = (state.names === "full" ? `<div class="city">${esc(w.t.city)}</div>` : "") + `<div class="nm">${esc(w.t.nick)}</div>`;
+        else if (w.type === "more") name = `<div class="nm text-ink-2">+${w.k} more</div>`;
+        else if (w.type === "fewer") name = `<div class="nm text-ink-2">Show fewer</div>`;
+        else name = `<div class="nm">${esc(n.c.label)}</div>`;
+        el.innerHTML = (w.logo ? `<div class="flex items-center gap-2"><img class="logo" src="${w.logo}" alt=""><div class="min-w-0">${name}</div></div>` : name)
+                     + (w.type === "fewer" ? `<div class="nums text-ink-3">back to top ${TOP_N}</div>` : nums(n.c));
+        if (w.type === "more" || w.type === "fewer") {
+          el.classList.add("click"); el.setAttribute("role", "button"); el.tabIndex = 0;
+          el.onclick = () => { if (w.type === "more") state.more[n.gkey] = true; else delete state.more[n.gkey]; build(); };
+        }
+      }
+      Object.assign(el.style, { width: n.w + "px", height: n.h + "px", left: (n.x - n.w / 2) + "px", top: (n.y - n.h / 2) + "px" });
+      n.el = el; world.appendChild(el);
+      n.ph = Math.random() * 6.28; n.ph2 = Math.random() * 6.28; n.per = 5200 + Math.random() * 2600;
+      n.amp = n.kind === "hub" ? 2 : 4; n.dx = 0; n.dy = 0; n.near = false; n.s = 1;
+    });
+    // magnifier / ghost
+    nodes.filter(n => n.kind === "group" && n.open).forEach(n => {
+      if (!state.focus) {
+        const mg = document.createElement("button"); mg.className = "mag"; mg.title = "Focus on this group"; mg.setAttribute("aria-label", "Focus on this group");
+        mg.innerHTML = `<svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>`;
+        mg.onclick = e => { e.stopPropagation(); state.focus = n.id; build(); };
+        n.mag = mg; world.appendChild(mg);
+      }
+    });
+    // "came from" / "went to"
+    ["in", "out"].forEach(side => {
+      const gs = nodes.filter(n => n.kind === "group" && n.side === side);
+      if (!gs.length) return;
+      const h = document.createElement("div"); h.className = "sidehint";
+      h.textContent = side === "in" ? "came from" : "went to";
+      h.style.left = gs[0].x + "px"; h.style.top = Math.min(...gs.map(n => n.y - n.h / 2)) - 34 + "px";
+      world.appendChild(h);
+    });
+    // bands
+    bands.forEach(b => {
+      b.A = byId[b.a]; b.B = byId[b.b];
+      const path = document.createElementNS(SVGNS, "path");
+      path.setAttribute("fill", "none");
+      const neg = b.p < 0;
+      if (!b.w) { path.setAttribute("stroke", "#D3D7DE"); path.setAttribute("stroke-width", "1.5"); path.setAttribute("stroke-dasharray", "4 4"); }
+      else {
+        path.setAttribute("stroke", neg ? "#F0CFCB" : b.spoke ? `color-mix(in srgb, var(--g-${b.gv}-b) 80%, white)` : `var(--g-${b.gv}-b)`);
+        path.setAttribute("stroke-width", b.w);
+        if (b.outer) path.setAttribute("stroke-opacity", "0.45");   // second-column spokes pass behind the first column
+      }
+      bandsSvg.appendChild(path); b.path = path;
+      if (!b.spoke && b.w) {
+        const t = document.createElementNS(SVGNS, "text");
+        t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "central");
+        t.setAttribute("font-family", "DM Mono, ui-monospace, monospace"); t.setAttribute("font-size", "11.5");
+        t.setAttribute("fill", neg ? "#B9463F" : "#1C1C1C");
+        t.textContent = fmtP(b.p) + " →";
+        bandsSvg.appendChild(t); b.text = t;
+      }
+    });
+    fit();
+  }
+
+  function fit() {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    nodes.forEach(n => { x0 = Math.min(x0, n.x - n.w / 2); x1 = Math.max(x1, n.x + n.w / 2); y0 = Math.min(y0, n.y - n.h / 2); y1 = Math.max(y1, n.y + n.h / 2); });
+    const half = Math.max(-x0, x1) + 16, halfY = Math.max(-y0, y1, 240) + 44;
+    const top = 70, W = wrap.clientWidth - 48, H = wrap.clientHeight - top - 16;
+    if (state.focus) {
+      // focus: zoom to just the hub + the focused group and its sources, centred on screen
+      const bw = x1 - x0 + 60, bh = y1 - y0 + 110, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 18;
+      const s = Math.min(W / bw, H / bh, 1.6);
+      world.style.transform = `translate(${-cx * s}px, ${top / 2 - cy * s}px) scale(${s})`;
+      return;
+    }
+    const s = Math.min(W / (2 * half), H / (2 * halfY), 1.3);
+    world.style.transform = `translate(0px, ${top / 2}px) scale(${s})`;
+  }
+
+  // ---------- per frame: float, eased hover grow, bands follow ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(t) {
+    nodes.forEach(n => {
+      if (!reduce && !n.near) {
+        n.dx = Math.sin(t / n.per * 6.28 + n.ph) * n.amp;
+        n.dy = Math.cos(t / (n.per * 1.3) * 6.28 + n.ph2) * n.amp;
+      }
+      n.s += ((n.near ? 1.06 : 1) - n.s) * 0.2;
+      n.el.style.transform = `translate(${n.dx}px, ${n.dy}px) scale(${n.s})`;
+      const sg = n.side === "in" ? -1 : 1, X = n.x + n.dx, Y = n.y + n.dy;
+      if (n.mag) { n.mag.style.left = X + sg * (n.w / 2 + 9) - 12 + "px"; n.mag.style.top = Y - 38 + "px"; }  // just above the group's dot
+      if (n.ghost) { n.ghost.style.left = X - 62 + "px"; n.ghost.style.top = Y - n.h / 2 - 38 + "px"; }
+      if (n.dot) { n.dot.style.left = X + sg * (n.w / 2 + 9) - 5 + "px"; n.dot.style.top = Y + "px"; }
+    });
+    bands.forEach(b => {
+      const A = b.A, B = b.B;
+      let x1 = A.x + A.dx + A.w / 2, y1 = A.y + A.dy + b.aSlot, x2 = B.x + B.dx - B.w / 2, y2 = B.y + B.dy + b.bSlot;
+      if (b.spoke) { if (A.kind === "group") x1 += 14; else x2 -= 14; }   // spokes leave from the group's dot
+      const L = b.spoke || !b.w ? 0 : 66;                                 // flat lead that carries the number
+      const leadAtEnd = B.kind === "hub";
+      const cx1 = leadAtEnd ? x1 : x1 + L, cx2 = leadAtEnd ? x2 - L : x2, c = (cx2 - cx1) / 2;
+      b.path.setAttribute("d", leadAtEnd
+        ? `M${x1},${y1} C${cx1 + c},${y1} ${cx2 - c},${y2} ${cx2},${y2} L${x2},${y2}`
+        : `M${x1},${y1} L${cx1},${y1} C${cx1 + c},${y1} ${cx2 - c},${y2} ${x2},${y2}`);
+      if (b.text) b.text.setAttribute("transform", `translate(${leadAtEnd ? x2 - L / 2 : x1 + L / 2},${(leadAtEnd ? y2 : y1) + 0.5})`);
+    });
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- hover grow: anything clickable grows when the cursor comes within 18px ----------
+  wrap.addEventListener("mousemove", e => {
+    const test = el => { const r = el.getBoundingClientRect();
+      return Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)) < 18; };
+    nodes.forEach(n => {
+      if (n.el.classList.contains("click")) { n.near = test(n.el); n.el.classList.toggle("near", n.near); }
+      if (n.mag) n.mag.classList.toggle("near", test(n.mag));
+      if (n.ghost) n.ghost.classList.toggle("near", test(n.ghost));
+    });
+  });
+  wrap.addEventListener("mouseleave", () => nodes.forEach(n => { n.near = false; n.el.classList.remove("near"); }));
+
+  // ---------- guide (side panel) ----------
+  function guide() {
+    const T = M.teams[state.team], v = view;
+    const big = v.inflow.slice().sort((a, b) => (b.production || 0) - (a.production || 0))[0];
+    document.getElementById("guideBody").innerHTML = `
+      <h3>Reading the map</h3>
+      <p>The ${esc(T.nick)} sit in the middle. The left side shows where the roster's production came from; the right side shows where departing players took theirs. A thicker band means more production. Click a group to open its teams. The magnifier zooms into that one group and shows every source in it.</p>
+      <h3>Production points</h3>
+      <p>Every player-season gets a Game Score, John Hollinger's one-number summary of a box score, then is multiplied by games played.</p>
+      <div class="calc">Game Score = PTS + 0.4·FG − 0.7·FGA − 0.4·(FTA − FT)<br>&nbsp;&nbsp;+ 0.7·ORB + 0.3·DRB + STL + 0.7·AST<br>&nbsp;&nbsp;+ 0.7·BLK − 0.4·PF − TOV</div>
+      <p class="mt-2">Example: Jayson Tatum, Celtics, 2023-24 (per-game averages).</p>
+      <div class="calc">26.9 + 3.64 − 13.51 − 0.44 + 0.63 + 2.16<br>&nbsp;&nbsp;+ 1.00 + 3.43 + 0.42 − 0.80 − 2.50<br>= 20.93 Game Score<br>× 74 games = <b>1,548.8 production pts</b></div>
+      <h3>% of team</h3>
+      <p>A box's production divided by the team's total for the seasons picked.</p>
+      <div class="calc">${big.label === "Else" ? "Other" : esc(big.label)}: ${fmtP(big.production)} ÷ ${fmtP(v.team.production)} = ${fmtPct(big.pct)}</div>
+      <h3>Outflow: for team vs. for next team</h3>
+      <p><b class="font-medium text-ink">For team</b> counts what departing players produced here before leaving. <b class="font-medium text-ink">For next team</b> counts what they produced at the team they joined, inside the same seasons, so players who left in the last season show nothing yet. In this mode the percentages still divide by this team's total, so they don't add to 100%.</p>
+      <h3>Separate FA</h3>
+      <p>On: free-agent signings get their own group. Off: they fold into NBA (from another team) or Other (no previous team).</p>
+      <h3>“+ more”</h3>
+      <p>Each group shows its six largest sources; the rest are combined into one box. Click it to list them all.</p>
+      <h3>What's left out</h3>
+      <p>Regular season only. Player-seasons with no recorded salary are left out (${v.team.excluded_no_salary} in this view).</p>`;
+  }
+
+  // ---------- controls ----------
+  const teamSel = document.getElementById("team");
+  Object.entries(M.teams).sort((a, b) => a[1].full.localeCompare(b[1].full)).forEach(([id, t]) => teamSel.add(new Option(t.full, id)));
+  function applyTeam() {
+    const T = M.teams[state.team], r = document.documentElement.style;
+    r.setProperty("--t-strong", T.strong); r.setProperty("--t-tint", T.tint);
+    document.getElementById("teamLogo").src = `logos/${state.team}.png`;
+  }
+  function sync() {
+    teamSel.value = state.team;
+    document.querySelectorAll("#basis button").forEach(b => b.classList.toggle("on", b.dataset.v === state.basis));
+    document.querySelectorAll("#names button").forEach(b => b.classList.toggle("on", b.dataset.v === state.names));
+    document.getElementById("fa").classList.toggle("on", !!state.fa);
+  }
+  function defaults() {
+    const v = M.views[`${state.team}|${state.fa}|${state.basis}`];
+    const first = gs => (gs.find(g => g.label === "NBA" && g.children.length) || gs.find(g => g.children.length) || {}).key || null;
+    state.open = { in: first(v.inflow), out: first(v.outflow) }; state.focus = null; state.more = {};
+  }
+  function update(reset) { if (reset) defaults(); applyTeam(); sync(); build(); guide(); }
+  teamSel.onchange = () => { state.team = teamSel.value; update(true); };
+  document.querySelectorAll("#basis button").forEach(b => b.onclick = () => { state.basis = b.dataset.v; update(true); });
+  document.querySelectorAll("#names button").forEach(b => b.onclick = () => { state.names = b.dataset.v; update(false); });
+  document.getElementById("fa").onclick = () => { state.fa = state.fa ? 0 : 1; update(true); };
+  function toggle(which) {
+    const p = document.getElementById(which), open = p.classList.toggle(which === "side" ? "translate-x-full" : "translate-y-full") === false;
+    document.getElementById(which === "side" ? "btnGuide" : "btnUnder").classList.toggle("on", open);
+  }
+  document.getElementById("btnGuide").onclick = () => toggle("side");
+  document.getElementById("btnUnder").onclick = () => toggle("under");
+  document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => toggle(b.dataset.close));
+  addEventListener("resize", fit);
+
+  const qs = new URLSearchParams(location.search);
+  if (M.teams[qs.get("team")]) state.team = qs.get("team");
+  if (qs.get("names") === "nick") state.names = "nick";
+  update(true);
+  document.getElementById("backBtn").onclick = () => { state.focus = null; build(); };
+  if (qs.get("open")) { state.open.in = "in:" + qs.get("open"); build(); }
+  if (qs.get("more")) { state.more[qs.get("more")] = true; build(); }
+  if (qs.get("focus")) { state.focus = qs.get("focus"); build(); }
+  if (qs.get("guide")) toggle("side");
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
