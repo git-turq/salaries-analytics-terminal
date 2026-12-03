@@ -1,0 +1,1887 @@
+question_id,code,league_code,team_code,league_detail,club,move_season,confidence,note
+A-781001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1697006,TO_LEAGUE,CBA,,,Shanghai Sharks,2015-16,high,Signed with Shanghai after Phoenix
+P-1061001,PREV_LEAGUE,NBL,,,Illawarra Hawks,2023-24,high,Played NBL before the 2024 draft
+D-253008,TO_LEAGUE,NBL,,,Illawarra Hawks,2019-20,high,Joined Illawarra in 2019
+A-865001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-865002,TO_LEAGUE,GLEAGUE,,,Stockton Kings,2018-19,high,Joined Stockton after Dallas
+A-892001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-892001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1002001,FROM_LEAGUE,CBA,,,Beijing Ducks,2017-18,high,Played for Beijing before Houston
+D-1002001,TO_LEAGUE,CBA,,,Beijing Ducks,2018-19,high,Returned to Beijing after Houston
+A-1407001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-1407001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-2227004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1504003,TO_LEAGUE,NBL,,,,2022-23,high,Known move after NBA stay
+D-1221006,TO_LEAGUE,ABA,,,,2011-12,high,Known move after NBA stay
+A-653001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-1445001,FROM_LEAGUE,LNB,,,,2019-20,high,Prior professional league before NBA arrival
+A-1830001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-1830001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-1483001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1844002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-676001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1622003,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-357001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-851007,TO_LEAGUE,CBA,,,,2014-15,high,Known move after NBA stay
+D-1041005,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+D-2056003,TO_LEAGUE,CBA,,,,2011-12,high,Known move after NBA stay
+A-49001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-49005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-888003,RETIRED,,,,,,high,End of professional playing career
+A-2228001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-2228002,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+P-2084001,NO_LEAGUE,,,,,,high,Drafted from college
+D-300009,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1642001,TO_LEAGUE,VTB,,,,2018-19,high,Known move after NBA stay
+A-663001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1722001,TO_LEAGUE,ABA,,,,2005-06,medium,Best guess based on later career and origin
+D-1667002,TO_LEAGUE,ABA,,,,2024-25,high,Known move after NBA stay
+D-1909001,TO_LEAGUE,ABA,,,,2021-22,high,Known move after NBA stay
+D-4002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-563001,FROM_LEAGUE,NBL,,,,2024-25,medium,Best guess after college before NBA debut
+D-563001,TO_LEAGUE,NBL,,,,2025-26,medium,Best guess based on later career and origin
+A-691001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-705001,TO_LEAGUE,NBB,,,,2005-06,medium,Best guess based on later career and origin
+A-1165001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+A-1460001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-1694003,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-1747001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+P-1835001,PREV_LEAGUE,NBL,,,,2023-24,high,Played professionally before NBA draft
+D-1840001,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-1963002,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+D-1062002,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+A-1877001,FROM_LEAGUE,VTB,,,,2012-13,high,Prior professional league before NBA arrival
+D-1877004,TO_LEAGUE,VTB,,,,2015-16,high,Known move after NBA stay
+P-17001,PREV_LEAGUE,LNB,,,,2007-08,medium,Best guess from predraft career and origin
+A-1380001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1380005,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-949001,RETIRED,,,,,,high,End of professional playing career
+A-1734001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1734001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-442004,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-997005,TO_LEAGUE,BSL,,,,2010-11,high,Known move after NBA stay
+A-2080001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-2080001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-2229001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-2229004,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-724008,TO_LEAGUE,CBA,,,,2017-18,high,Known move after NBA stay
+D-1476002,RETIRED,,,,,,high,End of professional playing career
+D-2230002,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+P-2046001,PREV_LEAGUE,OTE,,,,2022-23,high,Played professionally before NBA draft
+A-402001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1064004,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-2109003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-706001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-189002,TO_LEAGUE,CBA,,,,2014-15,high,Known move after NBA stay
+A-123005,FROM_NBA_TEAM,,TOR,,,2006-07,high,Previous NBA stay immediately precedes this one
+D-123006,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-259003,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+A-493001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-985005,RETIRED,,,,,,high,End of professional playing career
+A-992001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-992001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1411008,RETIRED,,,,,,high,End of professional playing career
+A-1594001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-1594002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-1772003,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+P-117001,PREV_LEAGUE,LBA,,,,2005-06,medium,Best guess from predraft career and origin
+D-117003,TO_LEAGUE,ACB,,,,2016-17,high,Known move after NBA stay
+D-750001,TO_LEAGUE,GBL,,,,2007-08,medium,Best guess based on later career and origin
+P-1164001,PREV_LEAGUE,VTB,,,,1998-99,medium,Best guess from predraft career and origin
+D-200006,TO_LEAGUE,NBL,,,,2019-20,high,Known move after NBA stay
+D-314003,RETIRED,,,,,,high,End of professional playing career
+D-499001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-766002,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+P-174001,PREV_LEAGUE,ABA,,,,2003-04,medium,Best guess from predraft career and origin
+D-174002,TO_LEAGUE,ABA,,,,2014-15,medium,Best guess based on later career and origin
+A-1534001,FROM_LEAGUE,ACB,,,,2004-05,high,Prior professional league before NBA arrival
+D-1534003,TO_LEAGUE,ACB,,,,2012-13,high,Known move after NBA stay
+D-838002,RETIRED,,,,,,high,End of professional playing career
+P-1890001,NO_LEAGUE,,,,,,medium,Likely drafted from high school or prep
+D-1859001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-2327001,TO_LEAGUE,ISBL,,,,2020-21,high,Known move after NBA stay
+A-740001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+D-753003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-803001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-803001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-1065005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1205003,TO_LEAGUE,NBL,,,,2023-24,high,Known move after NBA stay
+D-1412001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1472001,FROM_COLLEGE,,,,,2008-09,high,Likely first pro contract from college
+D-1608002,RETIRED,,,,,,high,End of professional playing career
+D-1630001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1773001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-1773004,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+P-2294001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2294004,TO_LEAGUE,CBA,,,,2011-12,high,Known move after NBA stay
+A-187001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-187001,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+D-301001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-469004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-480003,RETIRED,,,,,,high,End of professional playing career
+D-1368002,RETIRED,,,,,,high,End of professional playing career
+A-1585001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-1585004,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+A-2075001,FROM_LEAGUE,LNB,,,,2024-25,high,Prior professional league before NBA arrival
+D-2075001,TO_LEAGUE,LNB,,,,2025-26,medium,Best guess based on later career and origin
+D-254003,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1191001,TO_LEAGUE,LKL,,,,2022-23,medium,Best guess based on later career and origin
+P-1191001,PREV_LEAGUE,LKL,,,,2017-18,medium,Best guess from predraft career and origin
+A-144001,FROM_LEAGUE,NBL,,,,2012-13,medium,Best guess after college before NBA debut
+D-144005,TO_LEAGUE,NBL,,,,2021-22,high,Known move after NBA stay
+D-13008,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-1282001,FROM_LEAGUE,ACB,,,,2005-06,high,Prior professional league before NBA arrival
+D-1282001,TO_LEAGUE,LKL,,,,2006-07,medium,Best guess based on later career and origin
+A-812001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-812002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-2047001,PREV_LEAGUE,OTE,,,,2022-23,high,Played professionally before NBA draft
+P-450001,NO_LEAGUE,,,,,,high,Drafted from college
+D-450005,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1737001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-1770007,TO_LEAGUE,GBL,,,,2023-24,high,Known move after NBA stay
+D-228008,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1975001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-1975003,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-1067004,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-481005,RETIRED,,,,,,high,End of professional playing career
+D-163001,TO_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess at next pro stop
+D-832001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-834001,FROM_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess after college before NBA debut
+D-1383006,TO_LEAGUE,GBL,,,,2022-23,high,Known move after NBA stay
+A-1455001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+P-1833001,PREV_LEAGUE,BBL,,,,2024-25,high,Played professionally before NBA draft
+A-2102001,FROM_COLLEGE,,,,,2010-11,high,Likely first pro contract from college
+D-2143004,RETIRED,,,,,,high,End of professional playing career
+P-2097001,PREV_LEAGUE,ABA,,,,2003-04,medium,Best guess from predraft career and origin
+A-2097004,FROM_NBA_TEAM,,SAC,,,2009-10,high,Previous NBA stay immediately precedes this one
+D-2097009,TO_LEAGUE,LKL,,,,2017-18,high,Known move after NBA stay
+D-1025001,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+P-1776001,NO_LEAGUE,,,,,,high,Drafted from college
+A-713001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-713001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-2030004,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+A-16001,FROM_COLLEGE,,,,,2007-08,high,Likely first pro contract from college
+D-799004,RETIRED,,,,,,high,End of professional playing career
+D-919001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1592002,RETIRED,,,,,,high,End of professional playing career
+D-1990001,RETIRED,,,,,,high,End of professional playing career
+A-1306001,FROM_LEAGUE,ABA,,,,2015-16,high,Prior professional league before NBA arrival
+D-1306006,TO_LEAGUE,BSL,,,,2024-25,high,Known move after NBA stay
+A-261001,FROM_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess after college before NBA debut
+D-261005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1004005,RETIRED,,,,,,high,End of professional playing career
+D-1885005,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+D-1170001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-201003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+P-982001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1502001,FROM_LEAGUE,LNB,,,,2005-06,high,Prior professional league before NBA arrival
+D-1502001,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-417001,TO_LEAGUE,BSL,,,,2019-20,high,Known move after NBA stay
+P-522001,PREV_LEAGUE,LNB,,,,2002-03,medium,Best guess from predraft career and origin
+D-522005,TO_LEAGUE,LNB,,,,2017-18,high,Known move after NBA stay
+P-1503001,PREV_LEAGUE,LBA,,,,2001-02,high,Played professionally before NBA draft
+D-1503003,TO_LEAGUE,LBA,,,,2008-09,high,Known move after NBA stay
+D-2295001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+P-2295001,NO_LEAGUE,,,,,,high,Drafted from college
+A-2154001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-2154005,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-2296007,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-1172001,FROM_COLLEGE,,,,,2004-05,high,Likely first pro contract from college
+D-1172001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-130006,TO_LEAGUE,CBA,,,,2017-18,high,Known move after NBA stay
+D-388001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-478002,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+D-971001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+P-1053001,PREV_LEAGUE,LBA,,,Virtus Roma,2008-09,high,Played in Italy before the draft
+D-1053006,TO_LEAGUE,VTB,,,Zenit Saint Petersburg,2018-19,high,Joined Zenit after Milwaukee
+D-1173007,TO_LEAGUE,BSL,,,,2022-23,high,Known move after NBA stay
+D-1619001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-1801002,RETIRED,,,,,,high,End of professional playing career
+D-1821001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-2232001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+A-1155001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-126002,RETIRED,,,,,,high,End of professional playing career
+D-1174003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-221001,FROM_LEAGUE,NBL,,,,2019-20,high,Prior professional league before NBA arrival
+D-332003,RETIRED,,,,,,high,End of professional playing career
+A-1774001,FROM_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess after college before NBA debut
+D-1774004,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-1839003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1904008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1068002,TO_LEAGUE,GLEAGUE,,,,2018-19,high,Known move after NBA stay
+D-1060001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+A-2031001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+P-317001,PREV_LEAGUE,NBB,,,,2013-14,high,Played professionally before NBA draft
+D-641005,TO_LEAGUE,VTB,,,,2025-26,high,Known move after NBA stay
+D-1989001,TO_LEAGUE,ABA,,,,2005-06,medium,Best guess based on later career and origin
+D-435003,TO_LEAGUE,NBL,,,,2016-17,high,Known move after NBA stay
+A-504001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-504001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+A-661001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-661005,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+A-196001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1481004,TO_LEAGUE,CBA,,,,2014-15,high,Known move after NBA stay
+D-1408007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2174005,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+A-979001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-979001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-367001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1266001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+A-1315001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-1991003,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-2032002,TO_LEAGUE,BLG,,,,2026-27,medium,Best guess based on later career and origin
+D-1578002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1623008,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1753003,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-1210006,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+A-1070001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+A-1099001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1099003,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-76005,TO_LEAGUE,BSL,,,,2011-12,high,Known move after NBA stay
+D-214003,TO_LEAGUE,CBA,,,,2015-16,high,Known move after NBA stay
+P-507001,PREV_LEAGUE,LNB_ARG,,,,2002-03,medium,Best guess from predraft career and origin
+D-64006,RETIRED,,,,,,high,End of professional playing career
+D-305008,RETIRED,,,,,,high,End of professional playing career
+D-586002,TO_LEAGUE,BSL,,,,2022-23,high,Known move after NBA stay
+A-1316001,FROM_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess after college before NBA debut
+D-1316006,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+P-1023001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1023003,TO_LEAGUE,BBL,,,,2008-09,high,Known move after NBA stay
+A-2156001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-1959002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-2283001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-114001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1588002,TO_LEAGUE,GBL,,,,2024-25,high,Known move after NBA stay
+A-226001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-226001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+A-1005001,FROM_COLLEGE,,,,,2009-10,high,Likely first pro contract from college
+P-1886001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1886004,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-418001,FROM_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess after college before NBA debut
+D-981003,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1612005,RETIRED,,,,,,high,End of professional playing career
+D-690007,RETIRED,,,,,,high,End of professional playing career
+A-427001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-1049002,TO_LEAGUE,ABA,,,,2013-14,high,Known move after NBA stay
+D-1913002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-154002,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+A-263001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-2117004,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+D-2155001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-294001,TO_NBA_TEAM,,HOU,,,2010-11,high,Next NBA stay directly follows this one
+D-175005,RETIRED,,,,,,high,End of professional playing career
+A-264001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-1820004,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-1446001,FROM_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess after college before NBA debut
+D-1446001,TO_LEAGUE,ACB,,,,2023-24,high,Known move after NBA stay
+D-1401004,TO_LEAGUE,ACB,,,,2024-25,high,Known move after NBA stay
+A-47002,FROM_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess during gap between NBA stays
+A-91001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+D-216002,RETIRED,,,,,,high,End of professional playing career
+A-218001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+A-397001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+A-432001,FROM_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess after college before NBA debut
+D-562003,TO_LEAGUE,CBA,,,,2025-26,high,Known move after NBA stay
+D-565004,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-1139005,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1302001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+A-1359001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1359001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-1620008,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1718001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1718004,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+P-1756001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1756002,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+A-1882001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+A-1914001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-1914001,TO_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess at next pro stop
+D-2001001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+P-2001001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2185004,RETIRED,,,,,,high,End of professional playing career
+D-2223005,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+A-2297001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+A-2316001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+P-624001,PREV_LEAGUE,ACB,,,,2008-09,high,Played professionally before NBA draft
+D-1203001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-2289001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-2289008,TO_LEAGUE,GLEAGUE,,,,2024-25,high,Known move after NBA stay
+A-878001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-878004,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+A-896001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-896001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1568003,TO_LEAGUE,ACB,,,,2025-26,high,Known move after NBA stay
+D-2181001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-577001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+A-25001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-1777002,RETIRED,,,,,,medium,Best guess at end of playing career
+P-330001,PREV_LEAGUE,ACB,,,,2013-14,medium,Best guess from predraft career and origin
+A-1143001,FROM_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess after college before NBA debut
+D-1100003,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-1993001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+A-352001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+A-743001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+D-239009,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2273002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-587001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-26001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-908001,TO_LEAGUE,VTB,,,,2013-14,high,Known move after NBA stay
+D-1132007,RETIRED,,,,,,medium,Best guess at end of playing career
+A-389001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-389001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+A-668001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+D-1231008,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1893001,FROM_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess after college before NBA debut
+D-1893003,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-227001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+A-1674001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-1915003,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+A-635001,FROM_LEAGUE,NBB,,,,2015-16,high,Prior professional league before NBA arrival
+D-635001,TO_LEAGUE,BBL,,,,2021-22,high,Known move after NBA stay
+A-454001,FROM_LEAGUE,CBA,,,,2024-25,high,Prior professional league before NBA arrival
+D-454001,TO_LEAGUE,GLEAGUE,,,,2025-26,high,Known move after NBA stay
+A-1101001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+A-924001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-1152001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+A-988001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess at prior professional league
+A-1961001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+D-1961002,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+P-1979001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2204004,TO_LEAGUE,CBA,,,,2014-15,high,Known move after NBA stay
+D-2277004,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-423004,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+D-1102008,RETIRED,,,,,,medium,Best guess at end of playing career
+A-166001,FROM_LEAGUE,VTB,,,,2018-19,high,Prior professional league before NBA arrival
+D-166001,TO_LEAGUE,ABA,,,,2019-20,medium,Best guess based on later career and origin
+A-1531001,FROM_LEAGUE,GLI,,,,2021-22,high,Prior professional league before NBA arrival
+P-2129001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2129002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-113005,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-482003,RETIRED,,,,,,high,End of professional playing career
+A-1171002,FROM_NBA_TEAM,,LAL,,,2025-26,high,Previous NBA stay immediately precedes this one
+D-1103009,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-991001,PREV_LEAGUE,LNB,,,,2013-14,medium,Best guess from predraft career and origin
+A-2225001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-2225006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1232003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-1308001,TO_LEAGUE,ABA,,,,2007-08,medium,Best guess based on later career and origin
+A-1804001,FROM_LEAGUE,ACB,,,,2014-15,high,Prior professional league before NBA arrival
+D-1804003,TO_LEAGUE,ACB,,,,2017-18,high,Known move after NBA stay
+D-1104003,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+D-1976003,RETIRED,,,,,,high,End of professional playing career
+D-265001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-546003,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-621001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-731001,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+A-1559001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-1590002,TO_LEAGUE,BSL,,,,2022-23,high,Known move after NBA stay
+D-1831001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-2027001,FROM_LEAGUE,BBL,,,,2017-18,high,Prior professional league before NBA arrival
+P-702001,PREV_LEAGUE,LBA,,,,2007-08,medium,Best guess from predraft career and origin
+D-702008,TO_LEAGUE,LBA,,,,2024-25,high,Known move after NBA stay
+A-1050001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+D-669001,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+D-782008,RETIRED,,,,,,high,End of professional playing career
+D-458007,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+P-623001,PREV_LEAGUE,NBL,,,,2013-14,medium,Best guess from predraft career and origin
+A-946001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-923001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+D-146004,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-266001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-266001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-497001,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-1415002,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-1946005,TO_LEAGUE,LKL,,,,2011-12,medium,Best guess based on later career and origin
+A-2163001,FROM_COLLEGE,,,,,2007-08,high,Likely first pro contract from college
+D-2163001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+P-1410001,PREV_LEAGUE,ABA,,,,2002-03,medium,Best guess from predraft career and origin
+D-1410006,TO_LEAGUE,ABA,,,,2013-14,high,Known move after NBA stay
+D-74004,RETIRED,,,,,,high,End of professional playing career
+D-415006,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess during gap before next NBA stay
+A-415007,COMEBACK,,,,,2021-22,medium,Best guess after extended gap in NBA play
+D-415007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1318002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-917002,TO_LEAGUE,ACB,,,,2018-19,high,Known move after NBA stay
+A-2171001,FROM_COLLEGE,,,,,2007-08,high,Likely first pro contract from college
+D-824001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-1285001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-1285002,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-48003,TO_LEAGUE,BSL,,,,2011-12,high,Known move after NBA stay
+A-567001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-867001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+P-867001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1233005,RETIRED,,,,,,high,End of professional playing career
+D-1535001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+P-1535001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1549001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+A-2179001,FROM_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess after college before NBA debut
+D-2179001,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+D-2196004,RETIRED,,,,,,high,End of professional playing career
+D-1743004,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-157004,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1037001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-439007,TO_LEAGUE,BSN,,,,2022-23,high,Known move after NBA stay
+A-1515001,FROM_COLLEGE,,,,,2008-09,high,Likely first pro contract from college
+D-339009,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1105001,FROM_COLLEGE,,,,,2012-13,high,Likely first pro contract from college
+D-1966005,TO_LEAGUE,BSL,,,,2013-14,high,Known move after NBA stay
+A-19001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+A-2126001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+P-267001,NO_LEAGUE,,,,,,high,Drafted from college
+D-267003,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-2197005,TO_LEAGUE,CBA,,,,2012-13,high,Known move after NBA stay
+D-1529003,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-699001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-699001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+P-84001,PREV_LEAGUE,ISBL,,,,2019-20,high,Played professionally before NBA draft
+A-943001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+P-1845001,PREV_LEAGUE,BBL,,,,2012-13,medium,Best guess from predraft career and origin
+A-303001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-303002,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-1076002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-51004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-648006,RETIRED,,,,,,high,End of professional playing career
+A-1850001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-2235004,RETIRED,,,,,,high,End of professional playing career
+D-313001,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+D-331001,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+D-404001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1106001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-1795007,RETIRED,,,,,,high,End of professional playing career
+A-2152001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-2152004,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-2236006,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+D-2324001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+A-629001,FROM_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess after college before NBA debut
+D-629002,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+D-1328005,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+P-726001,NO_LEAGUE,,,,,,high,Drafted from college
+D-726003,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+D-269006,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-783001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-854007,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1778001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+A-547001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-547002,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-817001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-318001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-897001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-503001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-503009,RETIRED,,,,,,medium,Best guess at end of playing career
+A-513001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-714001,FROM_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess after college before NBA debut
+D-2048002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-1498001,RETIRED,,,,,,high,End of professional playing career
+D-749001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-2133004,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-1544001,RETIRED,,,,,,high,End of professional playing career
+A-1903001,FROM_LEAGUE,VTB,,,,2023-24,medium,Best guess after college before NBA debut
+A-118001,FROM_LEAGUE,OTE,,,,2022-23,high,Prior professional league before NBA arrival
+D-1108001,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+D-1473003,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+A-2005001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-2005001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-872001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+A-818001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-818003,TO_LEAGUE,LNB,,,,2021-22,high,Known move after NBA stay
+D-1917001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+P-1917001,NO_LEAGUE,,,,,,high,Drafted from college
+A-775001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-1044001,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-1310004,RETIRED,,,,,,medium,Best guess at end of playing career
+A-647001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-375004,RETIRED,,,,,,medium,Best guess at end of playing career
+P-158001,PREV_LEAGUE,ABA,,,,2015-16,medium,Best guess from predraft career and origin
+D-158003,TO_LEAGUE,ISBL,,,,2020-21,high,Known move after NBA stay
+A-613001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-756008,RETIRED,,,,,,medium,Best guess at end of playing career
+A-762001,FROM_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess after college before NBA debut
+A-1918001,FROM_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess after college before NBA debut
+A-2164001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+A-566001,FROM_LEAGUE,ABA,,,,2015-16,medium,Best guess after college before NBA debut
+D-566001,TO_LEAGUE,ABA,,,,2016-17,medium,Best guess based on later career and origin
+A-1779001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+A-1736001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-833001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-311003,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-950009,TO_LEAGUE,TWN,,,,2022-23,high,Known move after NBA stay
+D-1688002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2127004,RETIRED,,,,,,high,End of professional playing career
+A-333001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-2281004,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-470001,PREV_LEAGUE,GLI,,,,2021-22,high,Played professionally before NBA draft
+D-167005,TO_LEAGUE,ABA,,,,2024-25,medium,Best guess based on later career and origin
+P-1496001,PREV_LEAGUE,ABA,,,,2017-18,medium,Best guess from predraft career and origin
+D-225006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-384006,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+D-2175006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-484008,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-129001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-800001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-947008,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+P-460001,NO_LEAGUE,,,,,,medium,Likely drafted from high school or prep
+D-460004,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-1506005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2094001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+P-2004001,PREV_LEAGUE,ACB,,,,2013-14,high,Played professionally before NBA draft
+D-2004002,TO_LEAGUE,ACB,,,,2017-18,high,Known move after NBA stay
+D-2095004,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+D-326002,RETIRED,,,,,,medium,Best guess at end of playing career
+A-855001,FROM_LEAGUE,BBL,,,,2013-14,medium,Best guess after college before NBA debut
+D-855001,TO_LEAGUE,BBL,,,,2014-15,medium,Best guess based on later career and origin
+P-1569001,PREV_LEAGUE,LNB,,,,2017-18,medium,Best guess from predraft career and origin
+A-289001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+D-289001,TO_LEAGUE,ISBL,,,,2021-22,high,Known move after NBA stay
+D-233005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2022003,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+P-1478001,PREV_LEAGUE,CBA,,,,2014-15,high,Played professionally before NBA draft
+D-687002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-495001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-1342005,TO_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess at next pro stop
+A-1406001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-1406001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-1462001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-1648002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1942001,RETIRED,,,,,,high,End of professional playing career
+D-2239004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-468003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-785002,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-1981001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-471001,FROM_COLLEGE,,,,,2004-05,high,Likely first pro contract from college
+D-471001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-1360001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+P-989001,PREV_LEAGUE,BSL,,,,2004-05,medium,Best guess from predraft career and origin
+D-1077002,RETIRED,,,,,,medium,Best guess at end of playing career
+A-136001,FROM_LEAGUE,ISBL,,,,2005-06,high,Prior professional league before NBA arrival
+D-136001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-2033003,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+D-2049001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-1057001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+D-1057001,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+A-1583001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+P-672001,PREV_LEAGUE,LNB,,,,2011-12,medium,Best guess from predraft career and origin
+D-672005,TO_LEAGUE,GBL,,,,2024-25,high,Known move after NBA stay
+P-1395001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1558001,FROM_LEAGUE,ACB,,,,2005-06,high,Prior professional league before NBA arrival
+D-1558003,TO_LEAGUE,LNB_ARG,,,,2011-12,medium,Best guess based on later career and origin
+A-325001,FROM_LEAGUE,ACB,,,,2020-21,high,Prior professional league before NBA arrival
+D-325002,TO_LEAGUE,ABA,,,,2023-24,high,Known move after NBA stay
+P-1646001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1646002,TO_LEAGUE,ABA,,,,2024-25,high,Known move after NBA stay
+D-602007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-707002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1008003,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+P-1545001,PREV_LEAGUE,LNB,,,,2016-17,high,Played professionally before NBA draft
+D-1545003,TO_LEAGUE,LNB,,,,2024-25,high,Known move after NBA stay
+D-2240001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-926001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+P-1111001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1111005,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+A-2107001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-2107002,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-744002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-22001,TO_LEAGUE,BSL,,,,2015-16,high,Known move after NBA stay
+P-1182001,PREV_LEAGUE,BSL,,,,2015-16,medium,Best guess from predraft career and origin
+P-1707001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2308001,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+A-502001,FROM_LEAGUE,ACB,,,,2020-21,high,Prior professional league before NBA arrival
+D-502001,TO_LEAGUE,ACB,,,,2022-23,high,Known move after NBA stay
+A-1274001,FROM_LEAGUE,VTB,,,,2021-22,high,Prior professional league before NBA arrival
+D-1274001,TO_LEAGUE,VTB,,,,2022-23,high,Known move after NBA stay
+A-1393001,FROM_LEAGUE,ISBL,,,,2013-14,medium,Best guess after college before NBA debut
+D-1393002,TO_LEAGUE,VTB,,,,2015-16,high,Known move after NBA stay
+A-1881001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+D-1881001,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+A-2018001,FROM_COLLEGE,,,,,2009-10,high,Likely first pro contract from college
+D-2018013,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1333001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1333004,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-385001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-385005,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-662001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+A-1513001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+D-1513006,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-1625002,RETIRED,,,,,,high,End of professional playing career
+D-335001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-911010,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1161002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1279001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1137002,TO_LEAGUE,GBL,,,,2022-23,medium,Best guess based on later career and origin
+D-1604002,TO_LEAGUE,GBL,,,,2018-19,high,Known move after NBA stay
+D-889003,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+A-391001,FROM_LEAGUE,BSN,,,,2017-18,medium,Best guess after college before NBA debut
+D-391001,TO_LEAGUE,BSN,,,,2018-19,medium,Best guess based on later career and origin
+P-61001,PREV_LEAGUE,OTHER,,Greek A2 Basket League,,2012-13,high,Played professionally before NBA draft
+A-476001,FROM_LEAGUE,LBA,,,,2013-14,high,Prior professional league before NBA arrival
+D-476002,TO_LEAGUE,BSL,,,,2015-16,high,Known move after NBA stay
+D-72003,TO_LEAGUE,CBA,,,,2012-13,high,Known move after NBA stay
+D-485003,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+D-1755001,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+D-1780001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+P-178001,PREV_LEAGUE,ABA,,,,2018-19,high,Played professionally before NBA draft
+D-556008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-747003,TO_LEAGUE,ABA,,,,2008-09,medium,Best guess based on later career and origin
+D-883004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-531005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-912003,RETIRED,,,,,,high,End of professional playing career
+A-1516001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-270002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1560002,TO_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess at next pro stop
+A-1919001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+D-1919003,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-2216001,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-2111006,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+P-2307001,PREV_LEAGUE,LNB,,,,2015-16,high,Played professionally before NBA draft
+P-1832001,PREV_LEAGUE,NBB,,,,2021-22,medium,Best guess from predraft career and origin
+D-525001,TO_LEAGUE,BSN,,,,2008-09,medium,Best guess based on later career and origin
+P-525001,NO_LEAGUE,,,,,,high,Drafted from college
+A-86001,FROM_LEAGUE,ACB,,,,2011-12,high,Prior professional league before NBA arrival
+D-86004,TO_LEAGUE,ACB,,,,2014-15,high,Known move after NBA stay
+P-1861001,PREV_LEAGUE,KBL,,,,2003-04,medium,Best guess from predraft career and origin
+A-811001,FROM_LEAGUE,MIDEAST,,,,2008-09,high,Prior professional league before NBA arrival
+D-811002,TO_LEAGUE,CBA,,,,2013-14,high,Known move after NBA stay
+D-521003,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-6001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2214005,TO_LEAGUE,BSN,,,,2022-23,high,Known move after NBA stay
+A-776001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-776001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-909001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-909003,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-2088005,RETIRED,,,,,,high,End of professional playing career
+A-558001,FROM_LEAGUE,GLEAGUE,,,,2023-24,high,Prior professional league before NBA arrival
+P-598001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2135003,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+P-75001,NO_LEAGUE,,,,,,high,Drafted from college
+D-75006,TO_LEAGUE,CBA,,,,2014-15,medium,Best guess at next pro stop
+A-1051001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-1051001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+P-755001,PREV_LEAGUE,ACB,,,,2024-25,medium,Best guess from predraft career and origin
+A-529001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-529001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-1817001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+A-386001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+D-386004,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+P-1292001,PREV_LEAGUE,LNB,,,,2004-05,medium,Best guess from predraft career and origin
+D-1292004,TO_LEAGUE,LNB,,,,2020-21,medium,Best guess based on later career and origin
+A-1195001,FROM_LEAGUE,GBL,,,,2004-05,high,Prior professional league before NBA arrival
+D-1195001,TO_LEAGUE,BSL,,,,2005-06,medium,Best guess based on later career and origin
+D-237003,TO_LEAGUE,LKL,,,,2022-23,high,Known move after NBA stay
+P-59001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1876005,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-1524003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-208003,TO_LEAGUE,BBL,,,,2022-23,high,Known move after NBA stay
+A-968001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+A-1113001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-247001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+P-327001,NO_LEAGUE,,,,,,high,Drafted from college
+D-327007,TO_LEAGUE,VTB,,,,2019-20,high,Known move after NBA stay
+A-444001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+P-871001,PREV_LEAGUE,LKL,,,,2016-17,high,Played professionally before NBA draft
+D-905001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+P-1441001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1441002,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-1964001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+A-2006001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-2034012,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1920001,FROM_COLLEGE,,,,,2010-11,high,Likely first pro contract from college
+D-1920016,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2132003,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-1078001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+A-1369001,FROM_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess after college before NBA debut
+P-2328001,PREV_LEAGUE,ABA,,,,2015-16,medium,Best guess from predraft career and origin
+A-249001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+D-249001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-116001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-116003,TO_LEAGUE,BSN,,,,2020-21,medium,Best guess based on later career and origin
+D-906005,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+A-1551001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+A-1286001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-1286002,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-1921005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1742006,RETIRED,,,,,,high,End of professional playing career
+D-2055003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-1822001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-1822005,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-788005,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+A-1381001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1381001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1371011,TO_LEAGUE,BSN,,,,2024-25,high,Known move after NBA stay
+A-271001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-1609006,TO_LEAGUE,ACB,,,,2022-23,high,Known move after NBA stay
+D-1922001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-430001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-430002,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+A-1389001,FROM_LEAGUE,NBL,,,,2024-25,medium,Best guess after college before NBA debut
+D-1389001,TO_LEAGUE,NBL,,,,2025-26,medium,Best guess based on later career and origin
+A-2206001,FROM_LEAGUE,NBL,,,,2022-23,medium,Best guess after college before NBA debut
+D-2206002,TO_LEAGUE,NBL,,,,2024-25,medium,Best guess based on later career and origin
+A-306001,FROM_COLLEGE,,,,,2004-05,medium,Likely direct from prep or high school
+A-1800001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-1800001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-2122002,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+A-745001,FROM_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess after college before NBA debut
+A-1709001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1709001,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-2070001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-2070002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-2224001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-2224001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-2113002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-998002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-451009,TO_LEAGUE,GLEAGUE,,,,2025-26,high,Known move after NBA stay
+A-2002001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+D-2207001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+P-2207001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1566005,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-1725002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-2017001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-2017001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-581001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-581001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-2081002,TO_LEAGUE,ABA,,,,2007-08,medium,Best guess based on later career and origin
+A-243001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+P-787001,PREV_LEAGUE,GLI,,,,2020-21,high,Played professionally before NBA draft
+D-940002,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-1229001,FROM_COLLEGE,,,,,2019-20,medium,Likely direct from prep or high school
+A-1796001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-1796003,RETIRED,,,,,,medium,Best guess at end of playing career
+P-679001,NO_LEAGUE,,,,,,high,Drafted from college
+D-679002,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+D-1290007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2063003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-319001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-445008,RETIRED,,,,,,medium,Best guess at end of playing career
+P-1823001,NO_LEAGUE,,,,,,high,Drafted from college
+A-220001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+A-1452001,FROM_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess after college before NBA debut
+D-1452005,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+A-2158001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-2158001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-1517006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-52004,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-83001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+P-83001,NO_LEAGUE,,,,,,high,Drafted from college
+D-608011,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1081011,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1115005,RETIRED,,,,,,high,End of professional playing career
+D-1212001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+A-1347001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-1347002,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-1547005,TO_LEAGUE,CBA,,,,2021-22,high,Known move after NBA stay
+D-1681005,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1900001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-1900003,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+A-1947001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+A-2035001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-2035004,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-2184001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-2208003,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-2279001,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-139001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+A-1650001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+P-2115001,PREV_LEAGUE,ABA,,,,2010-11,medium,Best guess from predraft career and origin
+D-2115002,TO_LEAGUE,BSL,,,,2014-15,high,Known move after NBA stay
+D-1606007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-564008,RETIRED,,,,,,medium,Best guess at end of playing career
+A-845001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-845003,TO_LEAGUE,ACB,,,,2022-23,high,Known move after NBA stay
+D-1047005,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+A-1752001,FROM_COLLEGE,,,,,2004-05,high,Likely first pro contract from college
+D-1752002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-1754003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-2020001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-2020001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-582004,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-235001,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+P-407001,NO_LEAGUE,,,,,,high,Drafted from college
+D-407004,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+A-456001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+P-879001,NO_LEAGUE,,,,,,high,Drafted from college
+D-879003,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+D-2110004,TO_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess at next pro stop
+D-406001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-408007,RETIRED,,,,,,high,End of professional playing career
+D-1157003,RETIRED,,,,,,high,End of professional playing career
+D-1340003,TO_LEAGUE,CBA,,,,2015-16,high,Known move after NBA stay
+D-1925007,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-2023005,RETIRED,,,,,,high,End of professional playing career
+D-2051003,TO_LEAGUE,CBA,,,,2016-17,high,Known move after NBA stay
+D-2243004,RETIRED,,,,,,medium,Best guess at end of playing career
+P-449001,NO_LEAGUE,,,,,,high,Drafted from college
+D-449003,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-500001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-428001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-789001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+A-2244001,FROM_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess after college before NBA debut
+D-2244001,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+D-615003,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-7001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-7002,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+A-922001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-922002,TO_LEAGUE,LNB,,,,2022-23,medium,Best guess based on later career and origin
+A-1465001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-1465003,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1895001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-1895001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-1599001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1599001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1153001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+A-12001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+D-87004,TO_LEAGUE,CBA,,,,2016-17,high,Known move after NBA stay
+D-553005,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-660001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+D-670001,RETIRED,,,,,,high,End of professional playing career
+D-1377003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2007001,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+D-2013006,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-2285003,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-1358002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+A-1116001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-1116002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1385001,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+D-1321002,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-616003,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-1207004,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1251001,FROM_COLLEGE,,,,,2010-11,high,Likely first pro contract from college
+D-1251008,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+A-1607001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-1607004,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1761001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1761006,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-1012002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-1554006,RETIRED,,,,,,high,End of professional playing career
+D-1824001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-477002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-576001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-1782003,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-2246001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-160001,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+A-1926001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-1926001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+D-1958005,RETIRED,,,,,,high,End of professional playing career
+D-143008,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-588001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-588001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-1013003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-684005,TO_LEAGUE,GBL,,,Panathinaikos,2019-20,high,Signed with Panathinaikos after Phoenix
+D-2191003,TO_LEAGUE,ABA,,,,2006-07,medium,Best guess based on later career and origin
+D-1533004,RETIRED,,,,,,high,End of professional playing career
+P-164001,PREV_LEAGUE,ABA,,,,2024-25,high,Played professionally before NBA draft
+A-1209001,FROM_LEAGUE,NBL,,,,2021-22,medium,Best guess after college before NBA debut
+D-1391007,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-366001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-366001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-446001,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-858003,RETIRED,,,,,,high,End of professional playing career
+D-1082007,RETIRED,,,,,,high,End of professional playing career
+D-1927010,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2311001,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+A-66001,FROM_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess after college before NBA debut
+D-205002,TO_LEAGUE,VTB,,,,2018-19,medium,Best guess based on later career and origin
+D-686001,TO_LEAGUE,VTB,,,,2015-16,high,Known move after NBA stay
+P-686001,PREV_LEAGUE,ACB,,,,2005-06,medium,Best guess from predraft career and origin
+D-1708004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-768003,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+D-1220004,TO_LEAGUE,BSL,,,,2018-19,high,Known move after NBA stay
+P-1645001,PREV_LEAGUE,LNB,,,,2004-05,high,Played professionally before NBA draft
+D-1645004,TO_LEAGUE,CBA,,,,2013-14,high,Known move after NBA stay
+A-589001,FROM_COLLEGE,,,,,2004-05,high,Likely first pro contract from college
+D-931001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-1052005,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-1181001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+A-1272001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-1272006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1685001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-2036004,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+A-1474001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+A-2247001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-2247002,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-1135001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1135002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-127002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2025001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+P-202001,PREV_LEAGUE,ABA,,,,2016-17,high,Played professionally before NBA draft
+D-202002,TO_LEAGUE,NBL,,,,2020-21,medium,Best guess based on later career and origin
+P-1054001,PREV_LEAGUE,LBA,,,,2008-09,high,Played professionally before NBA draft
+D-1054004,TO_LEAGUE,VTB,,,,2019-20,high,Known move after NBA stay
+P-2103001,PREV_LEAGUE,LKL,,,,2010-11,medium,Best guess from predraft career and origin
+D-2103006,TO_LEAGUE,LKL,,,,2026-27,medium,Best guess based on later career and origin
+D-159002,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-732001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+D-732002,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+P-1192001,PREV_LEAGUE,GLI,,,,2020-21,high,Played professionally before NBA draft
+A-1887001,FROM_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess after college before NBA debut
+A-1675001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-1675002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-8001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-207002,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-447005,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+D-628006,TO_LEAGUE,BSL,,,,2017-18,high,Known move after NBA stay
+D-664001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-759001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+A-819001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-826004,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-913005,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+A-1270001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-1270001,TO_LEAGUE,ABA,,,,2019-20,high,Known move after NBA stay
+D-1387005,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-1403002,TO_LEAGUE,VTB,,,,2018-19,high,Known move after NBA stay
+D-1550003,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-1841001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-1879001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-704001,FROM_LEAGUE,ACB,,,,2006-07,high,Prior professional league before NBA arrival
+D-704001,TO_LEAGUE,VTB,,,,2008-09,high,Known move after NBA stay
+A-808001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+A-44001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+A-18001,FROM_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess after college before NBA debut
+D-212001,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+P-212001,NO_LEAGUE,,,,,,high,Drafted from college
+D-380002,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+P-735001,PREV_LEAGUE,NBL,,,,2020-21,high,Played professionally before NBA draft
+A-779001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+A-820001,FROM_COLLEGE,,,,,2020-21,medium,Likely direct from prep or high school
+A-1288001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1288002,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-1388007,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-1562001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+A-1689001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+A-1738001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1928006,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+A-321001,FROM_LEAGUE,ACB,,,,2005-06,high,Prior professional league before NBA arrival
+D-321008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1511001,TO_LEAGUE,ACB,,,,2008-09,high,Known move after NBA stay
+P-538001,NO_LEAGUE,,,,,,high,Drafted from college
+D-538005,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+A-2072001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-2072004,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-898001,PREV_LEAGUE,ACB,,,,2015-16,medium,Best guess from predraft career and origin
+D-898006,TO_LEAGUE,GBL,,,,2023-24,high,Known move after NBA stay
+A-361001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-2301002,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+P-925001,NO_LEAGUE,,,,,,high,Drafted from college
+D-925002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+A-1974001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+D-852002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-53006,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-362001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-515003,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+A-590001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+D-846003,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-930012,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1015008,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-1427001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1618004,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+P-1744001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1783001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1783005,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-2249001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-2249002,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-953006,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1463001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1444003,TO_LEAGUE,LNB,,,,2005-06,medium,Best guess based on later career and origin
+D-1891002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1573002,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+A-1765001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-35002,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-1118003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-721001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1271002,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-528002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-1808005,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-1298001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-1298001,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+P-1337001,PREV_LEAGUE,ABA,,,,2021-22,high,Played professionally before NBA draft
+D-1690001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-273001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+A-256001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-69001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-1213001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+A-1322001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+A-191001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+D-191001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-353003,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+D-2138004,TO_LEAGUE,LNB,,,,2023-24,high,Known move after NBA stay
+D-742001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1546003,TO_LEAGUE,GBL,,,,2023-24,high,Known move after NBA stay
+D-1636005,RETIRED,,,,,,high,End of professional playing career
+D-627003,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+A-1258001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-54002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2037002,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-2250001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+A-145001,FROM_COLLEGE,,,,,2012-13,high,Likely first pro contract from college
+D-1323004,RETIRED,,,,,,medium,Best guess at end of playing career
+A-600001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1167001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-1085001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+A-736001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+A-302001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-302001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-712004,RETIRED,,,,,,high,End of professional playing career
+D-902001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-1120001,FROM_COLLEGE,,,,,2012-13,high,Likely first pro contract from college
+D-1324005,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+D-1579003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1603001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1603001,TO_LEAGUE,VTB,,,,2022-23,high,Known move after NBA stay
+D-1858003,TO_LEAGUE,ACB,,,,2017-18,high,Known move after NBA stay
+D-2276002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1653001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-541006,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-2038002,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+P-881001,PREV_LEAGUE,BBL,,,,2019-20,high,Played professionally before NBA draft
+A-2060001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-2060001,TO_LEAGUE,LNB,,,,2022-23,medium,Best guess based on later career and origin
+D-918005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1634001,TO_LEAGUE,NBL,,,,2005-06,medium,Best guess based on later career and origin
+P-1943001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1943004,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-290001,RETIRED,,,,,,high,End of professional playing career
+A-1888001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-1888004,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-238001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1186005,TO_LEAGUE,VTB,,,,2019-20,high,Known move after NBA stay
+D-1637001,TO_LEAGUE,ACB,,,,2008-09,high,Known move after NBA stay
+P-1637001,PREV_LEAGUE,ABA,,,,2005-06,medium,Best guess from predraft career and origin
+D-1605002,TO_LEAGUE,ACB,,,,2016-17,high,Known move after NBA stay
+P-1680001,PREV_LEAGUE,ABA,,,,2014-15,medium,Best guess from predraft career and origin
+D-2039008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-276007,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+A-224001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+A-28001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-28001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-414001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1185007,RETIRED,,,,,,high,End of professional playing career
+D-1196001,TO_NBA_TEAM,,LAL,,,2018-19,high,Next NBA stay directly follows this one
+D-1269005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1557004,TO_LEAGUE,BSL,,,,2020-21,high,Known move after NBA stay
+D-1897002,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-2280001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+D-995004,TO_LEAGUE,NBL,,,,2025-26,medium,Best guess based on later career and origin
+A-453001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+D-24003,TO_NBA_TEAM,,BRK,,,2021-22,high,Next NBA stay directly follows this one
+A-24004,FROM_NBA_TEAM,,BRK,,,2021-22,high,Previous NBA stay immediately precedes this one
+D-24004,RETIRED,,,,,,high,End of professional playing career
+P-107001,PREV_LEAGUE,NBL,,,,2019-20,high,Played professionally before NBA draft
+A-1965001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-1492002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+A-41001,FROM_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess after college before NBA debut
+D-41001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+P-1962001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1962010,TO_LEAGUE,BSN,,,,2022-23,high,Known move after NBA stay
+A-2040001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+D-2040004,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-644002,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+A-703001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-1705002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-559002,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-964006,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1595001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+D-1595003,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+D-1827002,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-1956001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-693001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1775001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+A-1268001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-1268001,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-183001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+D-115007,TO_LEAGUE,NBB,,,,2017-18,medium,Best guess based on later career and origin
+D-204002,TO_LEAGUE,ACB,,,,2023-24,high,Known move after NBA stay
+D-1686003,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+D-957006,TO_LEAGUE,CBA,,,,2015-16,high,Known move after NBA stay
+A-1719001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1169002,TO_LEAGUE,BSL,,,,2013-14,high,Known move after NBA stay
+D-2221001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-974001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-974002,RETIRED,,,,,,medium,Best guess at end of playing career
+A-2168001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1087007,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+P-359001,NO_LEAGUE,,,,,,high,Drafted from college
+D-142003,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-2291002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-2302004,RETIRED,,,,,,medium,Best guess at end of playing career
+D-277004,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+D-46011,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2251007,RETIRED,,,,,,high,End of professional playing career
+A-1162001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1345008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1537001,TO_LEAGUE,NBB,,,,2018-19,medium,Best guess based on later career and origin
+D-860001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-544001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-655002,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+A-1450001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-1450002,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-1846005,TO_LEAGUE,CBA,,,,2017-18,high,Known move after NBA stay
+P-1819001,PREV_LEAGUE,ABA,,,,2018-19,medium,Best guess from predraft career and origin
+D-1819002,TO_LEAGUE,ABA,,,,2024-25,medium,Best guess based on later career and origin
+D-92005,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-837002,TO_LEAGUE,VTB,,,,2012-13,high,Known move after NBA stay
+P-1016001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1016004,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+A-1183001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-1843002,TO_LEAGUE,NBL,,,,2007-08,medium,Best guess based on later career and origin
+D-2077001,TO_LEAGUE,NBL,,,,2026-27,medium,Best guess based on later career and origin
+P-2077001,PREV_LEAGUE,NBL,,,,2021-22,medium,Best guess from predraft career and origin
+D-2153002,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-2320001,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+D-512005,RETIRED,,,,,,high,End of professional playing career
+P-886001,NO_LEAGUE,,,,,,high,Drafted from college
+D-886004,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+A-796001,FROM_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess after college before NBA debut
+D-796001,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+A-2178001,FROM_COLLEGE,,,,,2012-13,high,Likely first pro contract from college
+D-133003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1208003,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-658004,TO_NBA_TEAM,,SAS,,,2025-26,medium,Known later NBA team; next stop inferred
+A-358001,FROM_LEAGUE,ABA,,,,2023-24,high,Prior professional league before NBA arrival
+D-358001,TO_LEAGUE,LNB,,,,2024-25,medium,Best guess based on later career and origin
+A-506001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+D-506001,TO_LEAGUE,ACB,,,,2018-19,high,Known move after NBA stay
+D-1234002,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+A-2041001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+D-2041006,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+A-1241001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-37008,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+D-148006,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-650001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-813001,TO_NBA_TEAM,,SAS,,,2009-10,high,Next NBA stay directly follows this one
+A-813002,FROM_NBA_TEAM,,SAS,,,2009-10,high,Previous NBA stay immediately precedes this one
+D-813002,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+D-1526001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1797003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-2252001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-519001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+D-1501001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-1334001,FROM_LEAGUE,NBL,,,,2017-18,medium,Best guess after college before NBA debut
+D-1334001,TO_LEAGUE,NBL,,,,2018-19,medium,Best guess based on later career and origin
+A-861001,FROM_COLLEGE,,,,,2010-11,high,Likely first pro contract from college
+D-861003,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-746001,RETIRED,,,,,,high,End of professional playing career
+P-746001,PREV_LEAGUE,LBA,,,,1998-99,high,Played professionally before NBA draft
+P-151001,PREV_LEAGUE,GLEAGUE,,,,2021-22,high,Played professionally before NBA draft
+D-1017003,RETIRED,,,,,,high,End of professional playing career
+A-959001,FROM_LEAGUE,ACB,,,,2015-16,high,Prior professional league before NBA arrival
+A-764002,FROM_NBA_TEAM,,ORL,,,2010-11,high,Previous NBA stay immediately precedes this one
+D-764005,RETIRED,,,,,,medium,Best guess at end of playing career
+P-153001,PREV_LEAGUE,LBA,,,,2006-07,medium,Best guess from predraft career and origin
+D-153010,TO_LEAGUE,LBA,,,,2020-21,high,Known move after NBA stay
+A-95001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+D-95001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-516001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-651002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+A-715001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-815002,TO_LEAGUE,CBA,,,,2010-11,high,Known move after NBA stay
+A-1211001,FROM_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess after college before NBA debut
+D-1600001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+P-2119001,PREV_LEAGUE,NBB,,,,2005-06,medium,Best guess from predraft career and origin
+P-2253001,NO_LEAGUE,,,,,,high,Drafted from college
+P-410001,NO_LEAGUE,,,,,,high,Drafted from college
+P-1869001,NO_LEAGUE,,,,,,high,Drafted from college
+P-903001,PREV_LEAGUE,ABA,,,,2014-15,medium,Best guess from predraft career and origin
+D-1144001,TO_LEAGUE,ACB,,,,2006-07,high,Known move after NBA stay
+A-2198001,FROM_COLLEGE,,,,,2007-08,high,Likely first pro contract from college
+D-2198002,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+A-1121001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-1121001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-1673001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-1851001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-1467009,RETIRED,,,,,,medium,Best guess at end of playing career
+A-804001,FROM_LEAGUE,BSL,,,,2019-20,high,Prior professional league before NBA arrival
+D-804001,TO_LEAGUE,BSL,,,,2020-21,high,Known move after NBA stay
+P-1036001,PREV_LEAGUE,LBA,,,,1999-00,high,Played professionally before NBA draft
+D-1889001,TO_LEAGUE,ABA,,,,2023-24,high,Known move after NBA stay
+P-1889001,PREV_LEAGUE,ABA,,,,2019-20,medium,Best guess from predraft career and origin
+A-1543001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-954001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-954001,TO_LEAGUE,ACB,,,,2022-23,high,Known move after NBA stay
+A-203001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+A-472001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-472005,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-2014003,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-1951006,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+A-1660001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+D-1660002,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-2256004,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1122001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-1122004,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+P-312001,PREV_LEAGUE,GLI,,,,2023-24,high,Played professionally before NBA draft
+D-396001,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-120011,RETIRED,,,,,,medium,Best guess at end of playing career
+D-209002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-434001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-689002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-1454002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1813005,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-2042001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-2042003,TO_LEAGUE,GLEAGUE,,,,2022-23,high,Known move after NBA stay
+A-2150001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-2150001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+A-2257001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-2257001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+A-510001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+A-510002,FROM_NBA_TEAM,,CLE,,,2015-16,high,Previous NBA stay immediately precedes this one
+D-510005,TO_LEAGUE,NBL,,,,2023-24,high,Known move after NBA stay
+D-980001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-15001,NO_LEAGUE,,,,,,high,Drafted from college
+D-15003,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+A-100001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-100002,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-617006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1512001,TO_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess at next pro stop
+D-2009003,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+A-1168001,FROM_LEAGUE,BBL,,,,2017-18,high,Prior professional league before NBA arrival
+D-1245002,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-2303001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-2303002,TO_LEAGUE,NBL,,,,2023-24,high,Known move after NBA stay
+D-681002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1828001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-1828001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-2293006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1240003,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-1136003,TO_LEAGUE,VTB,,,,2023-24,high,Known move after NBA stay
+D-229003,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-346006,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-462001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-539002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-646003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-671001,FROM_LEAGUE,GLI,,,,2022-23,high,Prior professional league before NBA arrival
+D-682001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+P-723001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1580002,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+D-1740002,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+D-1968001,TO_LEAGUE,LNB,,,,2005-06,medium,Best guess based on later career and origin
+P-725001,PREV_LEAGUE,LNB,,,,2004-05,medium,Best guess from predraft career and origin
+D-725002,TO_LEAGUE,LNB,,,,2013-14,medium,Best guess based on later career and origin
+P-1652001,PREV_LEAGUE,LNB,,,,2002-03,medium,Best guess from predraft career and origin
+D-1652005,TO_LEAGUE,LNB,,,,2013-14,medium,Best guess based on later career and origin
+A-748001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-173005,RETIRED,,,,,,high,End of professional playing career
+D-569006,RETIRED,,,,,,high,End of professional playing career
+A-821001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-821001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-862005,TO_LEAGUE,CBA,,,,2014-15,medium,Best guess at next pro stop
+D-1031010,TO_LEAGUE,VTB,,,,2014-15,high,Known move after NBA stay
+A-1032001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1032003,TO_LEAGUE,VTB,,,,2021-22,high,Known move after NBA stay
+D-1420007,RETIRED,,,,,,high,End of professional playing career
+D-1497008,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1847004,TO_LEAGUE,LNB,,,,2021-22,high,Known move after NBA stay
+P-1992001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2010001,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-2064001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-2064001,TO_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess at next pro stop
+P-987001,PREV_LEAGUE,ABA,,,,2004-05,medium,Best guess from predraft career and origin
+A-1149001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-1538001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-2019001,FROM_LEAGUE,VTB,,,,2017-18,high,Prior professional league before NBA arrival
+D-2019001,TO_LEAGUE,LBA,,,,2019-20,high,Known move after NBA stay
+A-554001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+A-1198001,FROM_LEAGUE,LKL,,,,2016-17,high,Prior professional league before NBA arrival
+D-1198001,TO_LEAGUE,LBA,,,,2018-19,high,Known move after NBA stay
+A-1723001,FROM_LEAGUE,VTB,,,,2013-14,high,Prior professional league before NBA arrival
+D-1723002,TO_LEAGUE,CBA,,,,2015-16,high,Known move after NBA stay
+A-2015001,FROM_LEAGUE,ACB,,,,2012-13,high,Prior professional league before NBA arrival
+D-2015003,TO_LEAGUE,ABA,,,,2018-19,medium,Best guess based on later career and origin
+A-448001,FROM_LEAGUE,GLEAGUE,,,,2018-19,high,Prior professional league before NBA arrival
+D-448002,TO_LEAGUE,NBL,,,,2019-20,medium,Best guess based on later career and origin
+D-1370001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+P-1784001,NO_LEAGUE,,,,,,high,No pro league before draft
+D-2258008,RETIRED,,,,,,high,End of professional playing career
+D-601004,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-1468006,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-849006,TO_LEAGUE,NBL,,,,2023-24,high,Known move after NBA stay
+D-1539003,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-42002,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+P-1644001,NO_LEAGUE,,,,,,high,Drafted from college
+A-279001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+A-2304001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-2304002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+P-1855001,PREV_LEAGUE,BNXT,,,,2005-06,high,Played professionally before NBA draft
+D-1855002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-382001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-1863002,TO_LEAGUE,CBA,,,,2014-15,medium,Best guess at next pro stop
+A-2053001,FROM_COLLEGE,,,,,2011-12,high,Likely first pro contract from college
+A-893001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1691001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1635001,FROM_LEAGUE,NBB,,,,2023-24,high,Prior professional league before NBA arrival
+D-1635001,TO_LEAGUE,NBB,,,,2024-25,medium,Best guess based on later career and origin
+A-474001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+A-2067001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+A-1312001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+P-498001,PREV_LEAGUE,LNB,,,,2008-09,medium,Best guess from predraft career and origin
+D-498002,TO_LEAGUE,VTB,,,,2014-15,high,Known move after NBA stay
+A-475001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+A-920001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-1785008,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+D-2287003,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-1039002,TO_LEAGUE,NBL,,,,2010-11,medium,Best guess based on later career and origin
+A-1175001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+A-1397001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-1438001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-1438002,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+A-1750001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1443007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-580001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+P-580001,PREV_LEAGUE,ACB,,,,2002-03,medium,Best guess from predraft career and origin
+D-181004,TO_LEAGUE,BSL,,,,2022-23,high,Known move after NBA stay
+D-1514001,TO_LEAGUE,ACB,,,,2014-15,high,Known move after NBA stay
+P-1189001,PREV_LEAGUE,ABA,,,,2001-02,medium,Best guess from predraft career and origin
+D-1189003,TO_LEAGUE,BSL,,,,2011-12,high,Known move after NBA stay
+D-320001,TO_LEAGUE,GBL,,,,2015-16,high,Known move after NBA stay
+D-416001,RETIRED,,,,,,high,End of professional playing career
+P-632001,NO_LEAGUE,,,,,,high,Drafted from college
+D-632002,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-2105002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2312006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1301001,TO_LEAGUE,LBA,,,,2021-22,high,Known move after NBA stay
+D-140005,RETIRED,,,,,,medium,Best guess at end of playing career
+A-287001,FROM_LEAGUE,LNB,,,,2016-17,high,Prior professional league before NBA arrival
+D-287002,TO_LEAGUE,LNB_ARG,,,,2018-19,medium,Best guess based on later career and origin
+A-1216001,FROM_LEAGUE,ACB,,,,2016-17,high,Prior professional league before NBA arrival
+D-1216001,TO_LEAGUE,LNB_ARG,,,,2017-18,medium,Best guess based on later career and origin
+A-1394001,FROM_LEAGUE,BSL,,,,2019-20,high,Prior professional league before NBA arrival
+D-1394002,TO_LEAGUE,LBA,,,,2021-22,high,Known move after NBA stay
+D-2272001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+P-1097001,PREV_LEAGUE,ABA,,,,2013-14,high,Played professionally before NBA draft
+P-1134001,PREV_LEAGUE,ABA,,,,2021-22,high,Played professionally before NBA draft
+D-1431003,TO_LEAGUE,ACB,,,,2019-20,high,Known move after NBA stay
+D-1631001,TO_LEAGUE,ABA,,,,2016-17,medium,Best guess based on later career and origin
+P-1631001,PREV_LEAGUE,ABA,,,,2007-08,medium,Best guess from predraft career and origin
+P-2069001,PREV_LEAGUE,ABA,,,,2023-24,medium,Best guess from predraft career and origin
+P-2083001,PREV_LEAGUE,LBA,,,,2001-02,high,Played professionally before NBA draft
+P-611001,PREV_LEAGUE,LNB,,,,2024-25,medium,Best guess from predraft career and origin
+A-637001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-637001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-1931001,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+P-2076001,PREV_LEAGUE,LNB,,,,2024-25,medium,Best guess from predraft career and origin
+D-403004,TO_LEAGUE,CBA,,,,2017-18,high,Known move after NBA stay
+A-1632001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at prior professional league
+D-1343003,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+D-596001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-1197001,TO_LEAGUE,GBL,,,,2015-16,high,Known move after NBA stay
+P-1197001,PREV_LEAGUE,ABA,,,,2011-12,medium,Best guess from predraft career and origin
+A-2209001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+P-1628001,PREV_LEAGUE,VTB,,,,2005-06,medium,Best guess from predraft career and origin
+A-1204001,FROM_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess after college before NBA debut
+D-1204001,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+A-1836001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-424001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+P-350001,PREV_LEAGUE,ISBL,,,,2008-09,medium,Best guess from predraft career and origin
+D-350008,TO_LEAGUE,ISBL,,,,2019-20,high,Known move after NBA stay
+A-179001,FROM_LEAGUE,BSL,,,,2023-24,high,Prior professional league before NBA arrival
+D-179001,TO_LEAGUE,BSL,,,,2024-25,medium,Best guess based on later career and origin
+A-1786001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+A-2082001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+A-248001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-248004,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-853002,RETIRED,,,,,,medium,Best guess at end of playing career
+A-975001,FROM_COLLEGE,,,,,2008-09,high,Likely first pro contract from college
+D-975001,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+A-1040001,FROM_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess after college before NBA debut
+D-1040005,TO_LEAGUE,CBA,,,,2014-15,medium,Best guess at next pro stop
+D-280003,RETIRED,,,,,,high,End of professional playing career
+D-2085009,RETIRED,,,,,,medium,Best guess at end of playing career
+D-555005,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-822001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+A-1699001,FROM_LEAGUE,ACB,,,,2012-13,high,Prior professional league before NBA arrival
+P-466001,PREV_LEAGUE,LNB,,,,2023-24,medium,Best guess from predraft career and origin
+D-1948001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-1997001,TO_LEAGUE,LNB,,,,2011-12,medium,Best guess based on later career and origin
+P-1997001,PREV_LEAGUE,LNB,,,,2009-10,medium,Best guess from predraft career and origin
+A-131001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-298001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-420003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-716001,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+A-1954001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+D-710001,TO_LEAGUE,LNB_ARG,,,,2017-18,medium,Best guess based on later career and origin
+D-169007,TO_LEAGUE,ISBL,,,,2024-25,high,Known move after NBA stay
+D-622001,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+D-1423007,RETIRED,,,,,,medium,Best guess at end of playing career
+P-488001,NO_LEAGUE,,,,,,high,Drafted from college
+D-488002,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+D-1425005,RETIRED,,,,,,high,End of professional playing career
+D-1874001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-2326001,TO_LEAGUE,BBL,,,,2018-19,high,Known move after NBA stay
+P-2326001,PREV_LEAGUE,BBL,,,,2015-16,medium,Best guess from predraft career and origin
+D-1663001,TO_LEAGUE,VTB,,,,2006-07,medium,Best guess based on later career and origin
+A-1829001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+P-1971001,PREV_LEAGUE,GBL,,,,1995-96,high,Played professionally before NBA draft
+D-1971005,TO_LEAGUE,GBL,,,,2011-12,high,Known move after NBA stay
+A-67001,FROM_LEAGUE,GBL,,,,2013-14,high,Prior professional league before NBA arrival
+D-67001,TO_LEAGUE,BSL,,,,2015-16,high,Known move after NBA stay
+A-1508001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-1724001,TO_LEAGUE,BSN,,,,2005-06,medium,Best guess based on later career and origin
+P-1724001,PREV_LEAGUE,BSN,,,,2003-04,medium,Best guess from predraft career and origin
+D-433001,TO_LEAGUE,LNB,,,,2022-23,medium,Best guess based on later career and origin
+P-433001,PREV_LEAGUE,LNB,,,,2015-16,medium,Best guess from predraft career and origin
+A-1695001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+D-1018001,TO_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess at next pro stop
+A-1398001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-560001,TO_LEAGUE,ABA,,,,2005-06,medium,Best guess based on later career and origin
+P-242001,PREV_LEAGUE,ABA,,,,2003-04,medium,Best guess from predraft career and origin
+D-242005,TO_LEAGUE,ABA,,,,2010-11,medium,Best guess based on later career and origin
+A-1019001,FROM_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess after college before NBA debut
+D-5007,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+P-548001,NO_LEAGUE,,,,,,high,Drafted from college
+D-548002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-1577001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+D-1669005,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-1798001,FROM_COLLEGE,,,,,2004-05,high,Likely first pro contract from college
+D-1798005,TO_LEAGUE,CBA,,,,2011-12,medium,Best guess at next pro stop
+D-2292002,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+A-1519001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-1199002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+P-70001,NO_LEAGUE,,,,,,high,Drafted from college
+D-70002,TO_LEAGUE,NBB,,,,2007-08,medium,Best guess based on later career and origin
+D-43005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-156005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1794010,RETIRED,,,,,,high,End of professional playing career
+D-378001,TO_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess at next pro stop
+D-1860011,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+A-1469001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1469002,TO_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess at next pro stop
+A-675002,FROM_NBA_TEAM,,MIN,,,2007-08,high,Previous NBA stay immediately precedes this one
+D-675008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-927001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-1256003,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+D-1352002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-2147003,RETIRED,,,,,,high,End of professional playing career
+D-1522004,TO_LEAGUE,ABA,,,,2010-11,medium,Best guess based on later career and origin
+D-1523004,TO_LEAGUE,BSL,,,,2023-24,high,Known move after NBA stay
+A-32001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+A-1313001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-1313002,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-38003,RETIRED,,,,,,high,End of professional playing career
+P-1806001,PREV_LEAGUE,LNB,,,,2022-23,medium,Best guess from predraft career and origin
+D-2086004,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-638008,RETIRED,,,,,,medium,Best guess at end of playing career
+P-1263001,PREV_LEAGUE,ACB,,,,2000-01,medium,Best guess from predraft career and origin
+A-152001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+D-700002,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+D-297007,TO_LEAGUE,GLEAGUE,,,,2024-25,high,Known move after NBA stay
+A-618001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-618007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1422001,RETIRED,,,,,,high,End of professional playing career
+P-1422001,NO_LEAGUE,,,,,,high,Drafted from college
+A-2261001,FROM_COLLEGE,,,,,2009-10,high,Likely first pro contract from college
+D-2261005,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+A-1293001,FROM_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess after college before NBA debut
+D-1293001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+D-828002,RETIRED,,,,,,high,End of professional playing career
+D-1045008,RETIRED,,,,,,high,End of professional playing career
+D-936005,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-677004,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+A-286001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-286003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-437001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-489004,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+D-1230003,TO_LEAGUE,GLEAGUE,,,,2015-16,medium,Best guess at next pro stop
+P-1803001,PREV_LEAGUE,ACB,,,,2008-09,medium,Best guess from predraft career and origin
+D-1803006,TO_LEAGUE,ACB,,,,2023-24,high,Known move after NBA stay
+A-1429001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+A-592001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+A-1194001,FROM_COLLEGE,,,,,2008-09,high,Likely first pro contract from college
+A-440001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+D-440007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-680001,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+A-921001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-944001,RETIRED,,,,,,high,End of professional playing career
+D-1994001,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+P-1994001,NO_LEAGUE,,,,,,medium,Likely drafted from high school or prep
+D-2078001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+P-2200001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1982001,RETIRED,,,,,,high,End of professional playing career
+P-1193001,PREV_LEAGUE,ABA,,,,2017-18,medium,Best guess from predraft career and origin
+D-1193003,TO_LEAGUE,ABA,,,,2021-22,high,Known move after NBA stay
+D-296001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-939006,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1711001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-1792002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1984002,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-2210002,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-150001,TO_LEAGUE,BSL,,,,2013-14,high,Known move after NBA stay
+A-1693001,FROM_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess after college before NBA debut
+D-1693001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+P-2098001,PREV_LEAGUE,ABA,,,,2004-05,medium,Best guess from predraft career and origin
+D-2098002,TO_LEAGUE,GBL,,,,2010-11,high,Known move after NBA stay
+A-101001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-101002,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-847001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+P-932001,PREV_LEAGUE,GLI,,,,2023-24,high,Played professionally before NBA draft
+D-1399001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-934003,TO_LEAGUE,BSL,,,,2021-22,high,Known move after NBA stay
+D-241007,TO_LEAGUE,CBA,,,,2014-15,medium,Best guess at next pro stop
+A-1698001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+D-904004,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-999007,TO_LEAGUE,CBA,,,,2014-15,medium,Best guess at next pro stop
+A-1556001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-2211001,TO_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess at next pro stop
+D-1617004,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-640002,TO_LEAGUE,ACB,,,,2012-13,high,Known move after NBA stay
+D-1932002,TO_LEAGUE,CBA,,,,2016-17,high,Known move after NBA stay
+D-2199007,RETIRED,,,,,,medium,Best guess at end of playing career
+D-56007,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-223003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-251001,FROM_LEAGUE,NBL,,,,2018-19,medium,Best guess after college before NBA debut
+D-933009,TO_LEAGUE,CBA,,,,2016-17,medium,Best guess at next pro stop
+D-967001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+A-1520001,FROM_COLLEGE,,,,,2025-26,high,Likely first pro contract from college
+D-1751001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+D-1235003,TO_LEAGUE,BSL,,,,2024-25,high,Known move after NBA stay
+A-1392001,FROM_LEAGUE,ACB,,,,2015-16,high,Prior professional league before NBA arrival
+D-1392001,TO_LEAGUE,ACB,,,,2019-20,high,Known move after NBA stay
+D-1977001,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+P-1977001,NO_LEAGUE,,,,,,high,Drafted from college
+D-505005,TO_LEAGUE,BSL,,,,2022-23,high,Known move after NBA stay
+A-875001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+P-2313001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2313003,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+D-2141002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+A-1825001,FROM_COLLEGE,,,,,2010-11,high,Likely first pro contract from college
+D-1825001,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+P-467001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1621006,TO_LEAGUE,ABA,,,,2013-14,medium,Best guess based on later career and origin
+P-2124001,PREV_LEAGUE,LBA,,,,2003-04,high,Played professionally before NBA draft
+D-2124004,TO_LEAGUE,LBA,,,,2017-18,high,Known move after NBA stay
+P-890001,PREV_LEAGUE,GLI,,,,2022-23,high,Played professionally before NBA draft
+D-1668003,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+A-1281001,FROM_COLLEGE,,,,,2012-13,high,Likely first pro contract from college
+D-1281002,TO_LEAGUE,NBL,,,,2019-20,high,Known move after NBA stay
+D-1598004,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+D-2263001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1247001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-941001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-941003,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1655001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-1160006,TO_LEAGUE,GBL,,,,2018-19,high,Known move after NBA stay
+P-1341001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1367001,FROM_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess after college before NBA debut
+D-1898002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-2016009,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+P-551001,PREV_LEAGUE,ACB,,,,2018-19,medium,Best guess from predraft career and origin
+D-379001,TO_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess at next pro stop
+D-1564003,TO_LEAGUE,LBA,,,,2022-23,high,Known move after NBA stay
+P-610001,PREV_LEAGUE,BSL,,,,2007-08,medium,Best guess from predraft career and origin
+D-610002,TO_LEAGUE,BSL,,,,2012-13,high,Known move after NBA stay
+P-983001,PREV_LEAGUE,ACB,,,,2007-08,high,Played professionally before NBA draft
+P-1447001,PREV_LEAGUE,VTB,,,,2003-04,medium,Best guess from predraft career and origin
+D-1447002,TO_LEAGUE,VTB,,,,2006-07,medium,Best guess based on later career and origin
+P-1142001,PREV_LEAGUE,VTB,,,,2012-13,medium,Best guess from predraft career and origin
+D-1142002,TO_LEAGUE,VTB,,,,2016-17,high,Known move after NBA stay
+D-1791004,TO_LEAGUE,VTB,,,,2017-18,high,Known move after NBA stay
+A-463001,FROM_COLLEGE,,,,,2013-14,high,Likely first pro contract from college
+D-1479002,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+D-1509006,TO_LEAGUE,VTB,,,,2020-21,high,Known move after NBA stay
+D-1426006,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-2265001,TO_LEAGUE,CBA,,,,2007-08,medium,Best guess at next pro stop
+D-1670001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-57002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-138004,RETIRED,,,,,,medium,Best guess at end of playing career
+A-593001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-593001,TO_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess at next pro stop
+D-1217004,TO_LEAGUE,BSL,,,,2018-19,high,Known move after NBA stay
+D-281008,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+A-292001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-292001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-868001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-868007,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1555004,RETIRED,,,,,,high,End of professional playing career
+D-1002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+A-665001,FROM_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess after college before NBA debut
+D-665001,TO_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess at next pro stop
+P-1257001,NO_LEAGUE,,,,,,medium,Likely drafted from high school or prep
+D-1257010,RETIRED,,,,,,high,End of professional playing career
+A-1729001,FROM_COLLEGE,,,,,2005-06,high,Likely first pro contract from college
+A-1729003,FROM_NBA_TEAM,,POR,,,2009-10,high,Previous NBA stay immediately precedes this one
+D-230001,TO_LEAGUE,BBL,,,,2005-06,medium,Best guess based on later career and origin
+A-1260001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+D-1305005,RETIRED,,,,,,high,End of professional playing career
+A-2217001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-2217001,TO_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess at next pro stop
+D-2267007,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+A-1280001,FROM_LEAGUE,GLEAGUE,,,,2016-17,medium,Best guess after college before NBA debut
+D-1283007,TO_LEAGUE,ISBL,,,,2019-20,high,Known move after NBA stay
+A-411001,FROM_COLLEGE,,,,,2010-11,high,Likely first pro contract from college
+P-383001,PREV_LEAGUE,GLI,,,,2022-23,high,Played professionally before NBA draft
+A-172001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-172001,TO_LEAGUE,CBA,,,,2015-16,high,Known move after NBA stay
+A-659001,FROM_LEAGUE,ACB,,,,2022-23,high,Prior professional league before NBA arrival
+D-2058003,TO_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess at next pro stop
+D-1202004,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1610005,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-2188004,TO_LEAGUE,CBA,,,,2016-17,high,Known move after NBA stay
+D-876006,TO_LEAGUE,GLEAGUE,,,,2017-18,high,Known move after NBA stay
+A-1125001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+D-81001,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1390001,FROM_LEAGUE,VTB,,,,2004-05,medium,Best guess at prior professional league
+D-1390002,TO_LEAGUE,VTB,,,,2007-08,medium,Best guess based on later career and origin
+D-1091005,TO_LEAGUE,GLEAGUE,,,,2023-24,high,Known move after NBA stay
+A-2100001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-2100003,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-1158001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-1158001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-1021006,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1304002,TO_LEAGUE,CBA,,,Shanxi Zhongyu,2009-10,high,Moved to Shanxi after Boston
+D-282004,TO_LEAGUE,ABA,,,,2023-24,high,Known move after NBA stay
+D-186010,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1510002,RETIRED,,,,,,high,End of professional playing career
+D-1541009,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1933002,RETIRED,,,,,,medium,Best guess at end of playing career
+A-916001,FROM_COLLEGE,,,,,2008-09,high,Likely first pro contract from college
+D-916001,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+D-977004,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-1934001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1934001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+P-1995001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1995005,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+P-1219001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1219002,TO_LEAGUE,GLEAGUE,,,,2008-09,medium,Best guess at next pro stop
+D-2317001,TO_LEAGUE,CBA,,,,2009-10,high,Known move after NBA stay
+P-2317001,PREV_LEAGUE,CBA,,,,2006-07,medium,Best guess from predraft career and origin
+A-701001,FROM_COLLEGE,,,,,2009-10,high,Likely first pro contract from college
+D-666004,TO_LEAGUE,CBA,,,,2012-13,medium,Best guess at next pro stop
+D-1228002,TO_LEAGUE,ISBL,,,,2021-22,medium,Best guess based on later career and origin
+A-1357001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+A-626001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+A-1350001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-945003,TO_LEAGUE,GLEAGUE,,,,2025-26,high,Known move after NBA stay
+D-1906001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+P-1906001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1163001,FROM_COLLEGE,,,,,2006-07,high,Likely first pro contract from college
+D-1163002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+A-184001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+A-1596001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-1596001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+P-792001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1702005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1458001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-490001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1470001,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+A-1935001,FROM_COLLEGE,,,,,2023-24,high,Likely first pro contract from college
+D-1935001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+P-639001,PREV_LEAGUE,NBL,,,,2016-17,high,Played professionally before NBA draft
+A-863001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-1126004,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-1799003,RETIRED,,,,,,high,End of professional playing career
+D-2268004,TO_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess at next pro stop
+D-1802003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-2011001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-1852005,RETIRED,,,,,,high,End of professional playing career
+D-2314008,RETIRED,,,,,,medium,Best guess at end of playing career
+P-63001,PREV_LEAGUE,GLEAGUE,,,,2013-14,high,Played professionally before NBA draft
+A-1654001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-1654003,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-1732008,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1936001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+P-1936001,NO_LEAGUE,,,,,,high,Drafted from college
+A-709001,FROM_COLLEGE,,,,,2007-08,high,Likely first pro contract from college
+D-709002,TO_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess at next pro stop
+P-1294001,NO_LEAGUE,,,,,,high,No pro league before draft
+D-1295003,TO_LEAGUE,GLEAGUE,,,,2024-25,high,Known move after NBA stay
+P-1955001,PREV_LEAGUE,NBB,,,,2006-07,medium,Best guess from predraft career and origin
+D-1955003,RETIRED,,,,,,high,End of professional playing career
+P-1816001,PREV_LEAGUE,LNB,,,,2023-24,medium,Best guess from predraft career and origin
+D-283001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-568001,RETIRED,,,,,,high,End of professional playing career
+D-683010,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-1563001,FROM_LEAGUE,GLEAGUE,,,,2012-13,high,Prior professional league before NBA arrival
+A-1713001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-1713002,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-2043007,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-39001,FROM_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess after college before NBA debut
+D-39001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-1477001,FROM_LEAGUE,VTB,,,,2010-11,high,Prior professional league before NBA arrival
+P-1276001,PREV_LEAGUE,LNB,,,,2015-16,medium,Best guess from predraft career and origin
+A-1567001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+A-1937001,FROM_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess after college before NBA debut
+D-807002,RETIRED,,,,,,medium,Best guess at end of playing career
+P-1838001,PREV_LEAGUE,ABA,,,,2011-12,medium,Best guess from predraft career and origin
+D-1838005,TO_LEAGUE,ACB,,,,2022-23,high,Known move after NBA stay
+D-549007,TO_LEAGUE,CBA,,,,2017-18,medium,Best guess at next pro stop
+D-1190001,RETIRED,,,,,,medium,Best guess at end of playing career
+D-137003,RETIRED,,,,,,medium,Best guess at end of playing career
+A-195001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-195001,TO_LEAGUE,GLEAGUE,,,,2005-06,medium,Best guess at next pro stop
+D-509002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-1331001,RETIRED,,,,,,medium,Best guess at end of playing career
+P-1611001,PREV_LEAGUE,ACB,,,,2000-01,medium,Best guess from predraft career and origin
+D-1611002,RETIRED,,,,,,high,End of professional playing career
+D-1941006,TO_LEAGUE,GLEAGUE,,,,2022-23,high,Known move after NBA stay
+D-1871002,TO_LEAGUE,VTB,,,,2014-15,high,Known move after NBA stay
+D-232001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+A-443001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-443007,RETIRED,,,,,,medium,Best guess at end of playing career
+A-1495001,FROM_LEAGUE,GLEAGUE,,,,2013-14,medium,Best guess after college before NBA debut
+D-168001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+P-530001,NO_LEAGUE,,,,,,high,Drafted from college
+D-530003,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-2180001,FROM_LEAGUE,GLEAGUE,,,,2014-15,medium,Best guess after college before NBA debut
+D-2180002,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-1022001,TO_NBA_TEAM,,GSW,,,2024-25,high,Next NBA stay directly follows this one
+A-1602001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1602001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-673001,TO_LEAGUE,CBA,,,,2005-06,medium,Best guess at next pro stop
+D-2169003,TO_LEAGUE,CBA,,,,2022-23,high,Known move after NBA stay
+A-2170001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+A-667001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-667002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-874003,TO_LEAGUE,CBA,,,,2010-11,medium,Best guess at next pro stop
+A-656001,FROM_LEAGUE,NBL,,,,2024-25,high,Prior professional league before NBA arrival
+D-656002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-1715003,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+A-575001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-73013,RETIRED,,,,,,high,End of professional playing career
+D-211005,TO_LEAGUE,CBA,,,,2018-19,high,Known move after NBA stay
+A-956001,FROM_COLLEGE,,,,,2022-23,high,Likely first pro contract from college
+D-956001,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+A-29001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+A-737001,FROM_LEAGUE,GLEAGUE,,,,2009-10,medium,Best guess after college before NBA debut
+D-1379001,TO_LEAGUE,CBA,,,,2018-19,medium,Best guess at next pro stop
+D-2045001,TO_LEAGUE,GLEAGUE,,,,2012-13,medium,Best guess at next pro stop
+P-2045001,NO_LEAGUE,,,,,,high,Drafted from college
+D-2054006,RETIRED,,,,,,medium,Best guess at end of playing career
+P-2125001,PREV_LEAGUE,ABA,,,,2022-23,high,Played professionally before NBA draft
+D-284005,TO_LEAGUE,GLEAGUE,,,,2024-25,high,Known move after NBA stay
+A-355001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-473007,TO_LEAGUE,LBA,,,,2020-21,high,Known move after NBA stay
+D-958002,TO_LEAGUE,CBA,,,,2008-09,medium,Best guess at next pro stop
+D-1487006,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+A-2269001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+A-30001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+A-304001,FROM_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess after college before NBA debut
+A-356001,FROM_COLLEGE,,,,,2017-18,high,Likely first pro contract from college
+D-356002,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-491001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-491001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+P-543001,NO_LEAGUE,,,,,,high,Drafted from college
+D-543003,TO_LEAGUE,BSL,,,,2023-24,high,Known move after NBA stay
+A-823001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-835003,TO_LEAGUE,CBA,,,,2016-17,high,Known move after NBA stay
+A-1094001,FROM_COLLEGE,,,,,2014-15,high,Likely first pro contract from college
+D-1094005,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+P-1938001,PREV_LEAGUE,GLI,,,,2023-24,high,Played professionally before NBA draft
+D-1938002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+D-2321007,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+D-619005,TO_LEAGUE,GLEAGUE,,,,2019-20,high,Known move after NBA stay
+D-2024002,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-816002,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-2148003,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+D-1273005,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+D-2044003,TO_LEAGUE,CBA,,,,2015-16,medium,Best guess at next pro stop
+D-364009,RETIRED,,,,,,medium,Best guess at end of playing career
+D-90002,TO_LEAGUE,ABA,,,,2024-25,high,Known move after NBA stay
+A-873001,FROM_LEAGUE,GLEAGUE,,,,2004-05,medium,Best guess after college before NBA debut
+D-873001,RETIRED,,,,,,high,End of professional playing career
+D-372001,TO_LEAGUE,GLEAGUE,,,,2025-26,medium,Best guess at next pro stop
+D-1908001,TO_LEAGUE,ABA,,,,2007-08,medium,Best guess based on later career and origin
+P-1908001,PREV_LEAGUE,ABA,,,,2004-05,medium,Best guess from predraft career and origin
+P-717001,PREV_LEAGUE,ACB,,,,2020-21,high,Played professionally before NBA draft
+D-717002,TO_LEAGUE,ACB,,,,2024-25,high,Known move after NBA stay
+D-194002,TO_LEAGUE,VTB,,,,2018-19,high,Known move after NBA stay
+P-1284001,NO_LEAGUE,,,,,,high,Drafted from college
+A-1187001,FROM_LEAGUE,VTB,,,,2012-13,high,Prior professional league before NBA arrival
+D-1187002,TO_LEAGUE,VTB,,,,2014-15,medium,Best guess based on later career and origin
+A-1222001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-1222001,TO_LEAGUE,GLEAGUE,,,,2020-21,medium,Best guess at next pro stop
+P-2193001,PREV_LEAGUE,LNB,,,,2022-23,high,Played professionally before NBA draft
+D-1156002,TO_LEAGUE,VTB,,,,2008-09,high,Known move after NBA stay
+D-102003,RETIRED,,,,,,medium,Best guess at end of playing career
+D-344008,RETIRED,,,,,,high,End of professional playing career
+D-978001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+D-2270002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-1666001,FROM_LEAGUE,ACB,,,,2019-20,high,Prior professional league before NBA arrival
+D-1683002,TO_LEAGUE,VTB,,,,2007-08,medium,Best guess based on later career and origin
+D-537001,RETIRED,,,,,,medium,Best guess at end of playing career
+P-1721001,PREV_LEAGUE,ABA,,,,2000-01,medium,Best guess from predraft career and origin
+D-1721007,TO_LEAGUE,ABA,,,,2013-14,medium,Best guess based on later career and origin
+A-752001,FROM_LEAGUE,VTB,,,,2025-26,medium,Best guess after college before NBA debut
+D-328001,TO_LEAGUE,ABA,,,,2025-26,medium,Best guess based on later career and origin
+P-328001,PREV_LEAGUE,ABA,,,,2016-17,medium,Best guess from predraft career and origin
+D-2128007,TO_LEAGUE,CBA,,,,2012-13,high,Known move after NBA stay
+D-1238002,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+P-392001,PREV_LEAGUE,ACB,,,,2008-09,medium,Best guess from predraft career and origin
+A-630001,FROM_LEAGUE,ACB,,,,2013-14,high,Prior professional league before NBA arrival
+D-630001,TO_LEAGUE,NBB,,,,2014-15,medium,Best guess based on later career and origin
+A-1811001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+P-1999001,NO_LEAGUE,,,,,,high,Drafted from college
+D-1999004,TO_LEAGUE,ACB,,,,2009-10,medium,Best guess based on later career and origin
+A-1236001,FROM_LEAGUE,GLEAGUE,,,,2017-18,medium,Best guess after college before NBA debut
+D-395002,TO_LEAGUE,GLEAGUE,,,,2026-27,medium,Best guess at next pro stop
+A-900001,FROM_LEAGUE,ACB,,,,2006-07,high,Prior professional league before NBA arrival
+D-900002,TO_LEAGUE,LNB_ARG,,,,2009-10,medium,Best guess based on later career and origin
+D-1353003,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-2322001,TO_LEAGUE,CBA,,,,2005-06,high,Known move after NBA stay
+D-599011,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1854004,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+P-1883001,NO_LEAGUE,,,,,,high,Drafted from college
+A-696001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-696007,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1095006,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-1338001,FROM_COLLEGE,,,,,2009-10,high,Likely first pro contract from college
+D-1338009,RETIRED,,,,,,medium,Best guess at end of playing career
+D-1640002,RETIRED,,,,,,medium,Best guess at end of playing career
+D-128004,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+D-188001,TO_LEAGUE,GLEAGUE,,,,2007-08,medium,Best guess at next pro stop
+P-188001,NO_LEAGUE,,,,,,high,Drafted from college
+A-421001,FROM_LEAGUE,GLEAGUE,,,,2006-07,medium,Best guess after college before NBA debut
+D-421004,TO_LEAGUE,CBA,,,,2013-14,medium,Best guess at next pro stop
+A-1291001,FROM_COLLEGE,,,,,2020-21,high,Likely first pro contract from college
+D-1291001,TO_LEAGUE,NBL,,,,2021-22,medium,Best guess based on later career and origin
+D-1945002,TO_LEAGUE,CBA,,,,2009-10,medium,Best guess at next pro stop
+D-955001,TO_LEAGUE,LNB,,,,2020-21,medium,Best guess based on later career and origin
+D-793005,RETIRED,,,,,,medium,Best guess at end of playing career
+D-2160001,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+D-899003,TO_LEAGUE,ACB,,,,2023-24,high,Known move after NBA stay
+D-365005,TO_LEAGUE,CBA,,,,2020-21,high,Known move after NBA stay
+A-429001,FROM_LEAGUE,NBL,,,,2022-23,medium,Best guess after college before NBA debut
+D-429001,TO_LEAGUE,NBL,,,,2023-24,high,Known move after NBA stay
+A-1453001,FROM_LEAGUE,GLEAGUE,,,,2021-22,medium,Best guess after college before NBA debut
+D-1453001,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+A-1482001,FROM_COLLEGE,,,,,2015-16,high,Likely first pro contract from college
+D-1731001,TO_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess at next pro stop
+A-1880001,FROM_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess after college before NBA debut
+D-1940003,TO_LEAGUE,GLEAGUE,,,,2023-24,medium,Best guess at next pro stop
+A-524001,FROM_LEAGUE,LNB,,,,2006-07,medium,Best guess after college before NBA debut
+A-1332001,FROM_COLLEGE,,,,,2018-19,high,Likely first pro contract from college
+D-1428001,RETIRED,,,,,,high,End of professional playing career
+P-1428001,PREV_LEAGUE,CBA,,,,2001-02,medium,Best guess from predraft career and origin
+D-1184001,TO_LEAGUE,VTB,,,,2007-08,medium,Best guess based on later career and origin
+P-1184001,PREV_LEAGUE,VTB,,,,2004-05,medium,Best guess from predraft career and origin
+P-1058001,PREV_LEAGUE,CBA,,,,2006-07,medium,Best guess from predraft career and origin
+A-642001,FROM_COLLEGE,,,,,2016-17,high,Likely first pro contract from college
+D-642005,TO_LEAGUE,ABA,,,,2021-22,high,Known move after NBA stay
+A-1146001,FROM_LEAGUE,BLG,,,,2024-25,high,Prior professional league before NBA arrival
+A-412001,FROM_COLLEGE,,,,,2024-25,high,Likely first pro contract from college
+A-2000001,FROM_LEAGUE,BLG,,,,2004-05,medium,Best guess after college before NBA debut
+D-2000001,TO_LEAGUE,BLG,,,,2005-06,medium,Best guess based on later career and origin
+A-2167001,FROM_LEAGUE,BLG,,,,2018-19,medium,Best guess after college before NBA debut
+D-2167005,TO_LEAGUE,BLG,,,,2024-25,high,Known move after NBA stay
+A-1671001,FROM_COLLEGE,,,,,2021-22,high,Likely first pro contract from college
+D-1671001,TO_LEAGUE,GLEAGUE,,,,2022-23,medium,Best guess at next pro stop
+A-552001,FROM_LEAGUE,GLEAGUE,,,,2010-11,medium,Best guess after college before NBA debut
+D-552001,TO_LEAGUE,GLEAGUE,,,,2011-12,medium,Best guess at next pro stop
+P-1769001,PREV_LEAGUE,LNB,,,,2023-24,high,Played professionally before NBA draft
+A-1259001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-1259001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+A-1540001,FROM_COLLEGE,,,,,2019-20,high,Likely first pro contract from college
+D-1892002,TO_LEAGUE,GLEAGUE,,,,2024-25,medium,Best guess at next pro stop
+D-1597006,RETIRED,,,,,,high,End of professional playing career
+D-829003,TO_LEAGUE,CBA,,,,2006-07,medium,Best guess at next pro stop
+D-1712001,TO_LEAGUE,CBA,,,,2019-20,high,Known move after NBA stay
+P-1712001,PREV_LEAGUE,CBA,,,,2015-16,high,Played professionally before NBA draft
+A-557001,FROM_LEAGUE,ACB,,,,2014-15,high,Prior professional league before NBA arrival
+D-1657001,TO_LEAGUE,ACB,,,,2006-07,high,Known move after NBA stay
+P-1657001,PREV_LEAGUE,ABA,,,,2002-03,medium,Best guess from predraft career and origin
+P-986001,PREV_LEAGUE,LKL,,,,1995-96,medium,Best guess from predraft career and origin
+D-986002,RETIRED,,,,,,high,End of professional playing career
+A-368001,FROM_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess after college before NBA debut
+D-2001,TO_LEAGUE,ACB,,,FC Barcelona,2019-20,high,Returned to Barcelona after Oklahoma City
+P-2001,PREV_LEAGUE,ACB,,,FC Barcelona,2012-13,high,Played in Spain before the draft
+A-508001,FROM_LEAGUE,GLEAGUE,,,,2018-19,medium,Best guess after college before NBA debut
+D-508001,TO_LEAGUE,GLEAGUE,,,,2019-20,medium,Best guess at next pro stop
+D-79004,TO_LEAGUE,BSL,,,,2018-19,medium,Best guess based on later career and origin
+A-1038001,FROM_LEAGUE,LKL,,,,2005-06,medium,Best guess after college before NBA debut
+D-1038002,TO_LEAGUE,GBL,,,,2007-08,high,Known move after NBA stay
+P-316001,PREV_LEAGUE,ABA,,,,2002-03,medium,Best guess from predraft career and origin
+D-316002,TO_LEAGUE,ABA,,,,2006-07,medium,Best guess based on later career and origin
+D-1739001,TO_LEAGUE,ABA,,,,2006-07,medium,Best guess based on later career and origin

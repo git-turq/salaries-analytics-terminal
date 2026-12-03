@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salaries Analytics Terminal · Mockup R2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF; --bar: #FAFAFF; --line: #E4E6EB; --line2: #D3D7DE;
+  --ink: #1C1C1C; --ink2: #5E646E; --ink3: #8C929B;
+  --band: #D5DAE1; --band-ink: #1C1C1C;
+  --neg: #C0504A; --neg-band: #F0CFCB;
+  /* group pastels: fill / band */
+  --g-draft: #E8EEF8; --g-draft-b: #C9D7EE;
+  --g-nba: #FBEADD; --g-nba-b: #F2CFB4;
+  --g-fa: #F7E3E3; --g-fa-b: #EBC3C3;
+  --g-other: #EEF0F2; --g-other-b: #D6DAE0;
+  /* team (set from JS) */
+  --t-strong: #0A6B28; --t-tint: #148336;
+  --t-soft: color-mix(in srgb, var(--t-tint) 10%, white);
+  --t-mid: color-mix(in srgb, var(--t-tint) 32%, white);
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 13px; overflow: hidden; }
+.app { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; gap: 13px; padding: 9px 16px; background: var(--bar); border-bottom: 1px solid var(--line); flex-wrap: wrap; font-size: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; margin-right: 4px; }
+.brand-mark { width: 10px; height: 10px; background: var(--t-strong); border-radius: 2px; }
+.brand-name { font-weight: 700; font-size: 12px; letter-spacing: .02em; }
+.ctl { display: flex; align-items: center; gap: 7px; }
+.ctl .to { color: var(--ink3); }
+.ctl-label { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; color: var(--ink3); text-transform: uppercase; }
+.select { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line2); border-radius: 6px; padding: 3px 6px; background: #fff; }
+#team { max-width: 190px; }
+.select img { width: 20px; height: 20px; object-fit: contain; }
+.select select { border: 0; font: inherit; font-weight: 600; background: transparent; color: var(--ink); outline: none; padding: 2px 0; }
+.select.dim select { color: var(--ink2); font-weight: 500; }
+.seg { display: flex; border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; background: #fff; }
+.seg button { font: inherit; border: 0; background: transparent; padding: 5px 8px; color: var(--ink2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line2); }
+.seg button.on { background: var(--t-strong); color: #fff; font-weight: 600; }
+.switch { width: 34px; height: 18px; border-radius: 9px; background: var(--line2); position: relative; cursor: pointer; border: 0; padding: 0; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+.switch.on { background: var(--t-strong); }
+.switch.on::after { left: 18px; }
+.bar-right { margin-left: auto; display: flex; gap: 8px; }
+.iconbtn { font: inherit; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line2); background: #fff; border-radius: 6px; padding: 6px 7px; color: var(--ink2); cursor: pointer; }
+.iconbtn.on { border-color: var(--t-strong); color: var(--t-strong); }
+.iconbtn svg { width: 14px; height: 14px; }
+
+/* ---------- map ---------- */
+.mapwrap { position: relative; overflow: hidden; }
+.heading { position: absolute; left: 24px; top: 18px; z-index: 3; pointer-events: none; }
+.heading h1 { font-family: var(--serif); font-weight: 700; font-size: 26px; margin: 0; letter-spacing: -.005em; }
+.heading h1 span { color: var(--t-strong); }
+.heading p { margin: 4px 0 0; color: var(--ink2); font-size: 12px; }
+.sidehint { position: absolute; width: 200px; margin-left: -100px; text-align: center; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; color: var(--ink3); text-transform: uppercase; pointer-events: none; }
+#world { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; }
+#bands { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.node { position: absolute; border-radius: 6px; cursor: default; user-select: none; transition: box-shadow .18s, border-color .18s; will-change: transform; }
+.strip { position: absolute; width: 5px; border-radius: 2px; background: var(--line2); }
+.vB .strip { background: var(--gband); }
+.node.click { cursor: pointer; }
+.node .city { font-size: 9.5px; letter-spacing: .1em; color: var(--ink3); text-transform: uppercase; line-height: 1.2; }
+.node .nick { font-weight: 700; font-size: 13px; letter-spacing: .03em; text-transform: uppercase; line-height: 1.2; }
+.node .nums { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; font-size: 12px; }
+.node .prod { color: var(--ink); font-weight: 500; }
+.node .pct { color: var(--t-strong); font-weight: 700; }
+.node .neg { color: var(--neg); }
+.node .none { color: var(--ink3); }
+.node .row { display: flex; align-items: center; gap: 9px; }
+.node .logo { width: 26px; height: 26px; object-fit: contain; flex: none; }
+.node.near { box-shadow: 0 0 0 2px var(--t-strong); }
+
+/* hub */
+.hub { background: var(--t-soft); border: 2px solid var(--t-strong); padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; }
+.hub .row { gap: 14px; }
+.hub .logo { width: 64px; height: 64px; }
+.hub .city { font-size: 11px; }
+.hub .nick { font-size: 22px; color: var(--t-strong); }
+.hub .nums { font-size: 14px; margin-top: 10px; }
+.hub .sub { font-size: 10.5px; color: var(--ink2); margin-top: 4px; }
+
+/* magnifier + ghost */
+.mag { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid var(--line2); display: grid; place-items: center; cursor: pointer; z-index: 2; transition: transform .18s, border-color .18s; }
+.mag svg { width: 13px; height: 13px; color: var(--ink2); }
+.mag.near { transform: scale(1.18); border-color: var(--t-strong); }
+.ghost { position: absolute; font-size: 11px; color: var(--ink2); border: 1px dashed var(--line2); border-radius: 6px; padding: 6px 10px; background: #fff; cursor: pointer; white-space: nowrap; transition: transform .18s; }
+.ghost.near { transform: scale(1.08); border-color: var(--t-strong); color: var(--t-strong); }
+
+/* ---- variant A: ledger ---- */
+.vA .group, .vA .child, .vA .more { background: #fff; border: 1px solid var(--line2); padding: 10px 12px; }
+.vA .group .nick { font-size: 13.5px; }
+.vA .group.open { border-color: var(--ink); }
+.vA .more { color: var(--ink2); }
+
+/* ---- variant B: tinted ---- */
+.vB .group, .vB .child, .vB .more { border: 1px solid transparent; padding: 10px 12px; }
+.vB .group { background: var(--gfill); }
+.vB .child, .vB .more { background: color-mix(in srgb, var(--gfill) 55%, white); }
+.vB .group.open { border-color: var(--gband); }
+
+/* ---- variant C: relationship map ---- */
+.vC .group { background: #fff; border: 1px solid var(--ink); padding: 7px 11px; }
+.vC .group .nums { margin-top: 3px; }
+.vC .child, .vC .more { background: #fff; border: 1px solid var(--line2); padding: 6px 8px; }
+.vC .child .logo { width: 22px; height: 22px; }
+.vC .child .nick { font-size: 11.5px; }
+.vC .child .nums { margin-top: 2px; font-size: 11px; gap: 8px; }
+.vC .child .city { display: none; }
+.vC .gdot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--t-strong); top: 50%; margin-top: -4.5px; }
+
+/* ---------- panels (overlays: never push the page) ---------- */
+.panel { position: absolute; background: #fff; border: 1px solid var(--line); z-index: 6; transition: transform .22s ease-out; padding: 16px 18px; }
+.panel.side { top: 0; right: 0; bottom: 0; width: 340px; border-width: 0 0 0 1px; transform: translateX(100%); }
+.panel.under { left: 0; right: 0; bottom: 0; height: 210px; border-width: 1px 0 0 0; transform: translateY(100%); }
+.panel.open { transform: none; }
+.panel h2 { margin: 0 0 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 600; }
+.panel .empty { color: var(--ink3); font-size: 12px; }
+.panel .x { position: absolute; top: 10px; right: 12px; border: 0; background: none; font: inherit; color: var(--ink3); cursor: pointer; font-size: 14px; }
+
+/* ---------- mockup chrome (not part of the design) ---------- */
+.mock { position: fixed; left: 14px; bottom: 14px; z-index: 10; display: flex; align-items: center; gap: 8px; background: #1C1C1C; color: #EEF0F2; padding: 6px 8px 6px 12px; border-radius: 6px; font-size: 11px; }
+.mock b { font-weight: 600; letter-spacing: .06em; margin-right: 4px; }
+.mock button { font: inherit; background: transparent; color: #B9BEC6; border: 1px solid #3A3D42; border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+.mock button.on { background: #EEF0F2; color: #1C1C1C; border-color: #EEF0F2; }
+@media (prefers-reduced-motion: reduce) { .node, .panel { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand"><div class="brand-mark"></div><div class="brand-name">SALARIES ANALYTICS TERMINAL</div></div>
+    <div class="ctl"><span class="ctl-label">Team</span>
+      <div class="select"><img id="teamLogo" alt=""><select id="team"></select></div></div>
+    <div class="ctl"><span class="ctl-label">Seasons</span>
+      <div class="select dim" title="Fixed in the mockup"><select disabled><option>2023-24</option></select></div>
+      <span class="to">–</span>
+      <div class="select dim" title="Fixed in the mockup"><select disabled><option>2025-26</option></select></div></div>
+    <div class="ctl"><span class="ctl-label">Outflow</span>
+      <div class="seg" id="basis"><button data-v="team">For team</button><button data-v="next">For next team</button></div></div>
+    <div class="ctl"><span class="ctl-label">Separate FA</span><button class="switch" id="fa" aria-label="Separate free agency"></button></div>
+    <div class="ctl"><span class="ctl-label">Names</span>
+      <div class="seg" id="names"><button data-v="full">Full</button><button data-v="nick">Nickname</button></div></div>
+    <div class="bar-right">
+      <button class="iconbtn" id="btnUnder" title="Under panel" aria-label="Under panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 9.5h13"/></svg></button>
+      <button class="iconbtn" id="btnSide" title="Side panel" aria-label="Side panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M10 2.5v11"/></svg></button>
+    </div>
+  </header>
+  <main class="mapwrap" id="mapwrap">
+    <div class="heading"><h1>Production Flow</h1><p id="subtitle"></p></div>
+    <div id="world"><svg id="bands"></svg></div>
+    <aside class="panel side" id="side"><button class="x" data-close="side">✕</button><h2>Side panel</h2><div class="empty">Empty for now.</div></aside>
+    <aside class="panel under" id="under"><button class="x" data-close="under">✕</button><h2>Under panel</h2><div class="empty">Empty for now.</div></aside>
+  </main>
+</div>
+<div class="mock"><b>MOCKUP R2</b>
+  <button data-var="A">A · Ledger</button><button data-var="B">B · Tinted</button><button data-var="C">C · Relationship map</button>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const M = window.MOCK;
+  const byFull = {};
+  Object.entries(M.teams).forEach(([id, t]) => { byFull[t.full] = id; });
+  const state = { team: "BOS", fa: 1, basis: "team", names: "full", variant: "A", open: {}, focus: null };
+  const GROUP_VARS = { "Draft": "draft", "NBA": "nba", "Free Agency": "fa", "Else": "other" };
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const world = document.getElementById("world"), bandsSvg = document.getElementById("bands");
+  const wrap = document.getElementById("mapwrap");
+  let nodes = [], bands = [], scale = 1;
+
+  const fmtP = p => (p === null || p === undefined) ? "—" : Math.round(p).toLocaleString("en-US");
+  const fmtPct = p => (p === null || p === undefined) ? "" : p.toFixed(1) + "%";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function nameHTML(label, isHub) {
+    const id = byFull[label];
+    if (id) {
+      const t = M.teams[id];
+      if (state.names === "nick") return { logo: id, html: `<div class="nick">${esc(t.nick)}</div>` };
+      return { logo: id, html: `<div class="city">${esc(t.city)}</div><div class="nick">${esc(t.nick)}</div>` };
+    }
+    const m = /^Other \((\d+)\)$/.exec(label);
+    if (m) return { more: true, html: `<div class="nick" style="font-weight:600">+${m[1]} more</div>` };
+    const shown = label === "Else" ? "Other" : label;
+    return { html: `<div class="nick">${esc(shown)}</div>` };
+  }
+  function numsHTML(d, showPct) {
+    const neg = d.production !== null && d.production < 0;
+    const none = !d.production;
+    const p = `<span class="prod ${neg ? "neg" : ""} ${none ? "none" : ""}">${none ? "—" : fmtP(d.production) + " pts"}</span>`;
+    const pc = showPct && !none && d.pct !== null && d.pct !== undefined ?`<span class="pct ${neg ? "neg" : ""}">${fmtPct(d.pct)}</span>` : "";
+    return `<div class="nums">${p}${pc}</div>`;
+  }
+
+  // ---------- band widths ----------
+  function bandW(p, maxP, min, span) {
+    if (!p || p <= 0) return p < 0 ? min : 0;
+    return min + span * Math.min(1, p / maxP);
+  }
+
+  // ---------- build the scene ----------
+  function build() {
+    const v = M.views[`${state.team}|${state.fa}|${state.basis}`];
+    const T = M.teams[state.team];
+    const V = state.variant;
+    nodes = []; bands = [];
+    const isC = V === "C";
+    const G = isC ? { w: 176, h: 52, x: 345 } : { w: 206, h: 80, x: 385 };
+    const C = isC ? { w: 170, h: 46, x1: 610, x2: 792, dy: 64 } : { w: 196, h: 60, x: 700, dy: 78 };
+    const sides = [["in", v.inflow], ["out", v.outflow]];
+    const maxP = Math.max(1, ...v.inflow.concat(v.outflow).map(g => Math.abs(g.production || 0)));
+    const maxC = Math.max(1, ...v.inflow.concat(v.outflow).flatMap(g => g.children.map(c => Math.abs(c.production || 0))));
+
+    // hub height grows to fit the stacked band slots
+    const sideSum = sides.map(([, gs]) => gs.reduce((a, g) => a + bandW(g.production, maxP, 18, 30) + 6, 0));
+    const hub = { id: "hub", kind: "hub", x: 0, y: 0, w: 290, h: Math.max(156, Math.max(...sideSum) + 30), d: v.team };
+    nodes.push(hub);
+
+    sides.forEach(([side, groups]) => {
+      const sgn = side === "in" ? -1 : 1;
+      let shown = groups;
+      if (state.focus && state.focus.startsWith(side + ":")) shown = groups.filter(g => g.key === state.focus);
+      // groups keep one size; an open group (A/B) gets a thin "port strip" on its outer side
+      // that the child bands attach to, Sankey-style
+      const gnodes = shown.map(g => {
+        const open = state.open[side] === g.key && g.children.length > 0;
+        const n = { id: g.key, kind: "group", side, g, open, w: G.w, h: G.h, x: sgn * G.x, strip: 0 };
+        if (open && !isC) n.strip = g.children.reduce((a, c) => a + (bandW(c.production, maxC, 14, 20) || 1) + 4, -4) + 10;
+        return n;
+      });
+      const gap = isC ? 48 : 40;
+      const total = gnodes.reduce((a, n) => a + n.h, 0) + gap * (gnodes.length - 1);
+      let y = -total / 2;
+      gnodes.forEach(n => { n.y = y + n.h / 2; y += n.h + gap; nodes.push(n); });
+
+      // bands hub <-> group, stacked on the hub edge
+      const hubEdgeX = sgn * hub.w / 2;
+      const ws = gnodes.map(n => bandW(n.g.production, maxP, 18, 30));
+      const stack = ws.reduce((a, w) => a + (w || 1) + 6, -6);
+      let py = -stack / 2;
+      gnodes.forEach((n, i) => {
+        const w = ws[i];
+        const slot = py + (w || 1) / 2; py += (w || 1) + 6;
+        bands.push({ a: side === "in" ? n.id : "hub", b: side === "in" ? "hub" : n.id,
+                     aSlot: side === "in" ? 0 : slot, bSlot: side === "in" ? slot : 0,
+                     w, p: n.g.production, gk: GROUP_VARS[n.g.label] });
+      });
+
+      // children of the open group
+      const og = gnodes.find(n => n.open);
+      if (og) {
+        const kids = og.g.children;
+        if (isC) {
+          const rows = Math.ceil(kids.length / 2);
+          kids.forEach((c, i) => {
+            const col = i % 2, r = Math.floor(i / 2);
+            const cn = { id: c.key, kind: "child", side, c, w: C.w, h: C.h,
+                         x: sgn * (col === 0 ? C.x1 : C.x2), y: og.y + (r - (rows - 1) / 2) * C.dy, gk: GROUP_VARS[og.g.label] };
+            nodes.push(cn);
+            bands.push({ spoke: true, a: side === "in" ? cn.id : og.id, b: side === "in" ? og.id : cn.id, aSlot: 0, bSlot: 0 });
+          });
+        } else {
+          const cws = kids.map(c => bandW(c.production, maxC, 14, 20));
+          const cstack = cws.reduce((a, w) => a + (w || 1) + 4, -4);
+          let cy = -cstack / 2;
+          kids.forEach((c, i) => {
+            const cn = { id: c.key, kind: "child", side, c, w: C.w, h: C.h, x: sgn * C.x,
+                         y: og.y + (i - (kids.length - 1) / 2) * C.dy, gk: GROUP_VARS[og.g.label] };
+            nodes.push(cn);
+            const w = cws[i]; const slot = cy + (w || 1) / 2; cy += (w || 1) + 4;
+            bands.push({ child: true, a: side === "in" ? cn.id : og.id, b: side === "in" ? og.id : cn.id,
+                         aSlot: side === "in" ? 0 : slot, bSlot: side === "in" ? slot : 0,
+                         w, p: c.production, gk: GROUP_VARS[og.g.label] });
+          });
+        }
+      }
+    });
+    render(T, v);
+  }
+
+  // ---------- DOM ----------
+  function render(T, v) {
+    world.querySelectorAll(".node, .mag, .ghost, .gdot, .sidehint").forEach(e => e.remove());
+    ["in", "out"].forEach(side => {
+      const gs = nodes.filter(n => n.kind === "group" && n.side === side);
+      if (!gs.length) return;
+      const h = document.createElement("div"); h.className = "sidehint";
+      h.textContent = side === "in" ? "Came from" : "Went to";
+      h.style.left = gs[0].x + "px"; h.style.top = Math.min(...gs.map(n => n.y - n.h / 2)) - 40 + "px";
+      world.appendChild(h);
+    });
+    bandsSvg.innerHTML = "";
+    wrap.className = "mapwrap v" + state.variant;
+    const byId = {};
+    nodes.forEach(n => {
+      byId[n.id] = n;
+      const el = document.createElement("div");
+      el.className = "node " + n.kind;
+      if (n.kind === "hub") {
+        el.innerHTML = `<div class="row"><img class="logo" src="logos/${state.team}.png" alt="">
+          <div>${state.names === "nick" ? "" : `<div class="city">${esc(T.city)}</div>`}<div class="nick">${esc(T.nick)}</div></div></div>
+          <div class="nums"><span class="prod" style="font-weight:700">${fmtP(v.team.production)} production pts</span></div>
+          <div class="sub">${v.team.players} players · ${v.team.excluded_no_salary} rows w/o salary left out</div>`;
+      } else if (n.kind === "group") {
+        const gv = GROUP_VARS[n.g.label];
+        el.style.setProperty("--gfill", `var(--g-${gv})`); el.style.setProperty("--gband", `var(--g-${gv}-b)`);
+        el.innerHTML = nameHTML(n.g.label).html + numsHTML(n.g, true);
+        if (n.g.children.length) el.classList.add("click");
+        if (n.open) el.classList.add("open");
+        if (n.strip) {
+          const s = document.createElement("div"); s.className = "strip";
+          s.style.height = n.strip + "px"; s.style.top = (n.h - n.strip) / 2 - 1 + "px";
+          s.style[n.side === "in" ? "left" : "right"] = "-7px";
+          el.appendChild(s);
+        }
+        el.onclick = () => { if (!n.g.children.length) return; state.open[n.side] = state.open[n.side] === n.g.key ? null : n.g.key;
+                             if (state.focus && !state.open[n.side]) state.focus = null; build(); };
+      } else {
+        el.style.setProperty("--gfill", `var(--g-${n.gk})`);
+        const nm = nameHTML(n.c.label);
+        if (nm.more) el.classList.add("more", "click"), el.title = "Opens the merged teams (in the real app)";
+        el.innerHTML = (nm.logo ? `<div class="row"><img class="logo" src="logos/${nm.logo}.png" alt=""><div>${nm.html}</div></div>` : nm.html) + numsHTML(n.c, true);
+      }
+      el.style.width = n.w + "px"; el.style.height = n.h + "px";
+      el.style.left = (n.x - n.w / 2) + "px"; el.style.top = (n.y - n.h / 2) + "px";
+      n.el = el; world.appendChild(el);
+      n.ph = Math.random() * 6.28; n.ph2 = Math.random() * 6.28;
+      n.per = 5200 + Math.random() * 2600; n.amp = n.kind === "hub" ? 2 : 4;
+      n.dx = 0; n.dy = 0; n.near = false;
+      if (state.variant === "C" && n.kind === "group") {
+        const dot = document.createElement("div"); dot.className = "gdot";
+        n.dot = dot; world.appendChild(dot);
+      }
+    });
+    // magnifier on open groups that have children; ghost stub when focused
+    nodes.filter(n => n.kind === "group" && n.open).forEach(n => {
+      const sgn = n.side === "in" ? -1 : 1;
+      if (state.focus === n.id) {
+        const gh = document.createElement("div"); gh.className = "ghost click";
+        gh.textContent = n.side === "in" ? "Show all sources" : "Show all destinations";
+        gh.onclick = () => { state.focus = null; build(); };
+        n.ghost = gh; world.appendChild(gh);
+      } else {
+        const mg = document.createElement("div"); mg.className = "mag click"; mg.title = "Focus on this group";
+        mg.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>`;
+        mg.onclick = e => { e.stopPropagation(); state.focus = n.id; build(); };
+        n.mag = mg; world.appendChild(mg);
+      }
+    });
+    // bands
+    bands.forEach(b => {
+      b.A = byId[b.a]; b.B = byId[b.b];
+      const path = document.createElementNS(SVGNS, "path");
+      path.setAttribute("fill", "none");
+      const variantB = state.variant === "B";
+      const neg = b.p !== undefined && b.p < 0;
+      if (b.spoke) {
+        path.setAttribute("stroke", "var(--line2)"); path.setAttribute("stroke-width", "1.25");
+      } else if (!b.w) {
+        path.setAttribute("stroke", "var(--line2)"); path.setAttribute("stroke-width", "1.5"); path.setAttribute("stroke-dasharray", "4 4");
+      } else {
+        const col = neg ? "var(--neg-band)" : variantB ? `var(--g-${b.gk}-b)` : (b.child ? "color-mix(in srgb, var(--band) 75%, white)" : "var(--band)");
+        path.setAttribute("stroke", col); path.setAttribute("stroke-width", b.w);
+      }
+      bandsSvg.appendChild(path); b.path = path;
+      if (!b.spoke && b.w) {
+        const t = document.createElementNS(SVGNS, "text");
+        t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "central");
+        t.setAttribute("font-family", "IBM Plex Mono, Consolas, monospace");
+        t.setAttribute("font-size", b.child ? "10" : "11"); t.setAttribute("font-weight", "600");
+        t.setAttribute("fill", neg ? "var(--neg)" : b.w ? "var(--band-ink)" : "var(--ink3)");
+        t.textContent = fmtP(b.p) + " →";
+        bandsSvg.appendChild(t); b.text = t;
+      }
+    });
+    fit();
+  }
+
+  function fit() {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    nodes.forEach(n => { x0 = Math.min(x0, n.x - n.w / 2); x1 = Math.max(x1, n.x + n.w / 2); y0 = Math.min(y0, n.y - n.h / 2); y1 = Math.max(y1, n.y + n.h / 2); });
+    // centred on the hub (symmetric) so it doesn't slide sideways when one side expands
+    const half = Math.max(-x0, x1) + 10;
+    const halfY = Math.max(-y0, y1, 250) + 45;
+    const top = 92, W = wrap.clientWidth - 40, H = wrap.clientHeight - top - 20;
+    scale = Math.min(W / (2 * half), H / (2 * halfY), 1.3);
+    world.style.transform = `translate(0px, ${top / 2}px) scale(${scale})`;
+  }
+
+  // ---------- per-frame: float + bands follow ----------
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function pos(n) { return { x: n.x + n.dx, y: n.y + n.dy }; }
+  function frame(t) {
+    nodes.forEach(n => {
+      if (!reduce && !n.near) {
+        n.dx = Math.sin(t / n.per * 6.28 + n.ph) * n.amp;
+        n.dy = Math.cos(t / (n.per * 1.3) * 6.28 + n.ph2) * n.amp;
+      }
+      n.s = (n.s || 1) + ((n.near ? 1.07 : 1) - (n.s || 1)) * 0.2;   // eased hover grow
+      n.el.style.transform = `translate(${n.dx}px, ${n.dy}px) scale(${n.s})`;
+      if (n.mag) { const sg = n.side === "in" ? -1 : 1; n.mag.style.left = (n.x + n.dx + sg * (n.w / 2) - 13 + sg * 4) + "px"; n.mag.style.top = (n.y + n.dy - n.h / 2 - 30) + "px"; }
+      if (n.ghost) { const sg = n.side === "in" ? -1 : 1; n.ghost.style.left = (n.x + n.dx - 70) + "px"; n.ghost.style.top = (n.y + n.dy - n.h / 2 - 40) + "px"; }
+      if (n.dot) { const sg = n.side === "in" ? -1 : 1; n.dot.style.left = (n.x + n.dx + sg * (n.w / 2 + 8) - 4.5) + "px"; n.dot.style.top = (n.y + n.dy) + "px"; }
+    });
+    bands.forEach(b => {
+      const A = pos(b.A), B = pos(b.B);
+      let x1 = A.x + b.A.w / 2, y1 = A.y + b.aSlot, x2 = B.x - b.B.w / 2, y2 = B.y + b.bSlot;
+      if (b.spoke) { if (b.A.kind === "group") x1 += 13; else x2 -= 13; }
+      if (b.child) { if (b.A.kind === "group") x1 += 7; else x2 -= 7; }   // attach to the port strip
+      // A straight, flat "lead" carries the number, the rest is an S-curve.
+      // Group bands: lead at the hub end. Child bands: lead at the child end.
+      const L = b.spoke || !b.w ? 0 : 64;
+      const leadAtEnd = b.child ? b.B.kind === "child" : b.B.kind === "hub";
+      const cx1 = leadAtEnd ? x1 : x1 + L, cx2 = leadAtEnd ? x2 - L : x2;
+      const c = (cx2 - cx1) / 2;
+      b.path.setAttribute("d", leadAtEnd
+        ? `M${x1},${y1} C${cx1 + c},${y1} ${cx2 - c},${y2} ${cx2},${y2} L${x2},${y2}`
+        : `M${x1},${y1} L${cx1},${y1} C${cx1 + c},${y1} ${cx2 - c},${y2} ${x2},${y2}`);
+      if (b.text) {
+        const lx = leadAtEnd ? x2 - L / 2 : x1 + L / 2, ly = leadAtEnd ? y2 : y1;
+        b.text.setAttribute("transform", `translate(${lx},${ly + 0.5})`);
+      }
+    });
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- hover grow (proximity, in screen px) ----------
+  const NEAR = 18;
+  wrap.addEventListener("mousemove", e => {
+    nodes.forEach(n => {
+      const clickable = n.el.classList.contains("click");
+      [[n, n.el, clickable], [null, n.mag, true], [null, n.ghost, true]].forEach(([nn, el, ok]) => {
+        if (!el || !ok) return;
+        const r = el.getBoundingClientRect();
+        const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+        const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+        const near = Math.hypot(dx, dy) < NEAR;
+        if (nn) { nn.near = near; el.classList.toggle("near", near); } else el.classList.toggle("near", near);
+      });
+    });
+  });
+  wrap.addEventListener("mouseleave", () => nodes.forEach(n => { n.near = false; n.el.classList.remove("near"); }));
+
+  // ---------- controls ----------
+  const teamSel = document.getElementById("team");
+  Object.entries(M.teams).sort((a, b) => a[1].full.localeCompare(b[1].full))
+    .forEach(([id, t]) => teamSel.add(new Option(t.full, id)));
+  function applyTeam() {
+    const T = M.teams[state.team];
+    const r = document.documentElement.style;
+    r.setProperty("--t-strong", T.strong); r.setProperty("--t-tint", T.tint);
+    document.getElementById("teamLogo").src = `logos/${state.team}.png`;
+    document.getElementById("subtitle").textContent =
+      `${T.full} · 2023-24 to 2025-26 · regular season · Game Score production. ` +
+      (state.basis === "team" ? "Outflow = what departing players produced here." : "Outflow = what they produced at their next team.");
+  }
+  function syncControls() {
+    teamSel.value = state.team;
+    document.querySelectorAll("#basis button").forEach(b => b.classList.toggle("on", b.dataset.v === state.basis));
+    document.querySelectorAll("#names button").forEach(b => b.classList.toggle("on", b.dataset.v === state.names));
+    document.getElementById("fa").classList.toggle("on", !!state.fa);
+    document.querySelectorAll(".mock button").forEach(b => b.classList.toggle("on", b.dataset.var === state.variant));
+  }
+  function defaults() {
+    const v = M.views[`${state.team}|${state.fa}|${state.basis}`];
+    const firstOpen = gs => (gs.find(g => g.label === "NBA" && g.children.length) || gs.find(g => g.children.length) || {}).key || null;
+    state.open = { in: firstOpen(v.inflow), out: firstOpen(v.outflow) };
+    state.focus = null;
+  }
+  function update(resetOpen) { if (resetOpen) defaults(); applyTeam(); syncControls(); build(); }
+  teamSel.onchange = () => { state.team = teamSel.value; update(true); };
+  document.querySelectorAll("#basis button").forEach(b => b.onclick = () => { state.basis = b.dataset.v; update(true); });
+  document.querySelectorAll("#names button").forEach(b => b.onclick = () => { state.names = b.dataset.v; update(false); });
+  document.getElementById("fa").onclick = () => { state.fa = state.fa ? 0 : 1; update(true); };
+  document.querySelectorAll(".mock button").forEach(b => b.onclick = () => { state.variant = b.dataset.var; update(false); });
+  function togglePanel(which) {
+    const p = document.getElementById(which); p.classList.toggle("open");
+    document.getElementById(which === "side" ? "btnSide" : "btnUnder").classList.toggle("on", p.classList.contains("open"));
+  }
+  document.getElementById("btnSide").onclick = () => togglePanel("side");
+  document.getElementById("btnUnder").onclick = () => togglePanel("under");
+  document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => togglePanel(b.dataset.close));
+  window.addEventListener("resize", fit);
+
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("v")) state.variant = qs.get("v");
+  if (qs.get("team") && M.teams[qs.get("team")]) state.team = qs.get("team");
+  update(true);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

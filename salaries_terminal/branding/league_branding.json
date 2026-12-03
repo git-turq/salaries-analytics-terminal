@@ -1,0 +1,274 @@
+{
+ "GLEAGUE": {
+  "name": "NBA G League (incl. D-League)",
+  "node_id": 31,
+  "short": "G League",
+  "country": "USA",
+  "color": "#4B4B4B",
+  "logo": "/assets/logos/leagues/GLEAGUE.png"
+ },
+ "GLI": {
+  "name": "G League Ignite",
+  "node_id": 32,
+  "short": "G League Ignite",
+  "country": "USA",
+  "color": "#1D428A",
+  "logo": "/assets/logos/leagues/GLI.svg"
+ },
+ "OTE": {
+  "name": "Overtime Elite",
+  "node_id": 33,
+  "short": "Overtime Elite",
+  "country": "USA",
+  "color": "#F28C28",
+  "logo": "/assets/logos/leagues/OTE.png"
+ },
+ "ACB": {
+  "name": "Liga ACB",
+  "node_id": 34,
+  "short": "Liga ACB",
+  "country": "Spain",
+  "color": "#F28C28",
+  "logo": "/assets/logos/leagues/ACB.png"
+ },
+ "LEB": {
+  "name": "LEB Oro / Spanish lower divisions",
+  "node_id": 35,
+  "short": "LEB Oro",
+  "country": "Spain",
+  "color": "#B8862B",
+  "logo": "/assets/logos/leagues/LEB.png"
+ },
+ "LNB": {
+  "name": "LNB Pro A (Betclic Elite)",
+  "node_id": 36,
+  "short": "LNB Elite",
+  "country": "France",
+  "color": "#0A2A5E",
+  "logo": "/assets/logos/leagues/LNB.svg"
+ },
+ "LBA": {
+  "name": "Lega Basket Serie A",
+  "node_id": 37,
+  "short": "Serie A",
+  "country": "Italy",
+  "color": "#3B4A8C",
+  "logo": "/assets/logos/leagues/LBA.png"
+ },
+ "BSL": {
+  "name": "Basketbol Super Ligi",
+  "node_id": 38,
+  "short": "BSL",
+  "country": "Turkey",
+  "color": "#00A3AD",
+  "logo": "/assets/logos/leagues/BSL.png"
+ },
+ "GBL": {
+  "name": "Greek Basket League",
+  "node_id": 39,
+  "short": "GBL",
+  "country": "Greece",
+  "color": "#1F3F7A",
+  "logo": "/assets/logos/leagues/GBL.png"
+ },
+ "VTB": {
+  "name": "VTB United League",
+  "node_id": 40,
+  "short": "VTB League",
+  "country": "Russia",
+  "color": "#1F4FA0",
+  "logo": "/assets/logos/leagues/VTB.png"
+ },
+ "ISBL": {
+  "name": "Israeli Basketball Premier League",
+  "node_id": 41,
+  "short": "Premier League",
+  "country": "Israel",
+  "color": "#0038B8",
+  "logo": null
+ },
+ "ABA": {
+  "name": "ABA League (Adriatic)",
+  "node_id": 42,
+  "short": "ABA League",
+  "country": "Adriatic",
+  "color": "#1C4E9D",
+  "logo": "/assets/logos/leagues/ABA.png"
+ },
+ "BBL": {
+  "name": "Basketball Bundesliga",
+  "node_id": 43,
+  "short": "BBL",
+  "country": "Germany",
+  "color": "#003E7E",
+  "logo": "/assets/logos/leagues/BBL.png"
+ },
+ "LKL": {
+  "name": "Lithuanian Basketball League",
+  "node_id": 44,
+  "short": "LKL",
+  "country": "Lithuania",
+  "color": "#2E8B57",
+  "logo": "/assets/logos/leagues/LKL.png"
+ },
+ "PLK": {
+  "name": "Polish Basketball League",
+  "node_id": 45,
+  "short": "PLK",
+  "country": "Poland",
+  "color": "#D7262E",
+  "logo": "/assets/logos/leagues/PLK.png"
+ },
+ "BNXT": {
+  "name": "BNXT League / Belgian & Dutch leagues",
+  "node_id": 46,
+  "short": "BNXT League",
+  "country": "Belgium / Netherlands",
+  "color": "#3A3A3A",
+  "logo": "/assets/logos/leagues/BNXT.png"
+ },
+ "CBA": {
+  "name": "Chinese Basketball Association",
+  "node_id": 47,
+  "short": "CBA",
+  "country": "China",
+  "color": "#9B2226",
+  "logo": "/assets/logos/leagues/CBA.png"
+ },
+ "BLG": {
+  "name": "B.League",
+  "node_id": 48,
+  "short": "B.League",
+  "country": "Japan",
+  "color": "#E60012",
+  "logo": "/assets/logos/leagues/BLG.svg"
+ },
+ "KBL": {
+  "name": "Korean Basketball League",
+  "node_id": 49,
+  "short": "KBL",
+  "country": "South Korea",
+  "color": "#1D3A8A",
+  "logo": "/assets/logos/leagues/KBL.png"
+ },
+ "PBA": {
+  "name": "Philippine Basketball Association",
+  "node_id": 50,
+  "short": "PBA",
+  "country": "Philippines",
+  "color": "#0038A8",
+  "logo": "/assets/logos/leagues/PBA.svg"
+ },
+ "TWN": {
+  "name": "Taiwan pro leagues (P. League+ / T1 / TPBL / SBL)",
+  "node_id": 51,
+  "short": "Pro leagues",
+  "country": "Taiwan",
+  "color": "#1F3F7A",
+  "logo": "/assets/logos/leagues/TWN.png"
+ },
+ "NBL": {
+  "name": "National Basketball League (Australia, incl. NZ clubs)",
+  "node_id": 52,
+  "short": "NBL",
+  "country": "Australia",
+  "color": "#E35205",
+  "logo": "/assets/logos/leagues/NBL.png"
+ },
+ "ABL": {
+  "name": "ASEAN Basketball League",
+  "node_id": 53,
+  "short": "ABL",
+  "country": "Southeast Asia",
+  "color": "#D7262E",
+  "logo": "/assets/logos/leagues/ABL.png"
+ },
+ "LNB_ARG": {
+  "name": "Liga Nacional de Basquet",
+  "node_id": 54,
+  "short": "Liga Nacional",
+  "country": "Argentina",
+  "color": "#D7262E",
+  "logo": "/assets/logos/leagues/LNB_ARG.png"
+ },
+ "NBB": {
+  "name": "Novo Basquete Brasil",
+  "node_id": 55,
+  "short": "NBB",
+  "country": "Brazil",
+  "color": "#1E8C3A",
+  "logo": "/assets/logos/leagues/NBB.png"
+ },
+ "BSN": {
+  "name": "Baloncesto Superior Nacional",
+  "node_id": 56,
+  "short": "BSN",
+  "country": "Puerto Rico",
+  "color": "#D7263D",
+  "logo": "/assets/logos/leagues/BSN.png"
+ },
+ "LPB": {
+  "name": "Liga Profesional de Baloncesto",
+  "node_id": 57,
+  "short": "SPB",
+  "country": "Venezuela",
+  "color": "#2350A0",
+  "logo": "/assets/logos/leagues/LPB.png"
+ },
+ "LNBP": {
+  "name": "Liga Nacional de Baloncesto Profesional",
+  "node_id": 58,
+  "short": "LNBP",
+  "country": "Mexico",
+  "color": "#C8102E",
+  "logo": "/assets/logos/leagues/LNBP.png"
+ },
+ "CEBL": {
+  "name": "Canadian Elite Basketball League",
+  "node_id": 59,
+  "short": "CEBL",
+  "country": "Canada",
+  "color": "#B08D57",
+  "logo": "/assets/logos/leagues/CEBL.png"
+ },
+ "NBL_CAN": {
+  "name": "National Basketball League of Canada",
+  "node_id": 60,
+  "short": "NBL Canada",
+  "country": "Canada",
+  "color": "#C8102E",
+  "logo": "/assets/logos/leagues/NBL_CAN.png"
+ },
+ "BIG3": {
+  "name": "BIG3",
+  "node_id": 61,
+  "short": "BIG3",
+  "country": "USA",
+  "color": "#E4002B",
+  "logo": "/assets/logos/leagues/BIG3.png"
+ },
+ "ABA_USA": {
+  "name": "American Basketball Association (US minor league)",
+  "node_id": 62,
+  "short": "ABA",
+  "country": "USA",
+  "color": "#C8102E",
+  "logo": "/assets/logos/leagues/ABA_USA.png"
+ },
+ "BAL": {
+  "name": "Basketball Africa League",
+  "node_id": 63,
+  "short": "BAL",
+  "country": "Africa",
+  "color": "#E03A3E",
+  "logo": "/assets/logos/leagues/BAL.png"
+ },
+ "MIDEAST": {
+  "name": "Middle East leagues (Lebanon, Qatar, UAE, Bahrain, Iran, Saudi...)",
+  "node_id": 64,
+  "short": "Mideast leagues",
+  "country": "Middle East",
+  "color": "#7A7A7A",
+  "logo": "/assets/logos/leagues/MIDEAST.png"
+ }
+}
