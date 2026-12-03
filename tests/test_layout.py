@@ -22,6 +22,8 @@ REQUIRED_IDS = {
     "guide-body",
     "metric",
     "per-1m",
+    "compare-seasons",
+    "season-comparison",
 }
 
 
@@ -44,6 +46,21 @@ def test_layout_ids_present():
     for rid in sorted(REQUIRED_IDS):
         assert rid in found, f"Missing required id: {rid}"
     assert "under-panel" not in found, "under-panel should have been removed"
+
+
+def test_comparison_is_outside_the_flow_map_paint_area():
+    main = app.layout.children[1]
+    sections = {section.id: section for section in main.children}
+    comparison = sections["season-comparison"]
+    map_area = sections["map-area"]
+
+    assert comparison.hidden is True
+    assert map_area.hidden is False
+    assert main.children.index(comparison) < main.children.index(map_area)
+    assert "flow-map" in _walk_ids(map_area)
+    assert "season-comparison" not in _walk_ids(map_area)
+    assert map_area.style["position"] == "relative"
+    assert map_area.style["contain"] == "paint"
 
 
 def test_no_old_libraries():

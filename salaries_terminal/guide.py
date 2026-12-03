@@ -32,6 +32,17 @@ def build_guide(view, branding, names):
             "selected stat came from three players. If the team total is zero or negative, the "
             "share is unavailable."
         ),
+        html.H3("Compare seasons"),
+        html.P(
+            "Choose a team, stat, and season range, then click Compare seasons next to the stat menu. "
+            "Each season has its own column with the stat total, the rate per $1M, the Top 3 share, "
+            "and the three leaders and their totals. The players are ranked separately each season, "
+            "so the names can change from one column to the next."
+        ),
+        html.P(
+            "Scroll sideways for longer ranges. Click Back to flow map to see the combined totals "
+            "and Top 3 for the entire range using your same selections."
+        ),
         html.H3("Production points"),
         html.P(
             "The app calculates John Hollinger's Game Score from each player's per-game box-score "

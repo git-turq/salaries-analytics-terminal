@@ -29,7 +29,9 @@ SEASON_OPTIONS = [{"label": s, "value": s} for s in _seasons]
 
 def build_layout():
     return html.Div(
-        className="grid h-screen grid-rows-[auto_1fr] bg-canvas font-sans text-ink antialiased",
+        id="season-preview",
+        className="season-preview bg-canvas font-sans text-ink antialiased",
+        **{"data-view": "flow"},
         children=[
             html.Header(
                 className="flex items-center gap-3 whitespace-nowrap border-b border-line bg-bar px-3 py-2.5 overflow-x-auto",
@@ -75,7 +77,7 @@ def build_layout():
                         ],
                     ),
                     html.Div(
-                        className="flex items-center gap-2",
+                        className="flow-control flex items-center gap-2",
                         children=[
                             html.Span("per $1M", className="ctl-label"),
                             dcc.Checklist(
@@ -87,7 +89,7 @@ def build_layout():
                         ],
                     ),
                     html.Div(
-                        className="flex items-center gap-2",
+                        className="flow-control flex items-center gap-2",
                         children=[
                             html.Span("Outflow", className="ctl-label"),
                             dcc.RadioItems(
@@ -103,7 +105,7 @@ def build_layout():
                         ],
                     ),
                     html.Div(
-                        className="flex items-center gap-2",
+                        className="flow-control flex items-center gap-2",
                         children=[
                             html.Span("Separate FA", className="ctl-label"),
                             dcc.Checklist(
@@ -115,7 +117,7 @@ def build_layout():
                         ],
                     ),
                     html.Div(
-                        className="flex items-center gap-2",
+                        className="flow-control flex items-center gap-2",
                         children=[
                             html.Span("Names", className="ctl-label"),
                             dcc.RadioItems(
@@ -131,7 +133,7 @@ def build_layout():
                         ],
                     ),
                     html.Div(
-                        className="ml-auto flex items-center gap-2",
+                        className="flow-control ml-auto flex items-center gap-2",
                         children=[
                             html.Button(
                                 id="btn-guide",
@@ -146,35 +148,54 @@ def build_layout():
                 ],
             ),
             html.Main(
-                id="map-area",
-                className="relative overflow-hidden",
+                className="season-preview-main",
                 children=[
-                    html.Div(id="title-row", className="title-metric absolute left-6 top-3.5 z-10 flex items-center gap-2.5", children=[
+                    html.Div(id="title-row", className="title-metric season-preview-controls relative z-10 flex items-center gap-2.5", children=[
                         html.Div(dcc.Dropdown(id="metric", value="production", clearable=False, searchable=False,
                                               options=[{"label": v[3], "value": k} for k, v in METRICS.items()]),
                                  className="metric-wrap"),
-                        html.Span("flow", className="text-[26px] font-semibold tracking-[-0.015em] text-ink"),
+                        html.Span("flow", className="flow-control text-[26px] font-semibold tracking-[-0.015em] text-ink"),
+                        html.Button(
+                            "Compare seasons",
+                            id="compare-seasons",
+                            className="tool",
+                            n_clicks=0,
+                            **{"aria-controls": "season-comparison", "aria-expanded": "false"},
+                        ),
                     ]),
-                    html.Div(id="flow-map", className="absolute inset-0"),
-                    html.Aside(
-                        id="side-panel",
-                        className="panel guide right-0 top-0 bottom-0 w-[380px] translate-x-full overflow-y-auto border-l border-line px-6 py-5",
+                    html.Section(
+                        id="season-comparison",
+                        className="season-comparison",
+                        hidden=True,
+                        **{"aria-label": "Season comparison"},
+                    ),
+                    html.Div(
+                        id="map-area",
+                        className="season-preview-map",
+                        hidden=False,
+                        style={"position": "relative", "contain": "paint"},
                         children=[
-                            html.Div(
-                                className="flex items-center justify-between",
+                            html.Div(id="flow-map", className="absolute inset-0"),
+                            html.Aside(
+                                id="side-panel",
+                                className="panel guide right-0 top-0 bottom-0 w-[380px] translate-x-full overflow-y-auto border-l border-line px-6 py-5",
                                 children=[
-                                    html.H2("Guide", className="text-[15px] font-semibold"),
-                                    html.Button(
-                                        "\u2715",
-                                        id="close-guide",
-                                        className="text-ink-3 hover:text-ink",
+                                    html.Div(
+                                        className="flex items-center justify-between",
+                                        children=[
+                                            html.H2("Guide", className="text-[15px] font-semibold"),
+                                            html.Button(
+                                                "\u2715",
+                                                id="close-guide",
+                                                className="text-ink-3 hover:text-ink",
+                                            ),
+                                        ],
                                     ),
+                                    html.Div(id="guide-body"),
                                 ],
                             ),
-                            html.Div(id="guide-body"),
                         ],
                     ),
-                    
                 ],
             ),
             dcc.Store(id="flow-view"),

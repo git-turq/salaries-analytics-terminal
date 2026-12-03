@@ -303,15 +303,9 @@ def build_children(rows, child_col, team_production, split_col=None, key_prefix=
     return children
 
 
-def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis, metric=DEFAULT_METRIC):
-    rows = team_window_rows(tables, team_id, start, end, metric=metric)
-
-    _unit, _unit_long = METRICS[metric][1], METRICS[metric][2]
-
-    excluded_no_salary = int((~rows["has_salary"]).sum())
+def summarize_team(rows):
     team_summary = summarize(rows)
     team_production = team_summary["production"]
-    team_summary["pct"] = None
     player_totals = rows.groupby("player_id").agg(
         name=("player_name", "first"),
         production=("production", "sum"),
@@ -326,6 +320,17 @@ def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis, m
     team_summary["top_three_share_pct"] = (
         percent_of(top_three_total, team_production) if team_production > 0 else None
     )
+    return team_summary
+
+
+def compute_flow_view(tables, team_id, start, end, separate_fa, outflow_basis, metric=DEFAULT_METRIC):
+    rows = team_window_rows(tables, team_id, start, end, metric=metric)
+
+    _unit, _unit_long = METRICS[metric][1], METRICS[metric][2]
+
+    excluded_no_salary = int((~rows["has_salary"]).sum())
+    team_summary = summarize_team(rows)
+    team_production = team_summary["production"]
     team_name = tables["team"].set_index("team_id").loc[team_id, "team_fullname"]
 
     # --- Inflow ---

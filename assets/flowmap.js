@@ -283,21 +283,26 @@ function render() {
 }
 
 function fit() {
+  if (!wrap.clientWidth || !wrap.clientHeight) return;
   var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   nodes.forEach(function(n) { x0 = Math.min(x0, n.x - n.w / 2); x1 = Math.max(x1, n.x + n.w / 2); y0 = Math.min(y0, n.y - n.h / 2); y1 = Math.max(y1, n.y + n.h / 2); });
   var half = Math.max(-x0, x1) + 16, halfY = Math.max(-y0, y1, 240) + 44;
-  var top = 70, W = wrap.clientWidth - 48, H = wrap.clientHeight - top - 16;
+  var W = wrap.clientWidth - 48, H = wrap.clientHeight - 16;
   if (state.focus) {
     var bw = x1 - x0 + 60, bh = y1 - y0 + 110, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 18;
     var s = Math.min(W / bw, H / bh, 1.6);
-    world.style.transform = "translate(" + (-cx * s) + "px, " + (top / 2 - cy * s) + "px) scale(" + s + ")";
+    world.style.transform = "translate(" + (-cx * s) + "px, " + (-cy * s) + "px) scale(" + s + ")";
     return;
   }
   var s = Math.min(W / (2 * half), H / (2 * halfY), 1.3);
-  world.style.transform = "translate(0px, " + top / 2 + "px) scale(" + s + ")";
+  world.style.transform = "scale(" + s + ")";
 }
 
 function frame(t) {
+  if (wrap.parentElement.hidden) {
+    requestAnimationFrame(frame);
+    return;
+  }
   try {
     nodes.forEach(function(n) {
       if (!reduce && !n.near) {
@@ -342,7 +347,7 @@ function hoverHandler(e) {
 
 window.dash_clientside = Object.assign({}, window.dash_clientside, {
   sat: {
-    render_map: function(view, names, per1m, branding) {
+    render_map: function(view, names, per1m, mapHidden, branding) {
       if (!view || !branding) return "";
       try {
         var T = branding.teams[view.team.team_id];
@@ -350,6 +355,7 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
         var r = document.documentElement.style;
         r.setProperty("--t-strong", T.strong);
         r.setProperty("--t-tint", T.tint);
+        if (mapHidden) return "";
 
         if (!world) {
           var fm = document.getElementById("flow-map");
@@ -367,7 +373,7 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
           fm.appendChild(world);
 
           backBtn = document.createElement("button");
-          backBtn.className = "tool absolute left-6 top-[62px] z-10 hidden";
+          backBtn.className = "tool absolute left-6 top-3.5 z-10 hidden";
           backBtn.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg>Back to full map';
           backBtn.onclick = function() { state.focus = null; build(); };
           fm.appendChild(backBtn);
@@ -398,7 +404,11 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
           wrap.addEventListener("mouseleave", function() {
             nodes.forEach(function(n) { n.near = false; if (n.el) n.el.classList.remove("near"); });
           });
-          window.addEventListener("resize", fit);
+          if (typeof ResizeObserver === "function") {
+            new ResizeObserver(fit).observe(wrap);
+          } else {
+            window.addEventListener("resize", fit);
+          }
         }
       } catch (e) {}
       return "";

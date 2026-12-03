@@ -7,12 +7,12 @@ A one-screen, localhost-only Dash app (the Salaries Analytics Terminal) that dra
 Run this from the project folder. The environment is stored in Local AppData and dependencies are copied to avoid OneDrive hardlink errors.
 
 ```powershell
-$env:UV_PROJECT_ENVIRONMENT = Join-Path $env:LOCALAPPDATA "NBA-Salary-Production-Tool\Latest-venv"
+$env:UV_PROJECT_ENVIRONMENT = Join-Path $env:LOCALAPPDATA "NBA-Salary-Production-Tool\Season-Preview-venv"
 $env:UV_LINK_MODE = "copy"
-uv run --locked app.py
+uv run --locked main.py
 ```
 
-Open http://127.0.0.1:8050 after Dash starts. Press Ctrl+C to stop the server.
+Open http://127.0.0.1:8051 after Dash starts. Use **Compare seasons** next to the stat menu to see each selected season side by side. You can also launch the preview with `Launch-Season-Preview.cmd`. Press Ctrl+C to stop the server.
 
 The checked-in stylesheet is used at startup. If you edit Tailwind classes, rebuild the stylesheet using the same PowerShell environment.
 
